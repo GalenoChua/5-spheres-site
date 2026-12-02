@@ -43,17 +43,37 @@ export default async (request) => {
   let body;
   try { body = await request.json(); } catch { return json(400, { error: 'not json' }); }
 
-  const given = String(body.token || '');
-  const coachEnv = process.env.COACH_TOKEN || '';
-  const drillEnv = process.env.DRILL_TOKEN || '';
-  let by = null;
-  if (coachEnv && globalOk(given, coachEnv)) { by = 'coach'; }
-  else if (drillEnv && globalOk(given, drillEnv)) { by = 'drill'; }
-  if (!by) {
-    return json(403, { error: 'no', configured: Boolean(coachEnv || drillEnv) });
-  }
-
   const owner = clip(body.owner, 200).toLowerCase();
+
+  /* ── NO TOKEN: EMAIL ME THE ROOM ─────────────────────────────────────────────────
+   * 2 December 2026, G, on the morning of a drill: "It's impossible because I don't have
+   * some token. It needs to be much more simple." The coach token lives in a Netlify
+   * variable, and finding it is what made the 9 November drill start late.
+   *
+   * So the person who runs the drills needs no token at all. A request with emailMe and
+   * an owner on COACH_EMAILS creates the room and EMAILS its links, the room token in the
+   * facilitator link, to G through the hidden Netlify Form `drill-room` on /new/. The
+   * browser gets nothing secret back, so typing G's address into the page from anywhere
+   * yields only an email in G's own inbox. The worst a stranger can do is the same as a
+   * leaked coach token: make empty rooms nobody uses. */
+  const COACH_EMAILS = (process.env.COACH_EMAILS
+    || 'mr.g@theideaconsultants.com,galeno.chua@gmail.com,hello@5spheresofempathy.com,hello@theideaconsultants.com')
+    .split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
+
+  let by = null;
+  if (body.emailMe === true) {
+    if (!COACH_EMAILS.includes(owner)) { return json(403, { error: 'not a coach email' }); }
+    by = 'email';
+  } else {
+    const given = String(body.token || '');
+    const coachEnv = process.env.COACH_TOKEN || '';
+    const drillEnv = process.env.DRILL_TOKEN || '';
+    if (coachEnv && globalOk(given, coachEnv)) { by = 'coach'; }
+    else if (drillEnv && globalOk(given, drillEnv)) { by = 'drill'; }
+    if (!by) {
+      return json(403, { error: 'no', configured: Boolean(coachEnv || drillEnv) });
+    }
+  }
   if (!okEmail(owner)) { return json(400, { error: 'owner' }); }
   const label = clip(body.label, 120);
   /* Declared at creation, which is earlier than drill-stage can ask and means a room is
@@ -115,6 +135,32 @@ export default async (request) => {
 
   const base = new URL(request.url).origin;
   const q = `?session=${encodeURIComponent(session)}`;
+
+  if (by === 'email') {
+    const form = new URLSearchParams({
+      'form-name': 'drill-room',
+      room_name: label || '(no name)',
+      counts: test ? 'Rehearsal, not counted' : 'Real session',
+      session,
+      open_the_room: `${base}/skilldrills/public-speaking/facilitator/${q}#t=${token}`,
+      everyone_scoring: `${base}/skilldrills/public-speaking/${q}`,
+      on_the_screen: `${base}/skilldrills/public-speaking/room/${q}`,
+      results: `${base}/skilldrills/public-speaking/results/${q}`,
+      facilitator_token: token,
+    });
+    let sent = false;
+    try {
+      const r = await fetch(`${base}/`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/x-www-form-urlencoded' },
+        body: form.toString(),
+      });
+      sent = r.ok;
+    } catch { /* reported below */ }
+    if (!sent) { console.error('drill-room email not accepted', { session }); }
+    return json(sent ? 200 : 502, { ok: sent, emailed: sent, session });
+  }
+
   return json(200, {
     ok: true,
     session,

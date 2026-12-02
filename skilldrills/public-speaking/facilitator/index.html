@@ -594,6 +594,16 @@
 
   /* Survive a refresh mid-session without retyping the token. sessionStorage,
      not localStorage: it should not outlive the tab. */
+  /* The emailed link carries the room's token after a #, which never reaches a server
+     or a log. Taken out of the address bar straight away and filled in, so the coach
+     only has to press the button. */
+  try {
+    var m = /(?:^#|&)t=([^&]+)/.exec(location.hash);
+    if (m) {
+      document.getElementById('token').value = decodeURIComponent(m[1]);
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  } catch (e) {}
   try {
     var saved = sessionStorage.getItem('drill-token');
     if (saved) {
