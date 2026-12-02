@@ -115,6 +115,12 @@
   </div>
 
   <div id="panel" class="hidden">
+    <!-- 2 December 2026, G: "The facilitator needs to be able to read everyone's sheets."
+         The results page already draws every person's sheet from the room's own token; this
+         opens it unlocked, token after a # so it never reaches a server or a log. -->
+    <p style="margin:0 0 14px"><a class="small" id="sheets" href="#" target="_blank" rel="noopener"
+      style="display:inline-block;background:var(--ink,#1d2a4d);color:#fff;padding:10px 16px;border-radius:99px;text-decoration:none;font-weight:600">Everyone&rsquo;s sheets &#8599;</a>
+      <span class="hint" style="margin-left:8px">Opens in a new tab. Refresh it to see the latest scores.</span></p>
     <div class="now">
       <div class="k">On the floor</div>
       <div class="v" id="now-name">Nobody</div>
@@ -432,6 +438,8 @@
       return callStage({ session: SESSION, token: token, test: isTest });
     }).then(function () {
       try { sessionStorage.setItem('drill-token', token); } catch (e) {}
+      document.getElementById('sheets').href = '../results/?session=' + encodeURIComponent(SESSION)
+        + '#t=' + encodeURIComponent(token);
       document.getElementById('gate').classList.add('hidden');
       document.getElementById('panel').classList.remove('hidden');
 
