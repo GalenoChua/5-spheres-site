@@ -36,6 +36,7 @@
   .msg{border-radius:7px;padding:10px 12px;margin:10px 0;font-size:.9rem}
   .msg.err{background:#fdecec;border:1px solid #e9bcbc;color:#8d2b2b}
   .msg.warn{background:#fdf3e6;border:1px solid #e8cfa6;color:#8a5516}
+  .msg.ok{background:#eaf5ea;border:1px solid #b9dcb9;color:#2d5d2d}
   .hidden{display:none}
   .k{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
   .tok{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;
@@ -62,13 +63,9 @@
 <div class="wrap">
 
   <h1>Set up a drill</h1>
-  <p class="sub">Makes a room of your own, with its own links and its own token.</p>
+  <p class="sub">Makes a room of your own. Put in your email and press the button: the links arrive in your inbox in a minute.</p>
 
   <div class="card" id="form">
-    <label>
-      <span>Coach token</span>
-      <input type="password" id="coach" autocomplete="off">
-    </label>
     <label>
       <span>Your email</span>
       <input type="email" id="owner" autocomplete="email" placeholder="you@example.org">
@@ -96,6 +93,10 @@
          the COACH token only, which creates empty rooms and reads none of them: the master
          DRILL_TOKEN, which reads every roster and every score on the site, is deliberately
          not offered here. -->
+    <label>
+      <span>Coach token <span class="note">(leave blank and the room's links are emailed to you)</span></span>
+      <input type="password" id="coach" autocomplete="off">
+    </label>
     <label class="choice" style="display:flex;align-items:center;gap:10px;margin:4px 0 14px">
       <input type="checkbox" id="remember">
       <span>Remember the token and my email on this device</span>
@@ -228,11 +229,30 @@
     var coach = $('coach').value.trim();
     var owner = $('owner').value.trim();
     var picked = document.querySelector('input[name=kind]:checked');
-    if (!coach) { say('form-msg', 'err', 'The coach token first.'); return; }
     if (!owner) { say('form-msg', 'err', 'Your email, so the room knows whose it is.'); return; }
     if (!picked) { say('form-msg', 'err', 'Say whether this room counts. There is deliberately no default.'); return; }
     say('form-msg', '', '');
     var btn = this; btn.disabled = true;
+    /* No token: the room is made and its links are emailed to the owner. Nothing secret
+       comes back to this page, so there is nothing to show but where to look. */
+    if (!coach) {
+      fetch(API + 'drill-create', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ emailMe: true, owner: owner, label: $('label').value.trim(), test: picked.value === 'test' })
+      }).then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); })
+        .then(function (x) {
+          btn.disabled = false;
+          try { localStorage.setItem(STORE_O, owner); } catch (e) {}
+          if (x.r.ok && x.j.emailed) {
+            say('form-msg', 'ok', 'Done. The room\u2019s links are on their way to mr.g@theideaconsultants.com, usually within a minute. Open the email and click the \u201cOpen The Room\u201d link.');
+          } else if (x.j.error === 'not a coach email') {
+            say('form-msg', 'err', 'That email is not one that can set up rooms. Use your own, or put in the coach token.');
+          } else {
+            say('form-msg', 'err', 'The room could not be emailed just then. Try again in a minute.');
+          }
+        })['catch'](function () { btn.disabled = false; say('form-msg', 'err', 'No connection just then. Try again.'); });
+      return;
+    }
     post({
       token: coach, owner: owner, label: $('label').value.trim(),
       test: picked.value === 'test'
@@ -278,5 +298,12 @@
 </div>
   <!-- Cloudflare Web Analytics. Cookieless, so no consent banner. The CSP in /_headers must allow static.cloudflareinsights.com and cloudflareinsights.com or this is blocked silently. -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b4f0c82f4b4447798717e8cefda1dc07"}'></script>
+<!-- Netlify Form, never shown: drill-create posts it in "email me the room" mode and
+     Netlify emails it to G. -->
+<form name="drill-room" data-netlify="true" netlify-honeypot="website" hidden>
+  <input class="nothanks" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <input name="room_name"><input name="counts"><input name="session"><input name="open_the_room">
+  <input name="everyone_scoring"><input name="on_the_screen"><input name="results"><input name="facilitator_token">
+</form>
 </body>
 </html>
