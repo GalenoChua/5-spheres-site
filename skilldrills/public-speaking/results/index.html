@@ -443,6 +443,24 @@
       ['finally'](function () { $('go').disabled = false; $('raw').disabled = false; });
   }
 
+  /* Opened from the facilitator panel's "Everyone's sheets": the session is in the query
+     and the room token after a #. Filled in, the # taken out of the address bar at once,
+     and read straight away. The token is kept in sessionStorage for this tab only, like
+     the facilitator panel does, so a refresh during the drill shows the latest scores
+     without asking again, and closing the tab forgets it. */
+  try {
+    var qs = (new URLSearchParams(location.search).get('session') || '').toLowerCase();
+    if (qs) { $('session').value = qs; }
+    var m = /(?:^#|&)t=([^&]+)/.exec(location.hash);
+    var tok = m ? decodeURIComponent(m[1]) : (qs ? sessionStorage.getItem('drill-results-token:' + qs) : '');
+    if (m) { history.replaceState(null, '', location.pathname + location.search); }
+    if (tok && qs) {
+      $('token').value = tok;
+      sessionStorage.setItem('drill-results-token:' + qs, tok);
+      setTimeout(function () { read(false); }, 0);
+    }
+  } catch (e) {}
+
   $('go').onclick = function () { read(false); };
   $('raw').onclick = function () { read(true); };
   $('token').addEventListener('keydown', function (e) { if (e.key === 'Enter') { read(false); } });
