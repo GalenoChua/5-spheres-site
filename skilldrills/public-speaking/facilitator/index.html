@@ -158,38 +158,11 @@
     </p>
   </div>
 
-  <!-- OUTSIDE THE PANEL, DELIBERATELY.
-       This card used to sit inside #panel, which only reveals after a session is
-       unlocked. So creating your FIRST session required already being in one, and the
-       only thing that hid the contradiction was a hardcoded default session that a
-       coach could always unlock. Removing that default exposed the lockout rather than
-       causing it. It belongs out here: it makes a DIFFERENT session and is gated by a
-       DIFFERENT secret, which the server checks regardless of what this page shows. -->
-  <div class="card" id="maker">
-    <h2>Start another session</h2>
-    <p class="hint">
-      Issues a new session and its facilitator token. The token is shown
-      once and stored only as a hash, so save it when it appears. Needs the
-      coach token, a different secret from the facilitator token that opens
-      a room: this one creates rooms and reads none.
-    </p>
-    <div class="field">
-      <label for="coach">Coach token</label>
-      <input type="password" id="coach" autocomplete="off">
-    </div>
-    <div class="field">
-      <label for="owner">Your email</label>
-      <input type="email" id="owner" autocomplete="off" placeholder="you@example.org">
-    </div>
-    <div class="field">
-      <label for="label">What to call it</label>
-      <input type="text" id="label" autocomplete="off" placeholder="Phnom Penh cohort, 14 November">
-    </div>
-    <button id="make">Create the session</button>
-    <button id="make-test" class="ghost">Create a rehearsal</button>
-    <div id="make-msg"></div>
-    <div id="made" class="hidden"></div>
-  </div>
+  <!-- 2 December 2026, G: the "Start another session" form here needed the coach token,
+       which nobody has to hand, and sat under the unlock box looking like part of it. Rooms
+       are made on /new/, which emails G the links with no token. -->
+  <p class="hint" style="margin-top:18px">Need a new room? <a href="/skilldrills/public-speaking/new/">Set up a drill</a>
+  and the links arrive in your inbox.</p>
 </div>
 
 <script>
@@ -473,75 +446,6 @@
     });
   }
 
-  /* ---- creating another session -----------------------------------------
-     The coach token is a different credential from the facilitator one, and
-     deliberately so: a facilitator who runs one room should not be able to
-     mint rooms. It is never stored here and never put in the URL, where it
-     would land in history and in any screen share.
-
-     The facilitator token comes back ONCE. drill-create keeps only its hash,
-     so a lost one can be rotated but never read, which is why this shows it
-     large and says so. */
-  function makeSession(btn, isTest) {
-    var coach = document.getElementById('coach').value.trim();
-    var owner = document.getElementById('owner').value.trim();
-    var label = document.getElementById('label').value.trim();
-    if (!coach) { say('make-msg', 'err', 'The coach token first.'); return; }
-    if (!/^\S+@\S+\.\S+$/.test(owner)) {
-      say('make-msg', 'err', 'An email, so the room has an owner.'); return;
-    }
-    var was = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = 'Creating...';
-    say('make-msg', 'note', '');
-    fetch(API + 'drill-create', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ token: coach, owner: owner, label: label,
-                             test: isTest === true })
-    }).then(function (r) {
-      return r.json().catch(function () { return {}; })
-        .then(function (j) { return { status: r.status, j: j }; });
-    }).then(function (res) {
-      btn.disabled = false;
-      btn.textContent = was;
-      if (res.status === 403) {
-        say('make-msg', 'err', res.j && res.j.configured === false
-          ? 'No coach token is set on the site yet.'
-          : 'That coach token is not right.');
-        return;
-      }
-      if (!res.j || !res.j.ok || !res.j.session) {
-        say('make-msg', 'err', (res.j && res.j.error) || 'It did not take.');
-        return;
-      }
-      document.getElementById('coach').value = '';
-      say('make-msg', '', '');
-      var made = document.getElementById('made');
-      made.classList.remove('hidden');
-      made.innerHTML =
-        '<div class="msg note"><strong>' + esc(res.j.session) + '</strong>' +
-        (isTest ? ' &middot; rehearsal' : ' &middot; counts') +
-        '. Save the token now: it is stored only as a hash and cannot be ' +
-        'shown again.</div>' +
-        '<div class="made-token"></div>' +
-        '<div class="bar"><button class="small ghost" type="button" ' +
-        'id="copytok">Copy the token</button></div>' +
-        '<h2 style="margin-top:18px">Links for this session</h2>' +
-        '<div id="madetools"></div>';
-      made.querySelector('.made-token').textContent = res.j.token;
-      var ct = document.getElementById('copytok');
-      ct.onclick = function () { copy(res.j.token, ct); };
-      drawTools(res.j.session, 'madetools');
-    })['catch'](function () {
-      btn.disabled = false;
-      btn.textContent = was;
-      say('make-msg', 'err', 'No connection just then.');
-    });
-  }
-
-  document.getElementById('make').onclick = function () { makeSession(this, false); };
-  document.getElementById('make-test').onclick = function () { makeSession(this, true); };
 
   /* Only with an id. Otherwise this draws four links to a session nobody created. */
   if (SESSION) { initTools(); }
