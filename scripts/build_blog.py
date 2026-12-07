@@ -260,8 +260,8 @@ def render(meta, siblings, parts):
     "headline": "%s",
     "description": "%s",
     "inLanguage": "%s",
-    "author": { "@type": "Person", "name": "Galeno Chua" },
-    "publisher": { "@type": "Organization", "name": "The 5 Spheres of Empathy" },
+    "author": { "@type": "Person", "@id": "https://5spheresofempathy.com/#galeno", "name": "Galeno Chua", "url": "https://5spheresofempathy.com/" },
+    "publisher": { "@type": "Organization", "@id": "https://5spheresofempathy.com/#org", "name": "The 5 Spheres of Empathy" },
     "datePublished": "%s",
     "dateModified": "%s",
     "url": "%s%s"
