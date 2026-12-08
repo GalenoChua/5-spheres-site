@@ -63,6 +63,25 @@
   ]
 }
 </script>
+<style>
+  /* Form styles copied from /speaking/, prefixed sp- because the site stylesheet owns the bare names. */
+  .sp-form { max-width: 640px; margin-top: 10px; }
+  .sp-q { margin-top: 22px; border: 0; padding: 0; }
+  .sp-q > legend, .sp-q label.sp-l { display: block; font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: 1.02rem; color: var(--ink); margin-bottom: 8px; padding: 0; }
+  .sp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sp-field { width: 100%; box-sizing: border-box; padding: 13px 15px; font: inherit; font-size: 1rem;
+    border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+  .sp-field:focus { outline: 2px solid var(--ember); border-color: transparent; }
+  textarea.sp-field { min-height: 110px; resize: vertical; }
+  .sp-opt { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; cursor: pointer; line-height: 1.4; }
+  .sp-opt input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--ember); flex: 0 0 auto; }
+  .sp-send { margin-top: 26px; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+  .sp-say { margin-top: 14px; font-weight: 600; min-height: 1.4em; }
+  .sp-say.sp-bad { color: #9c3a28; }
+  .sp-hide { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 760px) { .sp-two { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <nav>
@@ -129,9 +148,26 @@
       <p>Uczestnicy oceniają się przed sesją i po niej, więc to, co się zmieniło, jest wynikiem, a nie wrażeniem.</p>
       <p>Prowadzę <a href="/speaking/">wystąpienia</a> na konferencjach i spotkaniach firmowych oraz sesje dla zespołów liderów. Napisz, czego potrzebuje twój zespół, a dobierzemy format.</p>
 
-      <div class="openbar" style="margin-top: 30px;">
-        <a class="btn" href="mailto:hello@5spheresofempathy.com?subject=Szkolenie%20dla%20zespo%C5%82u">Napisz w sprawie szkolenia &#8594;</a>
-      </div>
+
+      <h3 id="zapytanie" style="margin-top: 30px;">Napisz w sprawie szkolenia</h3>
+      <form class="sp-form" id="pl-form" name="szkolenie-zapytanie" method="POST" action="/pl/dziekuje/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="szkolenie-zapytanie">
+        <input type="hidden" name="source" id="pl-source" value="">
+        <p class="sp-hide"><label>Zostaw to pole puste <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="sp-q sp-two">
+          <div><label class="sp-l" for="pl-name">Imię i nazwisko</label><input class="sp-field" id="pl-name" name="name" autocomplete="name" required></div>
+          <div><label class="sp-l" for="pl-email">E-mail</label><input class="sp-field" id="pl-email" type="email" name="email" autocomplete="email" required></div>
+        </div>
+        <div class="sp-q sp-two">
+          <div><label class="sp-l" for="pl-org">Firma lub organizacja</label><input class="sp-field" id="pl-org" name="organisation" autocomplete="organization"></div>
+          <div><label class="sp-l" for="pl-size">Ile osób?</label><input class="sp-field" id="pl-size" name="team_size" placeholder="np. 12 menedżerów"></div>
+        </div>
+        <fieldset class="sp-q"><legend>Czego szukasz?</legend><label class="sp-opt"><input type="radio" name="format" value="Szkolenie dla zespołu" required><span>Szkolenie dla zespołu</span></label><label class="sp-opt"><input type="radio" name="format" value="Wystąpienie" required><span>Wystąpienie na konferencji lub wydarzeniu</span></label><label class="sp-opt"><input type="radio" name="format" value="Coaching" required><span>Coaching jeden na jeden</span></label><label class="sp-opt"><input type="radio" name="format" value="Jeszcze nie wiem" required><span>Jeszcze nie wiem</span></label></fieldset>
+        <div class="sp-q"><label class="sp-l" for="pl-msg">Czego potrzebuje twój zespół?</label><textarea class="sp-field" id="pl-msg" name="message" maxlength="3000"></textarea></div>
+        <button class="btn sp-send" id="pl-send" type="submit">Wyślij zapytanie</button>
+        <div class="sp-say" id="pl-say" role="status" aria-live="polite"></div>
+        <p style="margin-top: 10px; font-size: .9rem; color: var(--muted);">Odpowiadam w ciągu kilku dni. Używam tych danych tylko do odpowiedzi. <a href="/privacy/">Prywatność</a></p>
+      </form>
 
       <h2>Co mówią uczestnicy</h2>
       <ul>
@@ -171,6 +207,30 @@
   </div>
 </footer>
 <script src="/script.js"></script>
+<script>
+(function(){
+  /* Netlify Forms keeps each enquiry and emails it to G. "source" records where the
+     visitor came from: utm_source if the link carried one (the Google Business Profile
+     link should carry utm_source=gbp), otherwise the referring site, otherwise "direct".
+     Sent from the page so the visitor stays put; without JavaScript it posts natively
+     to /pl/dziekuje/. */
+  var form=document.getElementById("pl-form"), send=document.getElementById("pl-send"), say=document.getElementById("pl-say");
+  var q=new URLSearchParams(location.search), src=q.get("utm_source");
+  if(!src){ try{ src=document.referrer ? new URL(document.referrer).hostname : "direct"; }catch(e){ src="direct"; } }
+  document.getElementById("pl-source").value=src;
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    send.disabled=true; say.className="sp-say"; say.textContent="Wysyłanie...";
+    fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:new URLSearchParams(new FormData(form)).toString()})
+      .then(function(r){ if(!r.ok) throw new Error(r.status);
+        form.reset(); send.disabled=false; say.textContent="Dziękuję. Wiadomość do mnie dotarła, odezwę się w ciągu kilku dni."; })
+      .catch(function(){ send.disabled=false; say.className="sp-say sp-bad";
+        say.textContent="Nie udało się wysłać. Spróbuj ponownie albo napisz na hello@5spheresofempathy.com."; });
+  });
+})();
+</script>
+
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b4f0c82f4b4447798717e8cefda1dc07"}'></script>
 </body>
 </html>
