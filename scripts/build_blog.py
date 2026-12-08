@@ -411,6 +411,7 @@ NOINDEX = [
     ("/video/", "working footage"),
     ("/Course Core Competencies/", "internal planning, and the URL has spaces"),
     ("/pt2/", "ASC Credibility Programme session tool; it now says noindex itself"),
+    ("/apply.html", "cancelled founding-cohort page, redirected to /coaching/"),
 ]
 
 

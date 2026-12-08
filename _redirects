@@ -40,3 +40,8 @@
 /for-parents/                 /tools-for-parents/           301
 /tools-for-parents/feedback   /tools-for-parents/#feedback  301
 /tools-for-parents/feedback/  /tools-for-parents/#feedback  301
+
+# The founding cohort was cancelled. /apply.html stayed live and indexed, so a
+# stranger could apply for something that does not exist. 8 December 2026.
+/apply.html   /coaching/  301!
+/apply        /coaching/  301!
