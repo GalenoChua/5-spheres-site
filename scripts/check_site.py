@@ -202,6 +202,7 @@ REPORT_HOST = "cloudflareinsights.com"
 NO_BEACON = {
     "tools-for-parents/index.html": "the page promises no trackers",
     "tools-for-parents/telling-the-time/index.html": "the page promises no trackers",
+    "tools-for-parents/countries/index.html": "the page promises no trackers",
     "tools-for-parents/thanks/index.html": "the page promises no trackers",
 }
 

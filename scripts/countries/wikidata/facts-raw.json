@@ -1,0 +1,6375 @@
+{
+  "head" : {
+    "vars" : [ "iso2", "area", "pop", "hp", "hpEn", "hpElev" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6922335"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Nabi Yunis"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1026"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PS"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6020"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5227193"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1649074"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Heha"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2684"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BI"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "27834"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "13689450"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q513"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Everest"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "8848.86"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CN"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "9562910"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1404890000"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q513"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Everest"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "8848.86"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "NP"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "147181.254346"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "29164578"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4777"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Roraima"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2810"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GY"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "214970"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "878674"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q583"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mont Blanc"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4805.59"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "IT"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "302068"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "58850717"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q583"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mont Blanc"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4805.59"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "FR"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "643801"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "68605616"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q39231"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Fuji"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3777.24"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "JP"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "377973.68"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "123802000"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q38954"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Teide"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3715"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ES"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "505990"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "48592909"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q40758"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Damavand"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5610"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "IR"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1648195"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "92417700"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q40758"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Damavand"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5628"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "IR"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1648195"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "92417700"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41413"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ismoil Somoni Peak"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7495"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TJ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "143100"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "9504000"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43512"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "K2"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "8611"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PK"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "881913"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "255219554"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5059"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Aoraki / Mount Cook"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3724"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "NZ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "268021"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5307800"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60967"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Kinabalu"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4095"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MY"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "330803"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "34231700"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q176749"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Villingili"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5.1"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MV"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "298"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "436330"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q152294"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Nyangani"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2592"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ZW"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "390757"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "15178979"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q72303"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Ararat"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5137"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TR"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "783562"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "85372377"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q80344"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Olympus"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2917.727"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GR"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "131957"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10482487"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q203568"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Aragats"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4090"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AM"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "29743.423459"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2930450"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q200935"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Huascarán"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6768"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PE"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1285215.6"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "34157732"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q120306"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Logan"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5959"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "9984670"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "36991981"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1024"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Triglav"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2864"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SI"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "20271"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2066880"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1024"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Triglav"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2864"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "YU"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "255804"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "23271000"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1024"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Triglav"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2864"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "YU"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "255804"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "11998000"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43105"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Elbrus"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5642"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "RU"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "17098246"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "146119928"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q215471"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Hermon"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2813.95"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SY"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "185180"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "23865423"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130018"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Denali"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6190"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "US"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "9833517"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "340110988"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3375"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Zugspitze"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2962.06"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "DE"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "357587.77"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "83467117"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82019"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kanchenjunga"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "8586"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "IN"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3287593"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1326093247"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q74214"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cerro El Pital"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2730"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SV"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "21041"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6029976"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q233836"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ojos del Salado"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6893"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CL"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "756102"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "19458000"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q219986"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gangkhar Puensum"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7570"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BT"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "38394"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "787424"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140084"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hvannadalshnúkur"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2110"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "IS"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "103004"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "364260"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107635"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Paektu"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2744"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KP"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "120540"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "26418204"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q104674"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ben Nevis"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1344.527"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GB"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "242495"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "67326569"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81213"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gerlachovský štít"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2654.4"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SK"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "49033.720839"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5409407"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81213"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gerlachovský štít"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2655"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SK"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "49033.720839"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5409407"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14081"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chimborazo"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6263.47"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "EC"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "257204.27"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "16938986"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q26544"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "La Soufrière"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1235"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VC"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "389"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "109296"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q158526"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Monte Titano"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "739"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SM"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "61.2"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "34167"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q158526"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Monte Titano"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "756"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SM"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "61.2"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "34167"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47940"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bălănești Hill"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "430"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MD"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "33843.5"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2409207"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47490"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Doyle's Delight"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1124"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BZ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "22966"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "411106"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q239485"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Phou Bia"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2819"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "236800"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6858160"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q213704"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pico Bolívar"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4978"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VE"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "912050"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "31250306"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3388"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Grossglockner"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3798"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AT"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "83878.99"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "8979894"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q172070"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Kenya"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5199"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KE"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "581309"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "48468138"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123782"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Fansipan"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3143"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VN"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "331690"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "96208984"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123782"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Fansipan"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3147.3"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VN"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "331690"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "96208984"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116675"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Tenakourou"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "749"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BF"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "274200"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "23025776"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221666"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Stanley"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5109"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CD"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2345410"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "105789731"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221666"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Stanley"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5109"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "UG"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "241038"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "47123531"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q217457"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Shkhara"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5193.2"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GE"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "69700"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3929581"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q39739"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Aconcagua"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6962"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AR"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2780085"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "47327407"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q627508"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hoverla"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2061"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "UA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "603550"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "41167335"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q617511"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sněžka"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1603.3"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CZ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "78871"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10909500"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q62467"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Coma Pedrosa"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2942"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AD"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "468"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "89752"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q338790"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pico Simón Bolívar"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5775"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CO"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1141748"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "52321152"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q455963"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Apo"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2954"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PH"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "343448"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "112729484"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q257441"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Emi Koussi"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3445"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TD"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1284000"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "19319064"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q252362"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cerro Chirripó"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3820"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CR"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "51179.92"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5265575"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q271700"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Noshaq"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7492"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AF"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "652230"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "41454761"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q190562"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Cameroon"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4040"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CM"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "475442"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "28372687"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q203942"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Galdhøpiggen"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2468.854"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "NO"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "385207"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5627400"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24457"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kneiff"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "560"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LU"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2593.05"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "690959"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3403"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dufourspitze"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4634"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CH"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "41291"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "9104063"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q578862"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pico Cristóbal Colón"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5775"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CO"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1141748"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "52321152"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q594726"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Volcan Baru"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3475"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "74177.3"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4570133"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q238147"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pico de Orizaba"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5636"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MX"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1960647"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "132274416"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q739484"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pico da Neblina"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2994"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BR"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "8509360.85"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "214211951"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q746524"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Moldoveanu Peak"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2544"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "RO"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "238397"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "19053815"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q271901"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Banaba Island"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "81"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KI"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "811"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "134518"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q976055"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chappal Waddi"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2419"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "NG"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "923768"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "211400708"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q928681"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Pico"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2351"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PT"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "92225"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10347892"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q921447"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dziaržynkaja hara"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "345"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BY"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "207596.76"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "9056080"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q649162"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Shimbiris"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2460"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SO"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "637657"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "11031386"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q672936"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rysy"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2501"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PL"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "312683"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "37563071"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635179"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Afadja"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "885"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GH"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "238535"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "32833031"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q635179"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Afadja"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2904"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GH"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "238535"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "32833031"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q275435"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ras Dashen"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4533"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ET"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1129819"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "128691692"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q783742"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pico Duarte"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3101"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "DO"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "48670.82"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10760028"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q794684"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Aýrybaba"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3139"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TM"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "491210"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6117933"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q209341"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Musala"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2925.4"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BG"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "110993.6"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6423207"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1032812"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mountain of Smoke"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "134"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BH"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "786.5"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1569666"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1055965"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cerro Tres Kandú"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "842"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PY"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "406756"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6811297"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1055875"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cerro Las Minas"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2849"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "HN"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "112492"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "8303771"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q665000"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Grauspitz"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2599"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LI"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "160.5"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "37922"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q632489"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Niulakita"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4.6"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TV"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "25.63"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10643"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q494645"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hallasan"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1947.06"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KR"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "100295"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "51466201"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1045888"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Puncak Jaya"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4884"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ID"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1916907"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "275439000"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q277441"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Wilhelm"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4509"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PG"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "462840"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "8935000"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q272593"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nevado Sajama"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6542"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BO"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1098581"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "12244159"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q769525"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Bintumani"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1945"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SL"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "71740"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7557212"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q747618"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kékes"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1014"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "HU"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "93011.4"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "9603634"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q771431"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Aukštojas Hill"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "293.84"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LT"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "65300"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2860002"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q689106"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Møllehøj"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "170.86"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "DK"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "42925.46"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5822863"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q725591"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Bazardüzü"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2706"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AZ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "86600"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10180770"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q725591"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Bazardüzü"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4466"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AZ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "86600"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10180770"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q499108"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pico do Fogo"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2829"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CV"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4033"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "555988"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q322824"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Signal de Botrange"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "694.24"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BE"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "30688"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "11825551"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1091113"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hüiten Peak"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4374"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MN"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1564116"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3409939"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1056103"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "El Cerro del Aripo"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "940"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TT"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5128"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1369125"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1068860"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cheekha Dar"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3611"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "IQ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "437072"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "38274618"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q214011"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kebnekaise"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2096.8"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SE"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "447425.16"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10609460"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q211529"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Khan Tengri"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7010"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KZ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2724910"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "20139914"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q822326"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Tahat"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3003"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "DZ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2381741"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "46164219"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q818467"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Volcán Tajumulco"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4203"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GT"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "108889"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "17263239"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1055837"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cerro Catedral"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "513.7"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "UY"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "176215"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3444263"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1069352"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chemin des Révoires"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "162"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MC"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2.08"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "38857"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1053000"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vatican Hill"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "75"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "0.44"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "949"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1053000"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vatican Hill"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "75"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "0.44"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "764"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1053000"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vatican Hill"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "75"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "0.44"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "746"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1053000"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vatican Hill"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "75"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "0.44"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "711"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1053000"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vatican Hill"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "75"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "0.44"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "618"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1053000"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vatican Hill"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "75"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "0.44"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "605"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1053000"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vatican Hill"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "75"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "0.44"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "594"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1053000"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vatican Hill"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "75"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "0.44"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "572"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1053000"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vatican Hill"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "75"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "0.44"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "466"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q216035"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Halti"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1361.4"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "FI"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "338478.34"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5652881"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q519822"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Khazret Sultan"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4643"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "UZ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "448978"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "34915100"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q518353"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Likiep Atoll"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MH"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "181"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "53127"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q500275"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yushan Main Peak"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3952"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TW"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "36197"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "23262544"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q837723"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Maglić"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2386"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "51209.2"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3816459"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q837723"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Maglić"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2386"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "51187"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3816459"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q837723"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Maglić"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2386"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3816459"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q819979"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Olympus"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1952"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CY"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "9242.45"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1344976"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1147814"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Silisili"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1858"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "WS"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2842"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "200010"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1146327"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pidurutalagala"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2524"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LK"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "65610"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "21444000"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1140075"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Doi Inthanon"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2565"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TH"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "513119.5"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "66188503"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q332762"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jengish Chokusu"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7439"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KG"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "199951"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7281800"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q311330"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Qurnat as Sawda'"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3088"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LB"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10452"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6100075"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q733132"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thabana Ntlenyana"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3482"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LS"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "30355"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2007201"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q737859"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Karisimbi"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4507"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "RW"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "26338"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "14569341"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q503433"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jbel Toubkal"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4167"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "446550"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "36828330"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q503368"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Carrauntoohil"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1038.6"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "IE"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "69797"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5149139"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1261902"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jabal Umm ad Dami"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1854"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "JO"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "89341"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10428241"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1261915"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jebel Shams"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3018"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "OM"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "309500"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4829480"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1261892"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jabal Sawda"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3207"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2250000"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "33000000"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849129"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Richard-Molard"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1752"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GN"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "245857"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "17521167"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849129"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Richard-Molard"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1752"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CI"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "322463"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "31165654"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1140642"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Catherine"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2629"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "EG"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1010407.87"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "114535772"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1140642"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Catherine"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2637"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "EG"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1010407.87"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "114535772"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1122342"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gaiziņkalns"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "311.94"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LV"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "64593.77"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1845096"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1122342"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gaiziņkalns"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "311.94"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LV"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "61760.39"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1845096"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q720209"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bukit Timah"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "163.63"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SG"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "719.1"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5866139"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q760819"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Popomanaseu"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2335"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SB"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "28400"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "611343"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q746274"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Alvernia"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "63"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BS"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "13878"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "399440"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q539772"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Phnom Aural"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1813"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KH"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "181035"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "17423880"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q525281"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Saint Catherine"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "840"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GD"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "348.5"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "114299"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q540520"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Meron"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1208"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "IL"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "20770"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "9840000"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1147144"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Maromokotro"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2876"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MG"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "587295"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "31964956"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1145743"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pico Turquino"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1974"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CU"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "109884"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10985974"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q885798"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Blue Mountain Peak"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2256"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "JM"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10991.90954"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2697983"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q870063"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hkakabo Razi"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5881"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MM"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "676577.2"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "53370609"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q923330"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mont Sokbaro"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "658"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BJ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "114763"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "14111034"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1518286"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pico Basilé"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3011"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GQ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "28051"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1847549"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1510436"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mulanje Massif"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3002"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MW"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "118484"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "17563749"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1471391"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pico de São Tomé"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2024"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ST"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1001"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "204327"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3210770"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mont Bengoué"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1070"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "267667"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2025137"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109837809"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Monte Torin"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "262"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GW"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "36125"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1861283"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98596662"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Népin Cliff"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "531"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SN"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "196722"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "16876720"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3183447"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dinara"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1831"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "HR"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "56594"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3871833"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q527548"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Karthala"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2361"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KM"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2034"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "902348"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q504991"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Suur Munamägi"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "317.4"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "EE"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "45335"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1369995"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1191219"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Ngerchelchuus"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "242"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PW"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "465.550362"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "21729"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1236265"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dolohmwar"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "791"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "FM"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "702"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "75817"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1232136"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jebel ech Chambi"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1544"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TN"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "163610"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "11565204"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q860146"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bikku Bitti"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2267"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LY"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1759540"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7381023"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q897834"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brandberg"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2573"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "NA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "825615"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2533794"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q912579"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Korab"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2764"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AL"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "28748"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2811655"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q912579"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Korab"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2764"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MK"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "25713"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1836713"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1269774"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Liamuiga"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1156"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KN"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "271.95"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "46922"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1261935"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jabal an Nabi Shu'ayb"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3666"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "YE"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "455503"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "28250420"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1348116"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Moco"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2619"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AO"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1246700"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "36749906"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1718336"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Obama"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "402"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AG"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "440.29"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "101489"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1638549"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Morne Diablotins"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1447"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "DM"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "751.096551"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "74656"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1633034"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Qurayn Abu al Bawl"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "103"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "QA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "11437"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2639211"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1353678"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Monte Binga"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2436"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MZ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "801590"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "29668834"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1337951"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Emlembe"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1862"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SZ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "17364"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1230506"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1301834"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Scenery"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "870"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "NL"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "42201"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "17100715"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1753730"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Emba Soira"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3013"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ER"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "117600"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3497000"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1753730"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Emba Soira"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3018"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ER"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "117600"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3497000"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1760978"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Piton de la Petite Rivière Noire"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "828"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MU"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2040"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1264613"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1579060"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Morne Seychellois"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "905"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SC"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "459"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "119773"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1883683"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mafadi"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3450"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ZA"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1220813"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "62027503"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1811114"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Gimie"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "952.4"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LC"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "617.012867"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "167591"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1753509"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Agou"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "986"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TG"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "56785"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7797694"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1003282"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bukit Pagon"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1850"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BN"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5765.313533"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "458949"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q948298"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kinyeti"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3187"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SS"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "644329"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "12575714"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1971319"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pic la Selle"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2674"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "HT"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "27750"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "10981229"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2092378"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cerro Mogotón"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2107"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "NI"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "120340"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5142098"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1454300"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Hombori"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1153"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ML"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1241231"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "22395489"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1394606"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Kibo"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5895"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TZ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "947303"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "57310019"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2114101"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mawson Peak"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2745"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AU"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7688287"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "27614411"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2667931"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Command Ridge"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "71"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "NR"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "21.2"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "13650"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2422162"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mont Ngaoui"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1410"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CF"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "622984"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5152421"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1950836"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Wuteve"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1440"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "LR"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "111369"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "5214030"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1850604"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ta' Dmejrek"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "253"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MT"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "316"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "553214"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1854502"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Hillaby"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "340"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BB"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "439"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "303431"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3492099"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jebel Jais"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1911"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AE"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "83600"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "9890400"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2696459"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mowdok tiang"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1054"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BD"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "147570"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "171466990"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3491942"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Otse Hill"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1491"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BW"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "581737"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2480244"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1539961"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tatamailau"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2963"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TL"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "14918.72"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1400638"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1520405"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kao"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1030"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "TO"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "748.506563"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "108020"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1513944"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Tomanivi"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1324"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "FJ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "18274"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "926276"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20568528"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Velika Rudoka"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2658"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "RS"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "88499"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6605168"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4116111"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mutla Ridge"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "140"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "KW"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "17818"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4464000"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4681407"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Addu City"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2.4"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MV"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "298"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "436330"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18351462"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mafinga Central"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2339"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ZM"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "752618"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "19610769"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1951029"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mousa Ali"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2028"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "DJ"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "23200"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1152944"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2595789"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kediet ej Jill"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "915"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "MR"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1030700"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "4736139"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2520348"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Deriba Caldera"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "3042"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SD"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1878000"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "40533330"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1542459"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mount Tabwemasana"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1879"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VU"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "12190"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "300019"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1549215"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Julianatop"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1280"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SR"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "163270"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "563402"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3113296"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mont Nabemba"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1020"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CG"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "342000"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "6142180"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3042286"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mont Idoukal-n-Taghès"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2022"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "NE"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1267000"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "21477348"
+      }
+    }, {
+      "hp" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2720697"
+      },
+      "hpEn" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Zla Kolata"
+      },
+      "hpElev" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2534"
+      },
+      "iso2" : {
+        "type" : "literal",
+        "value" : "ME"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "13883"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "617213"
+      }
+    }, {
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GM"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "11300"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2639916"
+      }
+    }, {
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SU"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "22402200"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "293047571"
+      }
+    }, {
+      "iso2" : {
+        "type" : "literal",
+        "value" : "DD"
+      },
+      "area" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "108179"
+      },
+      "pop" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "16111000"
+      }
+    } ]
+  }
+}
