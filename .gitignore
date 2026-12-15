@@ -133,3 +133,6 @@ video/*/verify_*.png
 .env
 .env.*
 !.env.example
+
+# countries tool build cache (Natural Earth download, 13 MB)
+scripts/countries/.cache/

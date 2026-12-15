@@ -1,0 +1,17 @@
+SELECT ?c ?iso2 ?num ?cap ?capRank
+  ?capEn ?capPl ?capZh ?capId ?capFr ?cont ?contEn
+WHERE {
+  { ?c wdt:P463 wd:Q1065 . } UNION { VALUES ?c { wd:Q237 wd:Q219060 } }
+  ?c wdt:P297 ?iso2 .
+  OPTIONAL { ?c wdt:P299 ?num . }
+  OPTIONAL {
+    ?c p:P36 ?cs . ?cs ps:P36 ?cap . ?cs wikibase:rank ?capRank .
+    FILTER NOT EXISTS { ?cs pq:P582 ?end . }
+    OPTIONAL { ?cap rdfs:label ?capEn FILTER(LANG(?capEn)="en") }
+    OPTIONAL { ?cap rdfs:label ?capPl FILTER(LANG(?capPl)="pl") }
+    OPTIONAL { ?cap rdfs:label ?capZh FILTER(LANG(?capZh)="zh-hans") }
+    OPTIONAL { ?cap rdfs:label ?capId FILTER(LANG(?capId)="id") }
+    OPTIONAL { ?cap rdfs:label ?capFr FILTER(LANG(?capFr)="fr") }
+  }
+  OPTIONAL { ?c wdt:P30 ?cont . ?cont rdfs:label ?contEn FILTER(LANG(?contEn)="en") }
+}

@@ -1,0 +1,7 @@
+SELECT ?iso2 ?area ?pop ?hp ?hpEn ?hpElev WHERE {
+  { ?c wdt:P463 wd:Q1065 . } UNION { VALUES ?c { wd:Q237 wd:Q219060 wd:Q35 } }
+  ?c wdt:P297 ?iso2 .
+  OPTIONAL { ?c wdt:P2046 ?area . }
+  OPTIONAL { ?c wdt:P1082 ?pop . }
+  OPTIONAL { ?c wdt:P610 ?hp . ?hp rdfs:label ?hpEn FILTER(LANG(?hpEn)="en") OPTIONAL { ?hp wdt:P2044 ?hpElev . } }
+}

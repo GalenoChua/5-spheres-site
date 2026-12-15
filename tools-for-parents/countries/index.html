@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countries of the World | The 5 Spheres of Empathy</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+<meta name="description" content="A free geography game for children. Name all 195 countries from their shape, find the capitals, and learn a fact about each one, in five languages with pinyin you can switch off.">
+<meta property="og:title" content="Countries of the World | The 5 Spheres of Empathy">
+<meta property="og:description" content="A free geography game for children. Name all 195 countries from their shape, find the capitals, and learn a fact about each one, in five languages with pinyin you can switch off.">
+<meta property="og:image" content="https://5spheresofempathy.com/og.png">
+<meta property="og:url" content="https://5spheresofempathy.com/tools-for-parents/countries/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://5spheresofempathy.com/tools-for-parents/countries/">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  /* ── Countries ─────────────────────────────────────────────────────
+     Built on the Telling the Time page and kept to the same rules: every
+     selector and id is prefixed geo-, and the palette is declared on .geo-app
+     so nothing here can repaint the rest of the site.
+
+     Every shape is drawn at the same size, Vatican City as big as Russia,
+     because a shape a child cannot see teaches nothing. The world map under
+     it is what shows the real size and place. ── */
+
+  .geo-app {
+    --geo-card: #fffdfa;
+    --geo-ink: var(--ink);
+    --geo-muted: var(--muted);
+    --geo-line: var(--line);
+    --geo-ember: var(--ember);
+    --geo-good: #46713a;
+    --geo-bad: #9c3a28;
+    --geo-try: #8a5a12;
+    --geo-shape: #2f6470;
+    --geo-landmap: #ddd5c4;
+    --geo-shadow: 0 6px 22px rgba(29,42,82,.08);
+    max-width: 760px; margin: 0 auto; padding: 0 22px 10px;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .geo-head { display: flex; align-items: center; justify-content: space-between;
+              gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .geo-apptitle { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700; color: var(--geo-ink); margin: 0; }
+  .geo-langs, .geo-tlangs { display: flex; gap: 6px; }
+  .geo-tlangs { gap: 4px; flex-wrap: wrap; }
+  .geo-langs button, .geo-tlangs button, .geo-conts button {
+    border: 1.5px solid var(--geo-line); background: var(--geo-card); color: var(--geo-muted);
+    border-radius: 999px; padding: 7px 14px; font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer;
+  }
+  .geo-tlangs button { padding: 5px 11px; font-size: .82rem; }
+  .geo-langs button[aria-pressed="true"], .geo-tlangs button[aria-pressed="true"], .geo-conts button[aria-pressed="true"] {
+    background: var(--geo-ink); border-color: var(--geo-ink); color: var(--paper);
+  }
+  .geo-levels { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 4px; }
+  .geo-levels button {
+    flex: 1 1 auto; min-width: 76px; border: 1.5px solid var(--geo-line);
+    background: var(--geo-card); color: var(--geo-ink); border-radius: 12px;
+    padding: 10px 8px; font: inherit; font-size: .92rem; font-weight: 700; cursor: pointer; line-height: 1.2;
+  }
+  .geo-levels button .geo-n { display: block; font-size: .72rem; color: var(--geo-muted); font-weight: 600; }
+  .geo-levels button[aria-pressed="true"] { background: var(--geo-good); border-color: var(--geo-good); color: var(--paper); }
+  .geo-levels button[aria-pressed="true"] .geo-n { color: rgba(250,246,239,.9); }
+  .geo-conts { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 0; }
+  .geo-conts button { padding: 5px 12px; font-size: .85rem; }
+
+  .geo-panel { background: var(--geo-card); border: 1.5px solid var(--geo-line);
+               border-radius: 18px; padding: 18px; box-shadow: var(--geo-shadow); margin-top: 12px; }
+  .geo-prompt { font-size: 1.15rem; font-weight: 700; text-align: center; min-height: 1.6em; margin: 0 0 4px; color: var(--geo-ink); }
+  .geo-sub { font-size: .95rem; color: var(--geo-muted); text-align: center; margin: 0 0 10px; }
+  .geo-shapewrap { display: flex; justify-content: center; margin: 4px 0 6px; }
+  .geo-shapewrap svg { width: min(70vw, 280px); height: min(70vw, 280px); display: block; }
+  .geo-mapwrap { display: flex; justify-content: center; margin: 4px 0 8px; }
+  .geo-mapwrap svg { width: min(100%, 360px); height: auto; display: block; }
+  .geo-mapwrap[hidden] { display: none; }
+
+  .geo-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+  .geo-choice {
+    border: 1.5px solid var(--geo-line); background: var(--paper); color: var(--geo-ink);
+    border-radius: 14px; padding: 12px 16px; font: inherit; font-size: 1.1rem; font-weight: 800;
+    cursor: pointer; min-width: 130px; max-width: 100%; line-height: 1.25;
+  }
+  .geo-choice small { display: block; font-size: .8rem; font-weight: 600; color: var(--geo-muted); }
+  .geo-choice.geo-good { background: var(--geo-good); border-color: var(--geo-good); color: var(--paper); }
+  .geo-choice.geo-bad  { background: var(--geo-bad);  border-color: var(--geo-bad);  color: var(--paper); }
+  .geo-choice.geo-good small, .geo-choice.geo-bad small { color: rgba(250,246,239,.9); }
+  .geo-choice:disabled { cursor: default; }
+
+  .geo-feedback { text-align: center; font-size: 1.2rem; font-weight: 800; min-height: 1.5em; margin: 10px 0 2px; color: var(--geo-ink); }
+  .geo-feedback.geo-is-good { color: var(--geo-good); }
+  .geo-feedback.geo-is-try  { color: var(--geo-try); }
+
+  .geo-answer { border-top: 1.5px solid var(--geo-line); margin-top: 12px; padding-top: 12px; }
+  .geo-answer[hidden] { display: none; }
+  .geo-answer h3 { font-family: 'Fraunces', serif; text-align: center; font-size: 1.5rem; margin: 0; color: var(--geo-ink); }
+  .geo-answer .geo-py { text-align: center; color: var(--geo-muted); margin: 0 0 8px; }
+  .geo-names { list-style: none; padding: 0; margin: 6px auto 10px; max-width: 420px; }
+  .geo-names li { display: flex; gap: 10px; padding: 4px 0; border-bottom: 1px dashed var(--geo-line); }
+  .geo-names li span:first-child { flex: 0 0 64px; color: var(--geo-muted); font-weight: 700; font-size: .85rem; padding-top: 2px; }
+  .geo-names small { color: var(--geo-muted); }
+  .geo-facts { list-style: none; padding: 0; margin: 0 auto; max-width: 420px; line-height: 1.5; }
+  .geo-facts li { padding: 3px 0; }
+  .geo-facts b { color: var(--geo-ink); }
+  .geo-facts small { color: var(--geo-muted); }
+
+  .geo-controls { display: flex; gap: 8px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+  .geo-controls button {
+    border: 1.5px solid var(--geo-line); background: var(--geo-card); color: var(--geo-ink);
+    border-radius: 12px; padding: 11px 18px; font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
+  }
+  .geo-controls button.geo-primary { background: var(--geo-ink); border-color: var(--geo-ink); color: var(--paper); }
+  .geo-score { text-align: center; color: var(--geo-muted); font-size: .9rem; margin-top: 6px; }
+
+  .geo-pytoggle { display: none; justify-content: center; align-items: center; gap: 8px; margin: 10px 0 2px; font-size: .9rem; color: var(--geo-muted); }
+  .geo-pytoggle.geo-show { display: flex; }
+  .geo-pytoggle button {
+    border: 1.5px solid var(--geo-line); background: var(--geo-card); color: var(--geo-ink);
+    border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 700; cursor: pointer; font-size: .9rem;
+  }
+  .geo-pytoggle button[aria-pressed="true"] { background: var(--geo-ink); border-color: var(--geo-ink); color: var(--paper); }
+
+  .geo-trivia { margin-top: 18px; }
+  .geo-trivia-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  #geo-trivialabel { font-weight: 800; color: var(--geo-ink); font-size: 1rem; }
+  .geo-flip { display: block; width: 100%; border: 0; background: none; padding: 0; cursor: pointer; perspective: 1200px; font: inherit; }
+  .geo-flip-inner { position: relative; width: 100%; min-height: 150px; transition: transform .5s; transform-style: preserve-3d; }
+  .geo-flip.geo-flipped .geo-flip-inner { transform: rotateY(180deg); }
+  .geo-flip-face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border: 1.5px solid var(--geo-line); border-radius: 16px; padding: 16px;
+    display: flex; align-items: center; justify-content: center; text-align: center; box-shadow: var(--geo-shadow);
+  }
+  .geo-flip-front { background: var(--geo-ink); color: var(--paper); font-weight: 800; font-size: 1.02rem; line-height: 1.35; flex-direction: column; gap: 6px; }
+  .geo-flip-front .geo-big { font-size: 1.5rem; }
+  .geo-flip-back { background: var(--geo-card); color: var(--geo-ink); transform: rotateY(180deg); font-size: .98rem; line-height: 1.5; flex-direction: column; gap: 4px; }
+  .geo-flip-back .geo-py { color: var(--geo-muted); font-size: .88rem; }
+  .geo-trivia-tip { text-align: center; color: var(--geo-muted); font-size: .82rem; margin: 8px 0 2px; }
+  .geo-trivia-tip a { color: var(--ember); font-weight: 600; text-decoration: none; }
+  .geo-note { text-align: center; color: var(--geo-muted); font-size: .85rem; margin: 18px 0 4px; }
+
+  @media (max-width: 420px) {
+    .geo-apptitle { font-size: 1.1rem; }
+    .geo-choice { min-width: 0; flex: 1 1 40%; font-size: 1rem; padding: 11px 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .geo-flip-inner { transition: none; } }
+
+  /* Same as the clock page: no generic body-copy link style on the site,
+     and the menu scrolls away on phones so it does not cover the app. */
+  .tfp-copy a { color: var(--ember); font-weight: 600; text-decoration: none; }
+  .tfp-copy a:hover { text-decoration: underline; }
+  .tfp-copy p + p { margin-top: 14px; }
+  @media (max-width: 900px) { nav { position: static; } }
+</style>
+</head>
+
+<body class="resource-page">
+
+<nav>
+  <div class="wrap">
+    <a class="mark" href="/">The 5 Spheres<span>.</span></a>
+    <div class="nav-links">
+      <div class="nav-group">
+        <a class="cta" href="/the-book/">The Book</a>
+        <div class="nav-menu">
+          <div class="nav-menu-inner">
+            <a href="/the-book/">Reserve the Field Guide<span>How to Build Something That Outlives You</span></a>
+            <a href="/the-method/">The Method<span>The five spheres, and how they work</span></a>
+            <a href="/resources/">Tools and downloads<span>Worksheets, checklists and reference sheets</span></a>
+            <a href="/bsfp-accelerator/">Business Sustainability<span>Free eighteen lesson course</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a class="cta" href="/skilldrills/">Work with me</a>
+        <div class="nav-menu">
+          <div class="nav-menu-inner">
+            <a href="/speaking/">Speaking<span>Talks and team workshops</span></a>
+            <a href="/coaching/">Coaching<span>Human Intelligence, run one to one</span></a>
+            <a href="/skilldrills/">Skill Drills<span>Two hours on one skill</span></a>
+            <a href="/events/">Events<span>Live sessions on the method</span></a>
+            <a href="/agree-to-disagree/">Agree to Disagree<span>The live leadership roundtable</span></a>
+            <a href="/sustainability-tours/">Sustainability Tours<span>Behind the scenes, in person and virtual</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="cta" href="/tools-for-parents/">For Parents</a>
+      <div class="nav-group">
+        <a class="cta" href="/#about">About + Contact</a>
+        <div class="nav-menu">
+          <div class="nav-menu-inner">
+            <a href="/#about">About G<span>Galeno Chua, Mr. G to most rooms</span></a>
+            <a href="/community/">Community<span>Three ways to be in the room</span></a>
+            <a href="/field-notes/">Field Notes<span>Recaps, field reports and research</span></a>
+            <a href="mailto:hello@5spheresofempathy.com">Contact<span>hello@5spheresofempathy.com</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="cta" href="https://app.5spheresofempathy.com/start">Log in</a>
+      <a class="cta nav-primary" href="/the-book/#reserve">Reserve the book</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero-dark">
+  <div class="deco"></div>
+  <div class="wrap-narrow">
+    <div class="kicker"><a href="/tools-for-parents/" style="color:inherit">Tools for Parents</a></div>
+    <h1>Countries of the World</h1>
+    <p>Look at a country's shape and name it, then find its capital. All 195 countries, every name in five languages, and a fact worth remembering for each one. Works on a phone, a tablet and a desktop, with nothing to install and nothing to sign up for.</p>
+  </div>
+</header>
+
+<section>
+  <div class="geo-app" id="geo-app">
+
+    <div class="geo-head">
+      <h2 class="geo-apptitle" id="geo-apptitle">Countries of the World</h2>
+      <div class="geo-langs" role="group" aria-label="App language">
+        <button type="button" data-geo-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-geo-lang="pl" aria-pressed="false">PL</button>
+        <button type="button" data-geo-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" data-geo-lang="id" aria-pressed="false">ID</button>
+        <button type="button" data-geo-lang="fr" aria-pressed="false">FR</button>
+      </div>
+    </div>
+
+    <div class="geo-levels" role="group" aria-label="Level">
+      <button type="button" data-geo-level="1" aria-pressed="true"><span class="geo-lv"></span><span class="geo-n"></span></button>
+      <button type="button" data-geo-level="2" aria-pressed="false"><span class="geo-lv"></span><span class="geo-n"></span></button>
+      <button type="button" data-geo-level="3" aria-pressed="false"><span class="geo-lv"></span><span class="geo-n"></span></button>
+      <button type="button" data-geo-level="4" aria-pressed="false"><span class="geo-lv"></span><span class="geo-n"></span></button>
+    </div>
+    <div class="geo-conts" id="geo-conts" role="group" aria-label="Continent"></div>
+
+    <div class="geo-panel">
+      <p class="geo-prompt" id="geo-prompt"></p>
+      <p class="geo-sub" id="geo-sub"></p>
+
+      <div class="geo-shapewrap">
+        <svg id="geo-shape" viewBox="0 0 300 300" role="img" aria-label="The shape of a country">
+          <path id="geo-shapepath" fill="var(--geo-shape)" fill-rule="evenodd" stroke="var(--geo-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="geo-mapwrap" id="geo-mapwrap">
+        <svg id="geo-map" viewBox="0 0 360 180" role="img" aria-label="World map showing where the country is">
+          <path id="geo-land" fill="var(--geo-landmap)"/>
+          <circle id="geo-dotring" r="9" fill="none" stroke="var(--geo-ember)" stroke-width="2"/>
+          <circle id="geo-dot" r="4" fill="var(--geo-ember)"/>
+        </svg>
+      </div>
+
+      <div class="geo-row" id="geo-choices"></div>
+      <div class="geo-feedback" id="geo-feedback" role="status" aria-live="polite"></div>
+
+      <div class="geo-answer" id="geo-answer" hidden>
+        <h3 id="geo-aname"></h3>
+        <p class="geo-py" id="geo-apy"></p>
+        <ul class="geo-facts" id="geo-afacts"></ul>
+        <p class="geo-sub" id="geo-namesin" style="margin-top:12px"></p>
+        <ul class="geo-names" id="geo-names"></ul>
+      </div>
+
+      <div class="geo-controls">
+        <button type="button" id="geo-next" class="geo-primary"></button>
+        <button type="button" id="geo-reveal"></button>
+      </div>
+      <p class="geo-score" id="geo-score"></p>
+
+      <div class="geo-pytoggle" id="geo-pytoggle">
+        <span>Pinyin</span>
+        <button type="button" id="geo-pyon" aria-pressed="true">On</button>
+        <button type="button" id="geo-pyoff" aria-pressed="false">Off</button>
+      </div>
+    </div>
+
+    <div class="geo-trivia">
+      <div class="geo-trivia-head">
+        <span id="geo-trivialabel">Did you know?</span>
+        <div class="geo-tlangs" role="group" aria-label="Fact language">
+          <button type="button" data-geo-t="en" aria-pressed="true">EN</button>
+          <button type="button" data-geo-t="pl" aria-pressed="false">PL</button>
+          <button type="button" data-geo-t="zh" aria-pressed="false">中文</button>
+          <button type="button" data-geo-t="id" aria-pressed="false">ID</button>
+          <button type="button" data-geo-t="fr" aria-pressed="false">FR</button>
+        </div>
+      </div>
+      <button type="button" class="geo-flip" id="geo-flip" aria-label="Flip the card">
+        <div class="geo-flip-inner">
+          <div class="geo-flip-face geo-flip-front" id="geo-flipfront"></div>
+          <div class="geo-flip-face geo-flip-back" id="geo-flipback"></div>
+        </div>
+      </button>
+      <p class="geo-trivia-tip" id="geo-triviatip"></p>
+    </div>
+
+    <p class="geo-note" id="geo-note"></p>
+  </div>
+</section>
+
+<section class="more tfp-copy">
+  <div class="wrap-narrow">
+    <div class="label">How this works</div>
+    <h2>Nothing is collected</h2>
+    <p>No accounts, no adverts, no third party trackers and no analytics on this page. Nothing you or your child does here is sent anywhere. The app remembers five things in your own browser on your own device, the level, the continent, the app language, the fact language and whether pinyin is showing, and it keeps them nowhere else. Clear your browser data and they are gone.</p>
+    <p>The 195 are the 193 members of the United Nations, plus Palestine and Vatican City. Shapes come from Natural Earth, names from the Unicode list your phone already uses, and capitals and facts from Wikidata. Each world record links to where it comes from. Some faraway islands are left off a shape so the main outline is easy to see, and every shape is drawn at the same size, so the small map shows how big a country really is.</p>
+    <p>Israel and Palestine have no capital question. Where the capital is, is disputed, and a children's game is not the place to settle it.</p>
+    <p>The one thing I would ask for is how it went. The <a href="/tools-for-parents/#feedback">feedback form</a> is anonymous, it asks for no personal details and you send it only if you want to.</p>
+    <p><a href="/tools-for-parents/">Back to Tools for Parents</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>The 5 Spheres of Empathy &middot; Galeno Chua &middot; Warsaw</div>
+    <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="mailto:hello@5spheresofempathy.com">Get in touch</a> &nbsp;&middot;&nbsp; <a href="/privacy/">Privacy</a> &nbsp;&middot;&nbsp; <a href="/pl/" lang="pl">Po polsku</a></div>
+  </div>
+</footer>
+
+<script src="/tools-for-parents/countries/data.js"></script>
+<script>
+/* Countries of the World.
+
+   The names, capitals, shapes and facts are all in data.js, which is built by
+   scripts/countries/build.mjs and is not edited by hand. This file is only the
+   game. The Polish, Chinese, Indonesian and French wording is a first draft
+   for a native speaker to check, as the clock's was.
+
+   The Chinese strings carry their pinyin in a trailing bracket, as on the
+   clock, so the pinyin switch strips the bracket rather than keeping a
+   second set of strings. */
+(function(){
+  "use strict";
+  var GEO = window.GEO || [];
+  var LANGS = ["en","pl","zh","id","fr"];
+  var LOCALE = { en:"en-GB", pl:"pl-PL", zh:"zh-CN", id:"id-ID", fr:"fr-FR" };
+  var CONTS = ["africa","asia","europe","namerica","samerica","oceania"];
+
+  var T = {
+    en:{ title:"Countries of the World",
+      levels:[["Warm-up","big countries, 2 choices"],["Shapes","every country"],["Capitals","find the capital"],["Tricky","same continent"]],
+      qshape:"Which country is this?", qcap:function(n){return "What is the capital of "+n+"?";},
+      sub:["The dot on the map shows where it is.","Every shape is drawn the same size, big country or small.","The capital is the city where the government works.","All the answers are on the same continent."],
+      next:"Next country", reveal:"Show answer",
+      good:["Yes! Well done.","That's right!","Perfect.","Spot on!"],
+      try:["Not quite, try again.","Close! Have another go.","Look at the shape again."],
+      score:function(c,t){return "Correct first time: "+c+" of "+t;},
+      all:"All", conts:{africa:"Africa",asia:"Asia",europe:"Europe",namerica:"North America",samerica:"South America",oceania:"Oceania"},
+      cap:"Capital", cont:"Continent", namesIn:"Its name in five languages",
+      people:function(n){return "About "+n+" people live here.";},
+      high:function(m){return "The highest point is "+m+" metres above the sea.";},
+      big:"One of the 10 biggest countries in the world.", small:"One of the 10 smallest countries in the world.",
+      states:function(s){return "It is made of "+s+".";},
+      know:"Did you know?", tip:"Tap the card to flip it", source:"Where this comes from",
+      note:"Made for working through together. Say each name out loud, then try it in another language." },
+    pl:{ title:"Kraje świata",
+      levels:[["Rozgrzewka","duże kraje, 2 odpowiedzi"],["Kształty","wszystkie kraje"],["Stolice","znajdź stolicę"],["Wyzwanie","ten sam kontynent"]],
+      qshape:"Jaki to kraj?", qcap:function(n){return "Jaka jest stolica kraju "+n+"?";},
+      sub:["Kropka na mapie pokazuje, gdzie leży.","Każdy kształt jest tej samej wielkości, czy kraj jest duży, czy mały.","Stolica to miasto, w którym pracuje rząd.","Wszystkie odpowiedzi są z tego samego kontynentu."],
+      next:"Następny kraj", reveal:"Pokaż odpowiedź",
+      good:["Tak! Brawo.","Dobrze!","Świetnie.","Zgadza się!"],
+      try:["Nie do końca, spróbuj jeszcze raz.","Blisko! Spróbuj ponownie.","Popatrz jeszcze raz na kształt."],
+      score:function(c,t){return "Dobrze za pierwszym razem: "+c+" z "+t;},
+      all:"Wszystkie", conts:{africa:"Afryka",asia:"Azja",europe:"Europa",namerica:"Ameryka Północna",samerica:"Ameryka Południowa",oceania:"Oceania"},
+      cap:"Stolica", cont:"Kontynent", namesIn:"Nazwa w pięciu językach",
+      people:function(n){return "Mieszka tu około "+n+" osób.";},
+      high:function(m){return "Najwyższy punkt: "+m+" m n.p.m.";},
+      big:"Jeden z 10 największych krajów świata.", small:"Jeden z 10 najmniejszych krajów świata.",
+      states:function(s){return "Dzieli się na "+s+".";},
+      know:"Ciekawostka", tip:"Dotknij kartę, aby ją odwrócić", source:"Skąd to wiemy",
+      note:"Do wspólnej nauki. Powiedz każdą nazwę na głos, a potem spróbuj w innym języku." },
+    zh:{ title:"世界上的国家 (shìjiè shàng de guójiā)",
+      levels:[["热身 (rèshēn)","大国，两个选项 (dà guó, liǎng gè xuǎnxiàng)"],["形状 (xíngzhuàng)","所有国家 (suǒyǒu guójiā)"],["首都 (shǒudū)","找首都 (zhǎo shǒudū)"],["挑战 (tiǎozhàn)","同一个大洲 (tóng yí gè dàzhōu)"]],
+      qshape:"这是哪个国家？(zhè shì nǎge guójiā?)", qcap:function(n,p){return n+"的首都是哪里？("+p+" de shǒudū shì nǎlǐ?)";},
+      sub:["地图上的点就是它的位置。(dìtú shàng de diǎn jiù shì tā de wèizhì.)","不管国家大小，形状都画成一样大。(bùguǎn guójiā dàxiǎo, xíngzhuàng dōu huà chéng yíyàng dà.)","首都是政府所在的城市。(shǒudū shì zhèngfǔ suǒzài de chéngshì.)","所有答案都在同一个大洲。(suǒyǒu dá'àn dōu zài tóng yí gè dàzhōu.)"],
+      next:"下一个国家 (xià yí gè guójiā)", reveal:"显示答案 (xiǎnshì dá'àn)",
+      good:["对了！很棒。(duì le! hěn bàng)","答对了！(dáduì le!)","完美。(wánměi)","没错！(méi cuò!)"],
+      try:["还不对，再试一次。(hái bú duì, zài shì yí cì)","很接近！再试试。(hěn jiējìn! zài shìshi)","再看看形状。(zài kànkan xíngzhuàng)"],
+      score:function(c,t){return "第一次就答对 (dì yī cì jiù dáduì)："+c+" / "+t;},
+      all:"全部 (quánbù)", conts:{africa:"非洲 (Fēizhōu)",asia:"亚洲 (Yàzhōu)",europe:"欧洲 (Ōuzhōu)",namerica:"北美洲 (Běiměizhōu)",samerica:"南美洲 (Nánměizhōu)",oceania:"大洋洲 (Dàyángzhōu)"},
+      cap:"首都 (shǒudū)", cont:"大洲 (dàzhōu)", namesIn:"五种语言的名字 (wǔ zhǒng yǔyán de míngzi)",
+      people:function(n,p){return "大约有"+n+"人住在这里。(dàyuē yǒu "+p+" rén zhù zài zhèlǐ.)";},
+      high:function(m){return "最高点海拔"+m+"米。(zuì gāo diǎn hǎibá "+m+" mǐ.)";},
+      big:"世界上面积最大的10个国家之一。(shìjiè shàng miànjī zuì dà de 10 gè guójiā zhī yī.)",
+      small:"世界上面积最小的10个国家之一。(shìjiè shàng miànjī zuì xiǎo de 10 gè guójiā zhī yī.)",
+      states:function(s,p){return "全国有"+s+"。(quánguó yǒu "+p+".)";},
+      know:"你知道吗？(nǐ zhīdào ma?)", tip:"点一下卡片翻面 (diǎn yíxià kǎpiàn fānmiàn)", source:"来源 (láiyuán)",
+      note:"适合一起学。把每个名字大声说出来，再用另一种语言试试。(shìhé yìqǐ xué. bǎ měi gè míngzi dàshēng shuō chūlái, zài yòng lìng yì zhǒng yǔyán shìshi.)" },
+    id:{ title:"Negara-Negara di Dunia",
+      levels:[["Pemanasan","negara besar, 2 pilihan"],["Bentuk","semua negara"],["Ibu kota","cari ibu kotanya"],["Tantangan","benua yang sama"]],
+      qshape:"Negara apa ini?", qcap:function(n){return "Apa ibu kota "+n+"?";},
+      sub:["Titik di peta menunjukkan letaknya.","Setiap bentuk digambar sama besar, negara besar maupun kecil.","Ibu kota adalah kota tempat pemerintah bekerja.","Semua jawaban ada di benua yang sama."],
+      next:"Negara berikutnya", reveal:"Tunjukkan jawaban",
+      good:["Ya! Hebat.","Benar!","Sempurna.","Tepat sekali!"],
+      try:["Belum tepat, coba lagi.","Hampir! Coba sekali lagi.","Lihat bentuknya lagi."],
+      score:function(c,t){return "Benar di percobaan pertama: "+c+" dari "+t;},
+      all:"Semua", conts:{africa:"Afrika",asia:"Asia",europe:"Eropa",namerica:"Amerika Utara",samerica:"Amerika Selatan",oceania:"Oseania"},
+      cap:"Ibu kota", cont:"Benua", namesIn:"Namanya dalam lima bahasa",
+      people:function(n){return "Sekitar "+n+" orang tinggal di sini.";},
+      high:function(m){return "Titik tertinggi berada "+m+" meter di atas permukaan laut.";},
+      big:"Salah satu dari 10 negara terbesar di dunia.", small:"Salah satu dari 10 negara terkecil di dunia.",
+      states:function(s){return "Terdiri dari "+s+".";},
+      know:"Tahukah kamu?", tip:"Ketuk kartu untuk membaliknya", source:"Sumbernya",
+      note:"Dibuat untuk dipelajari bersama. Ucapkan setiap nama dengan keras, lalu coba dalam bahasa lain." },
+    fr:{ title:"Les pays du monde",
+      levels:[["Échauffement","grands pays, 2 choix"],["Formes","tous les pays"],["Capitales","trouve la capitale"],["Défi","même continent"]],
+      qshape:"Quel est ce pays ?", qcap:function(n){return "Quelle est la capitale de ce pays : "+n+" ?";},
+      sub:["Le point sur la carte montre où il se trouve.","Chaque forme est dessinée à la même taille, grand pays ou petit.","La capitale est la ville où travaille le gouvernement.","Toutes les réponses sont sur le même continent."],
+      next:"Pays suivant", reveal:"Voir la réponse",
+      good:["Oui ! Bravo.","C'est ça !","Parfait.","Exactement !"],
+      try:["Pas tout à fait, essaie encore.","Presque ! Essaie encore une fois.","Regarde encore la forme."],
+      score:function(c,t){return "Juste du premier coup : "+c+" sur "+t;},
+      all:"Tous", conts:{africa:"Afrique",asia:"Asie",europe:"Europe",namerica:"Amérique du Nord",samerica:"Amérique du Sud",oceania:"Océanie"},
+      cap:"Capitale", cont:"Continent", namesIn:"Son nom en cinq langues",
+      people:function(n){return "Environ "+n+(/[a-z]$/.test(n)?" de":"")+" personnes vivent ici.";},
+      high:function(m){return "Le point le plus haut est à "+m+" mètres d'altitude.";},
+      big:"L'un des 10 plus grands pays du monde.", small:"L'un des 10 plus petits pays du monde.",
+      states:function(s){return "Il est formé de "+s+".";},
+      know:"Le savais-tu ?", tip:"Touche la carte pour la retourner", source:"D'où ça vient",
+      note:"Fait pour apprendre ensemble. Dis chaque nom à voix haute, puis essaie dans une autre langue." }
+  };
+  var SHORT = { en:"EN", pl:"PL", zh:"中文", id:"ID", fr:"FR" };
+
+  var $=function(id){return document.getElementById(id);};
+  function load(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
+  function save(key,val){ try{ localStorage.setItem(key,val); }catch(e){} }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+  var lang="en", level=1, cont="all", pyOn=true, tlang="en";
+  var correct=0, total=0, cur=null, choices=[], answered=false, firstTry=true, deck=[], factIdx=0, wrong={};
+
+  var sl=load("geo-lang");  if(sl && T[sl]) lang=sl;
+  var sv=load("geo-level"); if(sv && /^[1-4]$/.test(sv)) level=parseInt(sv,10);
+  var sc=load("geo-cont");  if(sc && (sc==="all" || CONTS.indexOf(sc)>-1)) cont=sc;
+  var sp=load("geo-pyon");  if(sp==="0") pyOn=false;
+  var st=load("geo-tlang"); if(st && T[st]) tlang=st;
+
+  function stripPy(s, forLang){
+    if(pyOn || (forLang||lang)!=="zh" || typeof s!=="string") return s;
+    return s.replace(/\s*\([^()]*\)\s*$/,"").trim();
+  }
+  function bare(s){ return String(s).replace(/\s*\([^()]*\)\s*$/,"").trim(); }
+
+  /* People counts, written the way a child would say them in each language:
+     "38 million", "38 milionów", "3800万", "38 juta", "38 millions". */
+  function people(n, l){
+    if(!n) return "";
+    if(n<10000) return new Intl.NumberFormat(LOCALE[l]).format(Math.round(n/10)*10);
+    return new Intl.NumberFormat(LOCALE[l],{notation:"compact",compactDisplay:"long",maximumSignificantDigits:2}).format(n);
+  }
+  function zhNumPy(s){ return s.replace(/万/g," wàn").replace(/亿/g," yì"); }
+  function metres(m, l){ return new Intl.NumberFormat(LOCALE[l]).format(m); }
+
+  /* Which countries a level draws from. Warm-up keeps to the big ones, which a
+     child has a chance of knowing; falls back to the whole continent when the
+     continent has too few big countries to make a game of it. */
+  function pool(){
+    var p = GEO.filter(function(c){ return c.d && (cont==="all" || c.cont===cont); });
+    if(level===1){ var big=p.filter(function(c){ return c.area>=300000; }); if(big.length>=6) p=big; }
+    if(level===3) p=p.filter(function(c){ return c.cap; });
+    return p;
+  }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function pickOthers(from, n, not){
+    var seen={}; seen[not.iso]=1; var out=[];
+    shuffle(from.slice()).forEach(function(c){ if(out.length<n && !seen[c.iso]){ seen[c.iso]=1; out.push(c); } });
+    return out;
+  }
+
+  function newQuestion(){
+    if(!deck.length) deck=shuffle(pool().slice());
+    cur=deck.pop(); if(!cur) return;
+    var p=pool(), others;
+    if(level===1){
+      var far=p.filter(function(c){ return c.cont!==cur.cont; });
+      others=pickOthers(far.length?far:p, 1, cur);
+    } else if(level===2){
+      others=pickOthers(p, 3, cur);
+    } else {
+      var near=GEO.filter(function(c){ return c.d && c.cont===cur.cont && (level!==3 || c.cap); });
+      others=pickOthers(near.length>=4?near:p, 3, cur);
+    }
+    choices=shuffle([cur].concat(others));
+    answered=false; firstTry=true; wrong={}; factIdx=Math.floor(Math.random()*1000);
+    $("geo-feedback").textContent=""; $("geo-feedback").className="geo-feedback";
+    $("geo-flip").classList.remove("geo-flipped");
+    render();
+  }
+
+  function choiceHTML(c){
+    var main, py="";
+    if(level===3){ main=c.cap[lang]; py=c.cap.py; } else { main=c.name[lang]; py=c.name.py; }
+    return esc(main)+(lang==="zh" && pyOn ? "<small>"+esc(py)+"</small>" : "");
+  }
+
+  function render(){
+    var t=T[lang];
+    $("geo-app").lang = lang==="zh" ? "zh-Hans" : lang;
+    $("geo-apptitle").textContent=stripPy(t.title);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-geo-lang]"),function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-geo-lang")===lang?"true":"false"); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-geo-level]"),function(b){
+      var n=parseInt(b.getAttribute("data-geo-level"),10);
+      b.setAttribute("aria-pressed", n===level?"true":"false");
+      b.querySelector(".geo-lv").textContent=stripPy(t.levels[n-1][0]);
+      b.querySelector(".geo-n").textContent=stripPy(t.levels[n-1][1]);
+    });
+    var ch='<button type="button" data-geo-cont="all" aria-pressed="'+(cont==="all")+'">'+esc(stripPy(t.all))+'</button>';
+    CONTS.forEach(function(k){ ch+='<button type="button" data-geo-cont="'+k+'" aria-pressed="'+(cont===k)+'">'+esc(stripPy(t.conts[k]))+'</button>'; });
+    $("geo-conts").innerHTML=ch;
+    $("geo-pytoggle").classList.toggle("geo-show", lang==="zh" || tlang==="zh");
+    $("geo-pyon").setAttribute("aria-pressed", pyOn?"true":"false");
+    $("geo-pyoff").setAttribute("aria-pressed", pyOn?"false":"true");
+    $("geo-next").textContent=stripPy(t.next);
+    $("geo-reveal").textContent=stripPy(t.reveal);
+    $("geo-reveal").hidden=answered;
+    $("geo-score").textContent=stripPy(t.score(correct,total));
+    $("geo-note").textContent=stripPy(t.note);
+    if(!cur) return;
+
+    $("geo-prompt").textContent = level===3 ? stripPy(t.qcap(cur.name[lang], cur.name.py)) : stripPy(t.qshape);
+    $("geo-sub").textContent=stripPy(t.sub[level-1]);
+    $("geo-shapepath").setAttribute("d", cur.d);
+    $("geo-dot").setAttribute("cx",cur.dot[0]); $("geo-dot").setAttribute("cy",cur.dot[1]);
+    $("geo-dotring").setAttribute("cx",cur.dot[0]); $("geo-dotring").setAttribute("cy",cur.dot[1]);
+    $("geo-mapwrap").hidden = !(level===1 || level===3 || answered);
+
+    var box=$("geo-choices"); box.innerHTML="";
+    choices.forEach(function(c){
+      var b=document.createElement("button");
+      b.type="button"; b.className="geo-choice"; b.innerHTML=choiceHTML(c);
+      b.setAttribute("data-iso", c.iso);
+      if(answered){ b.disabled=true; if(c.iso===cur.iso) b.classList.add("geo-good"); }
+      if(wrong[c.iso] && !answered) { b.classList.add("geo-bad"); b.disabled=true; }
+      b.addEventListener("click", function(){ pick(c, b); });
+      box.appendChild(b);
+    });
+    renderAnswer();
+    renderTrivia();
+  }
+
+  function pick(c){
+    if(answered) return;
+    var t=T[lang];
+    if(firstTry) total++;
+    if(c.iso===cur.iso){
+      if(firstTry) correct++;
+      answered=true;
+      $("geo-feedback").textContent=stripPy(t.good[Math.floor(Math.random()*t.good.length)]);
+      $("geo-feedback").className="geo-feedback geo-is-good";
+    } else {
+      wrong[c.iso]=1; firstTry=false;
+      $("geo-feedback").textContent=stripPy(t.try[Math.floor(Math.random()*t.try.length)]);
+      $("geo-feedback").className="geo-feedback geo-is-try";
+    }
+    render();
+  }
+  function reveal(){
+    if(!cur || answered) return;
+    if(firstTry) total++;
+    answered=true; firstTry=false;
+    $("geo-feedback").textContent=""; $("geo-feedback").className="geo-feedback";
+    render();
+  }
+
+  function factsFor(c, l){
+    var t=T[l], out=[];
+    if(c.big) out.push(t.big);
+    if(c.small) out.push(t.small);
+    if(c.states) out.push(l==="zh" ? t.states(c.states.zh, c.states.zhpy) : t.states(c.states[l]));
+    if(c.pop){ var n=people(c.pop,l); out.push(l==="zh" ? t.people(n, zhNumPy(n)) : t.people(n)); }
+    if(c.hp) out.push(t.high(metres(c.hp,l)));
+    return out;
+  }
+
+  function renderAnswer(){
+    var a=$("geo-answer"); a.hidden=!answered;
+    if(!answered) return;
+    var t=T[lang], c=cur;
+    $("geo-aname").textContent=c.name[lang];
+    $("geo-apy").textContent = lang==="zh" && pyOn ? c.name.py : "";
+    var li="";
+    if(c.cap) li+='<li><b>'+esc(stripPy(t.cap))+':</b> '+esc(c.cap[lang])+(lang==="zh"&&pyOn?' <small>'+esc(c.cap.py)+'</small>':'')+'</li>';
+    li+='<li><b>'+esc(stripPy(t.cont))+':</b> '+esc(stripPy(t.conts[c.cont]))+'</li>';
+    factsFor(c, lang).forEach(function(f){ li+='<li>'+esc(stripPy(f))+'</li>'; });
+    $("geo-afacts").innerHTML=li;
+    $("geo-namesin").textContent=stripPy(t.namesIn);
+    var nl="";
+    LANGS.forEach(function(l){
+      nl+='<li><span>'+SHORT[l]+'</span><span lang="'+(l==="zh"?"zh-Hans":l)+'">'+esc(c.name[l])+(l==="zh"&&pyOn?' <small>'+esc(c.name.py)+'</small>':'')+'</span></li>';
+    });
+    $("geo-names").innerHTML=nl;
+  }
+
+  /* The fact card shows a world record where the country has one, and
+     otherwise one of its plain facts. The fact language is separate from the
+     app language, as on the clock, so a child can play in English and read
+     the fact in Polish. */
+  function renderTrivia(){
+    var t=T[tlang];
+    $("geo-trivialabel").textContent=stripPy(t.know, tlang);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-geo-t]"),function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-geo-t")===tlang?"true":"false"); });
+    if(!cur) return;
+    var front = level===1 || level===3 || answered ? cur.name[tlang] : "?";
+    $("geo-flipfront").innerHTML='<span>'+esc(stripPy(t.know, tlang))+'</span><span class="geo-big">'+esc(front)+'</span>';
+    var fact, src=null;
+    if(cur.rec && cur.rec.length){ var r=cur.rec[factIdx % cur.rec.length]; fact=tlang==="zh" ? r.zh+" ("+r.zhpy+")" : r[tlang]; src=r.src; }
+    else { var fs=factsFor(cur, tlang); fact=fs[factIdx % fs.length] || ""; }
+    var m = tlang==="zh" ? fact.match(/^(.*?)\s*\(([^()]*)\)\s*$/) : null;
+    if(m) $("geo-flipback").innerHTML='<span>'+esc(m[1])+'</span>'+(pyOn?'<span class="geo-py">'+esc(m[2])+'</span>':'');
+    else $("geo-flipback").textContent=fact;
+    $("geo-triviatip").innerHTML=esc(stripPy(t.tip, tlang))+(src?' · <a href="'+esc(src)+'" target="_blank" rel="noopener">'+esc(stripPy(t.source, tlang))+'</a>':'');
+  }
+
+  /* The flip card's front names the country, so on the shape levels it waits
+     for the answer before showing it, or it would give the answer away. */
+  $("geo-flip").addEventListener("click",function(){
+    if(!(level===1 || level===3 || answered)) return;
+    $("geo-flip").classList.toggle("geo-flipped");
+  });
+  $("geo-next").addEventListener("click", newQuestion);
+  $("geo-reveal").addEventListener("click", reveal);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-geo-lang]"),function(b){
+    b.addEventListener("click",function(){ lang=b.getAttribute("data-geo-lang"); save("geo-lang",lang); render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-geo-t]"),function(b){
+    b.addEventListener("click",function(){ tlang=b.getAttribute("data-geo-t"); save("geo-tlang",tlang); render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-geo-level]"),function(b){
+    b.addEventListener("click",function(){ level=parseInt(b.getAttribute("data-geo-level"),10); save("geo-level",String(level)); deck=[]; newQuestion(); });
+  });
+  $("geo-conts").addEventListener("click",function(e){
+    var b=e.target.closest("[data-geo-cont]"); if(!b) return;
+    cont=b.getAttribute("data-geo-cont"); save("geo-cont",cont); deck=[]; newQuestion();
+  });
+  $("geo-pyon").addEventListener("click",function(){ pyOn=true; save("geo-pyon","1"); render(); });
+  $("geo-pyoff").addEventListener("click",function(){ pyOn=false; save("geo-pyon","0"); render(); });
+
+  $("geo-land").setAttribute("d", window.GEO_LAND || "");
+  newQuestion();
+
+  /* For scripts/test_countries.mjs only. Reads state, changes nothing. */
+  window.__geo = { state:function(){ return { lang:lang, level:level, cont:cont, cur:cur && cur.iso, choices:choices.map(function(c){return c.iso;}), answered:answered, correct:correct, total:total }; }, pool:pool, T:T };
+})();
+</script>
+</body>
+</html>
