@@ -18,7 +18,16 @@ import {
 const eur = (c) => `EUR ${(c / 100).toFixed(2)}`;
 const day = (unix) => new Date((unix || Date.now() / 1000) * 1000).toISOString().slice(0, 10);
 
+/* Fakturownia has no test mode: an invoice made from a Stripe TEST payment would be a
+   real invoice in G's books. So test payments make none unless FAKTUROWNIA_ON_TEST=yes. */
+let livemode = false;
+
 async function invoiceFor(pass, oid, paidUnix, a) {
+  if (!livemode && process.env.FAKTUROWNIA_ON_TEST !== 'yes') {
+    const r = { skipped: 'Stripe test payment, so no invoice (set FAKTUROWNIA_ON_TEST=yes to try one)' };
+    pass.invoices.push({ oid, at: new Date().toISOString(), ...r });
+    return r;
+  }
   try {
     const r = await createInvoice(
       invoicePayload({ oid, paidDate: day(paidUnix), buyer: pass.buyer, item: { name: pass.itemName }, a }),
@@ -33,7 +42,8 @@ async function invoiceFor(pass, oid, paidUnix, a) {
 }
 
 const invoiceLine = (r) =>
-  r.id ? `Fakturownia invoice ${r.number || r.id} created (not emailed).` : `NO INVOICE: ${r.skipped || r.error}. Issue it by hand.`;
+  r.id ? `Fakturownia invoice ${r.number || r.id} created (not emailed).`
+    : r.skipped?.startsWith('Stripe test') ? `No invoice: ${r.skipped}.` : `NO INVOICE: ${r.skipped || r.error}. Issue it by hand.`;
 
 /* A one-off purchase, or a gift pass, is paid. */
 async function paidOnce(s, origin) {
@@ -111,6 +121,7 @@ async function handle(request) {
   if (await kv.get(`seen/${event.id}`)) return json(200, { ok: true, duplicate: true });
 
   const origin = new URL(request.url).origin;
+  livemode = event.livemode === true;
   const o = event.data?.object || {};
   let result = 'ignored';
   if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {

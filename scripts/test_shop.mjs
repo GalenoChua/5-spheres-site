@@ -122,7 +122,7 @@ const signed = (event) => {
   const t = Math.floor(Date.now() / 1000);
   return [raw, { 'stripe-signature': `t=${t},v1=${createHmac('sha256', 'whsec_test').update(`${t}.${raw}`).digest('hex')}` }];
 };
-const fire = (event) => post(webhook, '/w', ...signed(event));
+const fire = (event) => post(webhook, '/w', ...signed({ livemode: true, ...event }));
 
 const plPass = passBySession('cs_test_' + plSession);
 eq(plPass.status, 'pending', 'pass waits for payment');
@@ -155,6 +155,13 @@ p = passBySession(usPass.stripe.session);
 ok(p.status === 'active' && p.invoices[0].error, 'Fakturownia failure: sale still stands, failure recorded');
 ok(alerts().at(-1).detail.includes('NO INVOICE'), 'G told to invoice by hand');
 fkOk = true;
+
+const fkTest = sent('fakturownia').length;
+await post(checkout, '/c', { ...buyer, email: 'test@example.com', product: 'drill_single' });
+const tp = passes().find((x) => x.buyer.email === 'test@example.com');
+await fire({ ...done('evt_t', tp), livemode: false });
+p = passBySession(tp.stripe.session);
+eq([p.status, p.credits.drill, sent('fakturownia').length, !!p.invoices[0].skipped], ['active', 1, fkTest, true], 'Stripe test payment: pass works, no real invoice');
 
 /* subscription */
 const subPass = passes().find((x) => x.product === 'coaching_month');
