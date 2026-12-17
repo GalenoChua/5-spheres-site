@@ -86,7 +86,7 @@ async function bookDrill(pass, slug, origin) {
     name: pass.buyer.name,
     email: pass.buyer.email,
     detail: `Add them to the calendar invite for this drill. Drill sessions left: ${pass.credits.drill}.`,
-  }, 'booking-alert');
+  });
   return json(200, { ok: true, view: await view(pass, origin) });
 }
 

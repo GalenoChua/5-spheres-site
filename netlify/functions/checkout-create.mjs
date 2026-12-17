@@ -15,7 +15,21 @@ import { json, newToken, putPass, stripeKey, stripe, checkVat } from './_shop.mj
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/* GET: what the buy page offers, and whether card payments are on. The page draws its
+   prices from here so no price is ever written into HTML. */
+function catalog() {
+  const list = (o) => Object.entries(o).map(([id, p]) => ({ id, name: p.name, priceCents: priceOf(id),
+    recurring: p.recurring || null, suggests: p.suggests ?? undefined }));
+  return {
+    enabled: process.env.CHECKOUT_ENABLED === 'yes' && !stripeKey().error,
+    products: list(PRODUCTS).filter((p) => p.priceCents != null),
+    gifts: list(GIFTS).filter((g) => g.id === 'gift_value' || g.priceCents != null),
+    giftValuesCents: GIFT_VALUES_CENTS,
+  };
+}
+
 async function handle(request) {
+  if (request.method === 'GET') return json(200, catalog());
   if (request.method !== 'POST') return json(405, { error: 'POST only' });
   if (process.env.CHECKOUT_ENABLED !== 'yes')
     return json(503, { error: "Card payments aren't switched on yet. Message me on WhatsApp, +48 792 417 093, and I'll sort it out by hand." });

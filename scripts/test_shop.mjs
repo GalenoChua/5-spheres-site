@@ -76,12 +76,15 @@ const passes = () => [...globalThis.__stores.get('shop-passes').entries()].filte
 const passBySession = (id) => passes().find((p) => p.stripe.session === id);
 
 /* ── 1. the switches ── */
+let cat = await get(checkout, '/c');
+eq([cat.enabled, cat.products.map((x) => x.id), cat.gifts.map((x) => x.id)], [false, ['coaching_month', 'drill_single'], ['gift_drill', 'gift_month', 'gift_value']], 'catalog: unpriced items hidden, off by default');
 eq((await post(checkout, '/c', { ...buyer, product: 'drill_single' })).status, 503, 'off until CHECKOUT_ENABLED=yes');
 process.env.CHECKOUT_ENABLED = 'yes';
 process.env.STRIPE_SECRET_KEY = 'sk_live_abc';
 let r = await post(checkout, '/c', { ...buyer, product: 'drill_single' });
 eq([r.status, r.detail], [503, 'A live Stripe key is set but STRIPE_LIVE is not "yes".'], 'live key refused without STRIPE_LIVE');
 process.env.STRIPE_SECRET_KEY = 'sk_test_abc';
+eq((await get(checkout, '/c')).enabled, true, 'catalog says on once enabled with a key');
 
 /* ── 2. prices and VAT reach Stripe ── */
 r = await post(checkout, '/c', { ...buyer, product: 'drill_single' });
@@ -161,11 +164,11 @@ const month = (eid, iid) => ({ id: eid, type: 'invoice.paid', data: { object: { 
   parent: { subscription_details: { metadata: { token: subPass.token } } }, lines: { data: [{ period: { start: 1797000000, end: 1799600000 } }] } } } });
 await fire(month('evt_5', 'in_1'));
 p = passBySession(subPass.stripe.session);
-eq([p.credits.coaching, p.credits.drill, p.invoices.length], [4, 1, 1], 'paid month: coaching sessions + drill, invoiced');
+eq([p.credits.coaching, p.credits.drill, p.invoices.length], [1, 1, 1], 'paid month: one coaching session + one drill, invoiced');
 await fire(month('evt_5r', 'in_1'));
-eq(passBySession(subPass.stripe.session).credits.coaching, 4, 'same invoice twice adds one month');
+eq(passBySession(subPass.stripe.session).credits.coaching, 1, 'same invoice twice adds one month');
 await fire(month('evt_6', 'in_2'));
-eq(passBySession(subPass.stripe.session).credits.coaching, 8, 'next month adds again');
+eq(passBySession(subPass.stripe.session).credits.coaching, 2, 'next month adds again');
 await fire({ id: 'evt_7', type: 'customer.subscription.deleted', data: { object: { metadata: { token: subPass.token } } } });
 eq(passBySession(subPass.stripe.session).status, 'ended', 'subscription end recorded, sessions kept');
 eq((await fire({ id: 'evt_8', type: 'invoice.paid', data: { object: { id: 'in_other', amount_paid: 100 } } })).result, 'not ours', 'other Stripe invoices ignored');
@@ -226,10 +229,10 @@ const calFire = (obj) => {
 const booking = (trigger, uid, pass) => ({ triggerEvent: trigger, payload: { uid, startTime: '2027-01-20T09:00:00Z', attendees: [{ email: 'ana@example.com', name: 'Ana' }], metadata: pass ? { pass } : {} } });
 eq((await post(cal, '/cal', JSON.stringify(booking('BOOKING_CREATED', 'u1', subPass.token)), { 'x-cal-signature-256': 'x' })).status, 400, 'unsigned Cal.com call refused');
 await calFire(booking('BOOKING_CREATED', 'u1', subPass.token));
-eq(passBySession(subPass.stripe.session).credits.coaching, 7, 'Cal.com booking uses a session');
+eq(passBySession(subPass.stripe.session).credits.coaching, 1, 'Cal.com booking uses a session');
 eq((await calFire(booking('BOOKING_CREATED', 'u1', subPass.token))).duplicate, true, 'repeat delivery ignored');
 await calFire(booking('BOOKING_CANCELLED', 'u1', subPass.token));
-eq(passBySession(subPass.stripe.session).credits.coaching, 8, 'cancel gives it back');
+eq(passBySession(subPass.stripe.session).credits.coaching, 2, 'cancel gives it back');
 eq((await calFire(booking('BOOKING_CREATED', 'u2', null))).result, 'no pass', 'booking without a pass: G told');
 
 console.log(process.exitCode ? 'shop: FAILURES above' : `shop: ${n} assertions pass`);

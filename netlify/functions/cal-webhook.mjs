@@ -35,7 +35,7 @@ async function handle(request) {
   if (triggerEvent === 'BOOKING_CREATED') {
     if (!pass) {
       await tellG(origin, { subject: `Coaching booked without a pass, ${when} UTC`, name: who.name || '', email: who.email || '',
-        detail: 'Booked on Cal.com from a link with no pass in it. Check they have paid.' }, 'booking-alert');
+        detail: 'Booked on Cal.com from a link with no pass in it. Check they have paid.' });
       result = 'no pass';
     } else {
       const had = pass.credits.coaching || 0;
@@ -43,7 +43,7 @@ async function handle(request) {
       pass.history.push({ at: new Date().toISOString(), what: `Coaching booked: ${when} UTC`, credits: { coaching: -1 }, cal: uid });
       await putPass(pass);
       await tellG(origin, { subject: `Coaching booked, ${when} UTC`, name: pass.buyer.name, email: pass.buyer.email,
-        detail: had > 0 ? `Coaching sessions left: ${had - 1}.` : 'WARNING: this pass had no coaching sessions left. It now shows -1.' }, 'booking-alert');
+        detail: had > 0 ? `Coaching sessions left: ${had - 1}.` : 'WARNING: this pass had no coaching sessions left. It now shows -1.' });
       result = had > 0 ? 'used' : 'overdrawn';
     }
   } else if (triggerEvent === 'BOOKING_CANCELLED' && pass) {

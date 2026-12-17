@@ -17,8 +17,7 @@
  *   coaching_single  null      no single-session price exists anywhere. Required input.
  *   drill_single     EUR 50    skilldrills/index.html "EUR 50 a session".
  *
- * `sessions` is what one purchase adds to the buyer's pass. Sessions in a coaching month
- * is NOT on the site either, so it is a placeholder too.
+ * `credits` is what one purchase adds to the buyer's pass.
  */
 
 export const CURRENCY = 'eur';
@@ -30,7 +29,9 @@ export const PRODUCTS = {
     recurring: 'month',
     priceCents: 60000,
     confirmed: false,
-    credits: { coaching: 4, drill: 1 }, // PLACEHOLDER: sessions a month not yet set by G
+    // coaching/index.html: "One session a month, messages between, every drill included."
+    // Drills run about once a month, so one drill a month. Messages need no counting.
+    credits: { coaching: 1, drill: 1 },
   },
   coaching_single: {
     name: 'Coaching, one session',
