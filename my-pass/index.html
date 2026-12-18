@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your pass | The 5 Spheres of Empathy</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+<meta name="description" content="Your sessions, and where to book them.">
+<!-- Not indexed while the buy flow is in test. Remove at go-live if G wants /buy/ found by search. -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .shop{display:grid;gap:14px;margin:22px 0}
+  .opt{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px;cursor:pointer}
+  .opt:has(input:checked){box-shadow:inset 3px 0 0 var(--ember);background:var(--paper-warm, #f5efe3)}
+  .opt input{margin-top:5px}
+  .opt .n{font-weight:600;color:var(--ink)}
+  .opt .d{font-size:.92rem;color:var(--muted);margin-top:3px}
+  .opt .p{font-family:'Fraunces',serif;font-weight:700;color:var(--ink);white-space:nowrap}
+  .form{display:grid;gap:12px;max-width:34rem;margin:18px 0}
+  .form label{display:grid;gap:5px;font-size:.92rem;font-weight:600;color:var(--ink)}
+  .form label.row{display:flex;gap:10px;align-items:center;font-weight:500}
+  .form input[type=text],.form input[type=email],.form select{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+  .form .hint{font-size:.86rem;color:var(--muted);font-weight:400}
+  .msg{padding:12px 14px;border-radius:4px;background:var(--paper-warm, #f5efe3);border-left:3px solid var(--ember);margin:14px 0}
+  .msg:empty{display:none}
+  [hidden]{display:none!important}
+  .big{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;color:var(--ink);letter-spacing:.04em}
+  .count{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}
+  .count div{min-width:9rem}
+  .count b{display:block;font-family:'Fraunces',serif;font-size:2.4rem;color:var(--ink);line-height:1}
+  .hist{font-size:.9rem;color:var(--muted);padding-left:1.1rem}
+  @media print{nav,footer,.noprint{display:none!important}}
+</style>
+</head>
+<body class="method-page">
+
+<nav>
+  <div class="wrap">
+    <a class="mark" href="/">The 5 Spheres<span>.</span></a>
+    <div class="nav-links">
+      <div class="nav-group">
+        <a class="cta" href="/the-book/">The Book</a>
+        <div class="nav-menu">
+          <div class="nav-menu-inner">
+            <a href="/the-book/">Reserve the Field Guide<span>How to Build Something That Outlives You</span></a>
+            <a href="/the-method/">The Method<span>The five spheres, and how they work</span></a>
+            <a href="/resources/">Tools and downloads<span>Worksheets, checklists and reference sheets</span></a>
+            <a href="/bsfp-accelerator/">Business Sustainability<span>Free eighteen lesson course</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a class="cta" href="/skilldrills/">Work with me</a>
+        <div class="nav-menu">
+          <div class="nav-menu-inner">
+            <a href="/speaking/">Speaking<span>Talks and team workshops</span></a>
+            <a href="/coaching/">Coaching<span>Human Intelligence, run one to one</span></a>
+            <a href="/skilldrills/">Skill Drills<span>Two hours on one skill</span></a>
+            <a href="/events/">Events<span>Live sessions on the method</span></a>
+            <a href="/agree-to-disagree/">Agree to Disagree<span>The live leadership roundtable</span></a>
+            <a href="/sustainability-tours/">Sustainability Tours<span>Behind the scenes, in person and virtual</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="cta" href="/tools-for-parents/">For Parents</a>
+      <div class="nav-group">
+        <a class="cta" href="/#about">About + Contact</a>
+        <div class="nav-menu">
+          <div class="nav-menu-inner">
+            <a href="/#about">About G<span>Galeno Chua, Mr. G to most rooms</span></a>
+            <a href="/community/">Community<span>Three ways to be in the room</span></a>
+            <a href="/field-notes/">Field Notes<span>Recaps, field reports and research</span></a>
+            <a href="mailto:hello@5spheresofempathy.com">Contact<span>hello@5spheresofempathy.com</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="cta" href="https://app.5spheresofempathy.com/start">Log in</a>
+      <a class="cta nav-primary" href="/the-book/#reserve">Reserve the book</a>
+    </div>
+  </div>
+</nav>
+
+<header class="method-dark">
+  <div class="deco"></div>
+  <div class="wrap-narrow">
+    <div class="kicker">Your pass</div>
+    <h1>Your sessions</h1>
+    <p class="sub">Keep this link. It is how you get back here to book. Anyone with it can see your pass, so keep it to yourself.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap-narrow">
+    <div class="msg" id="msg" role="status"></div>
+    <div id="pass"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>The 5 Spheres of Empathy &middot; Galeno Chua &middot; Warsaw</div>
+    <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/skilldrills/">Skill Drills</a> &nbsp;&middot;&nbsp; <a href="mailto:hello@5spheresofempathy.com">Get in touch</a> &nbsp;&middot;&nbsp; <a href="/privacy/">Privacy</a> &nbsp;&middot;&nbsp; <a href="/pl/" lang="pl">Po polsku</a></div>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+<script src="/shop.js"></script>
+<script>
+(async function () {
+  const t = new URLSearchParams(location.search).get('t');
+  const box = document.getElementById('pass'), msg = document.getElementById('msg');
+  const api = '/.netlify/functions/my-pass';
+  const draw = (p) => {
+    if (p.status === 'pending') { box.innerHTML = '<p class="prose-body">We are waiting for the payment to come through. This page will update by itself.</p>'; return false; }
+    let h = '';
+    if (p.gift) {
+      h += `<div class="kicker">${esc(p.gift.giftName)}</div>
+        <p class="prose-body">Give them this code. They use it at <a href="/redeem/">5spheresofempathy.com/redeem</a> and choose a skill drill or coaching.</p>
+        <p class="big">${esc(p.gift.code)}</p>
+        <p class="prose-body">Worth ${eur(p.gift.valueCents)}${p.gift.balanceCents < p.gift.valueCents ? `, ${eur(p.gift.balanceCents)} left` : ''}.</p>
+        <button class="btn noprint" onclick="print()">Print it as a card</button>`;
+    } else {
+      h += `<div class="kicker">${esc(p.item)}${p.status === 'ended' ? ', monthly place ended' : ''}</div>
+        <div class="count"><div><b>${p.credits.coaching || 0}</b>coaching sessions left</div><div><b>${p.credits.drill || 0}</b>skill drills left</div></div>`;
+      if (p.coachingLink) h += `<p><a class="btn" href="${esc(p.coachingLink)}">Book a coaching session</a></p>`;
+      else if (p.credits.coaching > 0) h += '<p class="prose-body">Message me on WhatsApp, <a href="https://wa.me/48792417093">+48 792 417 093</a>, to book your coaching session.</p>';
+      if (p.drills && p.drills.length) h += '<h2>Book a skill drill</h2>' + p.drills.map((d) => `<div class="opt" style="cursor:default"><span></span><div><div class="n"><a href="${esc(d.page)}">${esc(d.name)}</a></div>
+        <div class="d">${esc(d.displayDate || d.startsUtc.slice(0, 10))}${d.displayTime ? ', ' + esc(d.displayTime) : ''}</div></div>
+        <div>${p.booked.some((b) => b.slug === d.slug) ? 'Booked' : `<button class="btn" data-drill="${esc(d.slug)}">Book</button>`}</div></div>`).join('');
+      else if (p.credits.drill > 0) h += '<p class="prose-body">No drill is open for booking yet. The next dates appear here as soon as they are set.</p>';
+    }
+    if (p.history.length) h += '<h2>History</h2><ul class="hist">' + p.history.map((x) => `<li>${esc(x.at.slice(0, 10))}: ${esc(x.what)}</li>`).join('') + '</ul>';
+    box.innerHTML = h;
+    box.querySelectorAll('[data-drill]').forEach((b) => b.addEventListener('click', async () => {
+      b.disabled = true;
+      const r = await (await fetch(api, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t, action: 'book-drill', event: b.dataset.drill }) })).json();
+      if (r.view) { draw(r.view); msg.textContent = 'Booked. I will send you the calendar invite.'; } else { msg.textContent = r.error; b.disabled = false; }
+    }));
+    return true;
+  };
+  if (!t) { msg.textContent = 'This page needs the link from your payment. Check your email, or message me.'; return; }
+  for (let i = 0; i < 15; i++) {
+    const r = await fetch(api + '?t=' + encodeURIComponent(t));
+    const p = await r.json();
+    if (!r.ok) { msg.textContent = p.error; return; }
+    if (draw(p)) { if (new URLSearchParams(location.search).get('paid')) msg.textContent = 'Payment received. Thank you.'; return; }
+    await new Promise((ok) => setTimeout(ok, 2000));
+  }
+  msg.textContent = 'The payment is taking longer than usual to show here. Your card was not charged twice. Message me if this does not update in a few minutes.';
+})();
+</script>
+
+  <!-- Cloudflare Web Analytics. Cookieless, so no consent banner. The CSP in /_headers must allow static.cloudflareinsights.com and cloudflareinsights.com or this is blocked silently. -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b4f0c82f4b4447798717e8cefda1dc07"}'></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Use a gift pass | The 5 Spheres of Empathy</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+<meta name="description" content="Use a gift pass for a skill drill or coaching.">
+<!-- Not indexed while the buy flow is in test. Remove at go-live if G wants /buy/ found by search. -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .shop{display:grid;gap:14px;margin:22px 0}
+  .opt{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px;cursor:pointer}
+  .opt:has(input:checked){box-shadow:inset 3px 0 0 var(--ember);background:var(--paper-warm, #f5efe3)}
+  .opt input{margin-top:5px}
+  .opt .n{font-weight:600;color:var(--ink)}
+  .opt .d{font-size:.92rem;color:var(--muted);margin-top:3px}
+  .opt .p{font-family:'Fraunces',serif;font-weight:700;color:var(--ink);white-space:nowrap}
+  .form{display:grid;gap:12px;max-width:34rem;margin:18px 0}
+  .form label{display:grid;gap:5px;font-size:.92rem;font-weight:600;color:var(--ink)}
+  .form label.row{display:flex;gap:10px;align-items:center;font-weight:500}
+  .form input[type=text],.form input[type=email],.form select{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+  .form .hint{font-size:.86rem;color:var(--muted);font-weight:400}
+  .msg{padding:12px 14px;border-radius:4px;background:var(--paper-warm, #f5efe3);border-left:3px solid var(--ember);margin:14px 0}
+  .msg:empty{display:none}
+  [hidden]{display:none!important}
+  .big{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;color:var(--ink);letter-spacing:.04em}
+  .count{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}
+  .count div{min-width:9rem}
+  .count b{display:block;font-family:'Fraunces',serif;font-size:2.4rem;color:var(--ink);line-height:1}
+  .hist{font-size:.9rem;color:var(--muted);padding-left:1.1rem}
+  @media print{nav,footer,.noprint{display:none!important}}
+</style>
+</head>
+<body class="method-page">
+
+<nav>
+  <div class="wrap">
+    <a class="mark" href="/">The 5 Spheres<span>.</span></a>
+    <div class="nav-links">
+      <div class="nav-group">
+        <a class="cta" href="/the-book/">The Book</a>
+        <div class="nav-menu">
+          <div class="nav-menu-inner">
+            <a href="/the-book/">Reserve the Field Guide<span>How to Build Something That Outlives You</span></a>
+            <a href="/the-method/">The Method<span>The five spheres, and how they work</span></a>
+            <a href="/resources/">Tools and downloads<span>Worksheets, checklists and reference sheets</span></a>
+            <a href="/bsfp-accelerator/">Business Sustainability<span>Free eighteen lesson course</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a class="cta" href="/skilldrills/">Work with me</a>
+        <div class="nav-menu">
+          <div class="nav-menu-inner">
+            <a href="/speaking/">Speaking<span>Talks and team workshops</span></a>
+            <a href="/coaching/">Coaching<span>Human Intelligence, run one to one</span></a>
+            <a href="/skilldrills/">Skill Drills<span>Two hours on one skill</span></a>
+            <a href="/events/">Events<span>Live sessions on the method</span></a>
+            <a href="/agree-to-disagree/">Agree to Disagree<span>The live leadership roundtable</span></a>
+            <a href="/sustainability-tours/">Sustainability Tours<span>Behind the scenes, in person and virtual</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="cta" href="/tools-for-parents/">For Parents</a>
+      <div class="nav-group">
+        <a class="cta" href="/#about">About + Contact</a>
+        <div class="nav-menu">
+          <div class="nav-menu-inner">
+            <a href="/#about">About G<span>Galeno Chua, Mr. G to most rooms</span></a>
+            <a href="/community/">Community<span>Three ways to be in the room</span></a>
+            <a href="/field-notes/">Field Notes<span>Recaps, field reports and research</span></a>
+            <a href="mailto:hello@5spheresofempathy.com">Contact<span>hello@5spheresofempathy.com</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="cta" href="https://app.5spheresofempathy.com/start">Log in</a>
+      <a class="cta nav-primary" href="/the-book/#reserve">Reserve the book</a>
+    </div>
+  </div>
+</nav>
+
+<header class="method-dark">
+  <div class="deco"></div>
+  <div class="wrap-narrow">
+    <div class="kicker">Gift pass</div>
+    <h1>Use your gift pass</h1>
+    <p class="sub">Type the code you were given, then choose what to use it for.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap-narrow">
+    <form class="form" id="look">
+      <label>Gift code <input type="text" name="code" placeholder="XXXX-XXXX-XXXX" autocomplete="off" required style="text-transform:uppercase;letter-spacing:.08em"></label>
+      <button class="btn" type="submit">Check the code</button>
+    </form>
+    <form class="form" id="use" hidden style="max-width:none">
+      <p class="prose-body" id="worth"></p>
+      <div class="shop" id="opts"></div>
+      <label>Your name <input type="text" name="name" autocomplete="name" required maxlength="120"></label>
+      <label>Email <span class="hint">Your pass link and receipt go here.</span><input type="email" name="email" autocomplete="email" required></label>
+      <label>Where you are based <span class="hint">This sets the VAT.</span><select name="country" required></select></label>
+      <label class="row"><input type="checkbox" name="business" value="yes"> I am buying for a business</label>
+      <div class="biz form" hidden style="margin:0">
+        <label>Business name, for the invoice <input type="text" name="company" maxlength="200"></label>
+        <label class="vat">EU VAT number <span class="hint">Checked with the EU register. With a valid number the price is shown without Polish VAT.</span><input type="text" name="vatNumber" maxlength="20"></label>
+      </div>
+      <div class="msg" id="err2" role="alert"></div>
+      <button class="btn" type="submit" id="go">Use the gift pass</button>
+    </form>
+    <div class="msg" id="err" role="alert"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>The 5 Spheres of Empathy &middot; Galeno Chua &middot; Warsaw</div>
+    <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/skilldrills/">Skill Drills</a> &nbsp;&middot;&nbsp; <a href="mailto:hello@5spheresofempathy.com">Get in touch</a> &nbsp;&middot;&nbsp; <a href="/privacy/">Privacy</a> &nbsp;&middot;&nbsp; <a href="/pl/" lang="pl">Po polsku</a></div>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+<script src="/shop.js"></script>
+<script>
+(function () {
+  const look = document.getElementById('look'), use = document.getElementById('use');
+  fillCountries(use.country); wireBusiness(use);
+  let code = null;
+  look.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = document.getElementById('err'); err.textContent = '';
+    const r = await fetch('/.netlify/functions/gift-redeem?code=' + encodeURIComponent(look.code.value));
+    const v = await r.json();
+    if (!r.ok) { err.textContent = v.error; return; }
+    code = v.code;
+    document.getElementById('worth').textContent = `This gift pass has ${eur(v.balanceCents)} on it. Choose what to use it for.`;
+    document.getElementById('opts').innerHTML = v.options.map((o) => `<label class="opt"><input type="radio" name="redeemFor" value="${o.id}" ${o.affordable ? '' : 'disabled'} ${o.id === v.suggests ? 'checked' : ''} required>
+      <div><div class="n">${esc(o.name)}</div>${o.affordable ? '' : '<div class="d">More than this pass holds. Message me and we will sort out the difference.</div>'}</div><div class="p">${eur(o.priceCents)}</div></label>`).join('');
+    look.hidden = true; use.hidden = false;
+  });
+  use.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = document.getElementById('err2'), go = document.getElementById('go');
+    err.textContent = ''; go.disabled = true;
+    const r = await fetch('/.netlify/functions/gift-redeem', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ ...buyerFields(use), code, redeemFor: use.redeemFor.value }) });
+    const j = await r.json();
+    if (j.url) { location.href = j.url; return; }
+    err.textContent = j.error || 'Something went wrong. Please try again.'; go.disabled = false;
+  });
+})();
+</script>
+
+  <!-- Cloudflare Web Analytics. Cookieless, so no consent banner. The CSP in /_headers must allow static.cloudflareinsights.com and cloudflareinsights.com or this is blocked silently. -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b4f0c82f4b4447798717e8cefda1dc07"}'></script>
+</body>
+</html>
