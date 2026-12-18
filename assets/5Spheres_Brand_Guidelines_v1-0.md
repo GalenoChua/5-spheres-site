@@ -34,7 +34,7 @@ Each clause is a thing that has to exist. Read this as a checklist rather than a
 |---|---|---|
 | the method | the five spheres, taught and usable | the book and the Field Guide |
 | the Field Guide | a book a reader can buy | built, 5x8, awaiting KDP |
-| monthly skill drills | a drill every month, EUR 50, 90 minutes | running |
+| monthly skill drills | a drill every month, EUR 50, two hours | running |
 | community events | Agree to Disagree, sustainability tours, live sessions | running |
 | a growing library of free tools | worksheets, checklists, reference sheets | on the site |
 | work with one of our coaches | a coaching place | five places, EUR 600 a month |
@@ -196,7 +196,7 @@ None of this is currently published anywhere.
 
 | | |
 |---|---|
-| Skill drill | EUR 50, 90 minutes, small group, monthly |
+| Skill drill | EUR 50, two hours, small group, monthly |
 | Ninety days of practice | free, and where the change happens |
 | Supervision | EUR 200, recorded practice reviewed in depth |
 | A coaching place | EUR 600 a month, five at a time, no minimum term, billed at the start of each month |
