@@ -35,7 +35,7 @@ Every push to the repo redeploys automatically.
 
 ## Voice rules for any copy edits (tell Cursor these)
 
-- Prose, not bullets. No em dashes. No buzzwords. No performative warmth.
+- Prose, not bullets (one exception: ticked lists on the price cards on /buy/, ruled by G 18 Dec 2026, because buyers scan them; each line is still a full sentence). No em dashes. No buzzwords. No performative warmth.
 - Feelings embedded in the copy, never announced.
 - Headline line is locked: "Almost every business problem is a people problem. Empathy is intelligence about people, starting with you."
 - The cohort (individual, EUR 1,000) and team workshops are different products. Never present the workshop as a bigger version of the cohort.
