@@ -105,6 +105,8 @@ work. The coach is a person. The drills are live. The scoring is yours.
 - "Cohort" dates. The six-week format is withdrawn for individuals and returns in 2027 as
   something earned into through the drills
 - "Guaranteed" anything about outcomes
+- Explanations of what the page or process already shows. A heading that names the choice
+  does not need a line explaining how checkout works (G, 18 Dec 2026, on /buy/)
 
 **Mechanical rules, every surface.** No em dashes. No emojis. None of the three hedge words
 banned in `VOICE.md`. No verbless punch and no staccato runs, both of which are blocking. Watch
