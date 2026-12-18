@@ -1,0 +1,114 @@
+/* ui.css: the parts kit for functional pages (buy, pass, redeem, any form or
+   dashboard). Loads after styles.css and reuses its colour tokens. Rules for
+   using it are in .claude/skills/five-spheres-pages/SKILL.md.
+
+   Minimal: hairline borders, no shadows, one accent.
+   Functional: one primary action per screen, state first.
+   Animated: only to show a change of state, and never when the reader has
+   asked for reduced motion. */
+
+:root {
+  --r: 12px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --ok: #2f7a4d;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: 160ms; --t: 240ms;
+}
+
+/* Page shell: one narrow column, no dark hero. */
+.ui { max-width: 640px; margin: 0 auto; padding: var(--s7) 20px 96px; }
+.ui-title { font-family: 'Fraunces', serif; font-weight: 600; color: var(--ink);
+  font-size: clamp(1.7rem, 4vw, 2.2rem); line-height: 1.15; letter-spacing: -.01em; margin: 0 0 var(--s2); }
+.ui-meta { color: var(--muted); font-size: .95rem; margin: 0 0 var(--s6); }
+
+/* Status pill: the state of the thing, in one or two words. */
+.ui-pill { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600;
+  letter-spacing: .02em; padding: 4px 10px; border-radius: 99px; background: var(--paper-warm); color: var(--ink); }
+.ui-pill.ok { background: #e3efe6; color: #24603c; }
+.ui-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* Panel: the only container. */
+.ui-panel { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: var(--s5); margin: 0 0 var(--s4); }
+.ui-panel.primary { border-color: var(--ink); }
+.ui-label { font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 var(--s3); }
+
+/* Rows: label left, value right. Use for anything a reader scans. */
+.ui-rows { list-style: none; margin: 0; padding: 0; }
+.ui-rows li { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s3) 0; border-top: 1px solid var(--line); }
+.ui-rows li:first-child { border-top: 0; padding-top: 0; }
+.ui-rows .k { color: var(--muted); }
+.ui-rows .v { color: var(--ink); font-weight: 600; text-align: right; }
+
+/* Stats: big number, short label. Hide a stat that is zero. */
+.ui-stats { display: flex; gap: var(--s6); }
+.ui-stat b { display: block; font-family: 'Fraunces', serif; font-size: 2.2rem; line-height: 1; color: var(--ink); }
+.ui-stat span { font-size: .9rem; color: var(--muted); }
+
+/* Event line: what, when. */
+.ui-event h2 { font-family: 'Fraunces', serif; font-size: 1.3rem; color: var(--ink); margin: 0 0 var(--s1); }
+.ui-when { font-weight: 600; color: var(--ink); }
+.ui-sub { font-size: .9rem; color: var(--muted); }
+
+/* Buttons: one primary per screen. Label = verb + object. */
+.ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
+  padding: 0 24px; border-radius: 99px; border: 0; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+  background: var(--ink); color: var(--paper);
+  transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), opacity var(--t-fast); }
+.ui-btn:hover { background: var(--ember); }
+.ui-btn:active { transform: scale(.97); }
+.ui-btn:focus-visible, .ui-link:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+.ui-btn.quiet { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.ui-btn.quiet:hover { border-color: var(--ink); background: transparent; }
+.ui-btn.wide { width: 100%; }
+.ui-btn[aria-busy="true"] { pointer-events: none; opacity: .7; }
+.ui-btn[aria-busy="true"]::after { content: ""; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent; animation: ui-spin .7s linear infinite; }
+.ui-actions { display: flex; gap: var(--s3); flex-wrap: wrap; margin-top: var(--s5); }
+.ui-link { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+
+/* Confirm: an action that cannot be undone takes two taps. The second
+   state swaps in place, so nothing jumps. */
+.ui-confirm[data-step="ask"] .ui-confirm-ask { display: flex; }
+.ui-confirm-ask { display: none; gap: var(--s3); flex-wrap: wrap; align-items: center; animation: ui-in var(--t) var(--ease); }
+
+/* Toast: one line, bottom of the screen, goes by itself. */
+.ui-toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); opacity: 0;
+  background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 99px; font-size: .95rem;
+  transition: opacity var(--t) var(--ease), transform var(--t) var(--ease); pointer-events: none; z-index: 60; }
+.ui-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Loading: a skeleton the shape of what is coming, never a blank page. */
+.ui-skel { border-radius: 8px; height: 18px; margin: 8px 0;
+  background: linear-gradient(90deg, var(--paper-warm) 0%, #fff 50%, var(--paper-warm) 100%); background-size: 200% 100%;
+  animation: ui-shimmer 1.2s linear infinite; }
+
+/* Done mark: a tick that draws itself once. */
+.ui-done { width: 44px; height: 44px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; margin-bottom: var(--s4);
+  animation: ui-pop var(--t) var(--ease); }
+.ui-done path { stroke: #fff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 24; stroke-dashoffset: 24; animation: ui-draw 360ms 120ms var(--ease) forwards; }
+
+/* Entry: panels arrive in order, quickly. Add .ui-in to each. */
+.ui-in { animation: ui-in var(--t) var(--ease) both; }
+.ui-in:nth-child(2) { animation-delay: 40ms; } .ui-in:nth-child(3) { animation-delay: 80ms; } .ui-in:nth-child(4) { animation-delay: 120ms; }
+
+details.ui-more summary { cursor: pointer; color: var(--muted); font-size: .9rem; list-style: none; }
+details.ui-more summary::before { content: "+ "; }
+details.ui-more[open] summary::before { content: "− "; }
+details.ui-more > *:not(summary) { animation: ui-in var(--t) var(--ease); }
+
+@keyframes ui-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ui-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ui-draw { to { stroke-dashoffset: 0; } }
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+@keyframes ui-shimmer { to { background-position: -200% 0; } }
+
+@media (max-width: 520px) {
+  .ui { padding-top: var(--s6); }
+  .ui-panel { padding: var(--s4); }
+  .ui-actions .ui-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+  .ui-done path { stroke-dashoffset: 0; }
+}
