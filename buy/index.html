@@ -21,6 +21,7 @@
   .opt input{margin-top:5px}
   .opt .n{font-weight:600;color:var(--ink)}
   .opt .d{font-size:.92rem;color:var(--muted);margin-top:3px}
+  .opt .d ul.inc{margin:6px 0 6px 18px;padding:0}.opt .d ul.inc li{margin:3px 0}.opt .d a{color:inherit;text-decoration:underline}
   .opt .p{font-family:'Fraunces',serif;font-weight:700;color:var(--ink);white-space:nowrap}
   .form{display:grid;gap:12px;max-width:34rem;margin:18px 0}
   .form label{display:grid;gap:5px;font-size:.92rem;font-weight:600;color:var(--ink)}
@@ -143,9 +144,9 @@
   const form = document.getElementById('buy');
   fillCountries(form.country); wireBusiness(form);
   const desc = {
-    coaching_month: 'One session a month, messages between, every skill drill included. Renews monthly until you stop it.',
+    coaching_month: '<ul class="inc"><li><b>One live session a month.</b> Ninety minutes, one to one, on a real decision of yours. Moved as often as you need.</li><li><b>Messages between sessions.</b> Voice notes or text, both ways, whenever something comes up. No schedule, and no pressure to reply quickly.</li><li><b>Your practice reviewed.</b> Send recordings of yourself using a skill with real people, and get a response.</li><li><b>Every skill drill</b>, and the Optomize AI coach for the decisions that arrive at 2am.</li></ul>No minimum term. Renews monthly until you stop it. <a href="/coaching/">More about coaching</a>',
     coaching_single: 'One session, one to one, on a date you choose.',
-    drill_single: 'Two hours on one skill, live, with a small group. You choose the date.',
+    drill_single: 'Two hours on one skill, live online, in a small group with a hot seat. Pick a date on the <a href="/skilldrills/">skill drills page</a>. Want a skill that is not scheduled yet? Request it there and it moves up the queue.',
     gift_drill: 'Worth one skill drill.', gift_coaching: 'Worth one coaching session.', gift_month: 'Worth one month of coaching.',
     gift_value: 'An amount they spend on whatever suits them.',
   };
