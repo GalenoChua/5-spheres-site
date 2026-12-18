@@ -49,7 +49,7 @@
   .card2:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
   .unsure{color:var(--muted);font-size:.95rem;margin:4px 0 0}
   .unsure a{color:var(--ink)}
-  .checkout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px;align-items:start;margin:44px 0 70px}
+  .checkout{scroll-margin-top:96px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px;align-items:start;margin:44px 0 70px}
   .checkout h2{font-size:1.5rem;color:var(--ink);margin:0 0 6px}
   .form{display:grid;gap:14px}
   .form label{display:grid;gap:5px;font-size:.92rem;font-weight:600;color:var(--ink)}
@@ -261,11 +261,18 @@
     go.disabled = !cat.enabled;
   }
   form.addEventListener('change', sync);
-  /* On a phone the details sit below the cards, so take the buyer there once they choose. */
+  /* Choosing a card takes the buyer down to their details. The label's own click would
+     focus the hidden radio at the top of the card and jump the page up, so the click is
+     handled here instead. Links and the amount picker inside a card work as normal. */
   form.addEventListener('click', (e) => {
     const c = e.target.closest('.card2');
-    if (!c || e.target.closest('a, select') || window.innerWidth > 860) return;
-    setTimeout(() => document.querySelector('.checkout').scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+    if (!c || e.target.closest('a, select')) return;
+    e.preventDefault();
+    const r = c.querySelector('input[type=radio]');
+    r.checked = true;
+    r.focus({ preventScroll: true });
+    sync();
+    document.querySelector('.checkout').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   /* Choosing an amount chooses the gift card too. */
   const amtSel = form.querySelector('[name=giftValueCents]');
