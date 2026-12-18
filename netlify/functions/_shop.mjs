@@ -113,9 +113,11 @@ export async function tellG(origin, fields, formName = 'purchase-alert') {
 export function stripeKey() {
   const k = process.env.STRIPE_SECRET_KEY || '';
   if (!k) return { error: 'Stripe is not connected yet.' };
-  if (k.startsWith('sk_live_') && process.env.STRIPE_LIVE !== 'yes')
+  /* Restricted keys (rk_) are live or test the same way secret keys are. */
+  const live = /^(sk|rk)_live_/.test(k);
+  if (live && process.env.STRIPE_LIVE !== 'yes')
     return { error: 'A live Stripe key is set but STRIPE_LIVE is not "yes".' };
-  return { key: k, live: k.startsWith('sk_live_') };
+  return { key: k, live };
 }
 
 /* Stripe wants nested form fields: a[b][0][c]=x */
