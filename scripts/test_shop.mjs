@@ -50,10 +50,12 @@ globalThis.fetch = async (url, init = {}) => {
       'free-one': { name: 'Free', page: 'events/free/index.html', startsUtc: '2099-01-01T11:00:00Z', priceEur: 0 },
     } });
   if (url === 'https://site.test/') return res(200, {}); // Netlify form post to G
+  if (url === 'https://api.resend.com/emails') return res(200, { id: 'em_' + calls.length });
+  if (url.startsWith('https://api.stripe.com/v1/billing_portal/sessions')) return res(200, { url: 'https://billing.stripe.com/p/session/x' });
   throw new Error('unexpected fetch ' + url);
 };
 const sent = (part) => calls.filter((c) => c.url.includes(part));
-const alerts = () => sent('https://site.test/').map((c) => Object.fromEntries(new URLSearchParams(c.body)));
+const alerts = () => calls.filter((c) => c.url === 'https://site.test/').map((c) => Object.fromEntries(new URLSearchParams(c.body)));
 
 let n = 0;
 const ok = (cond, what) => { n++; if (!cond) { console.error('FAIL', what); process.exitCode = 1; } };
@@ -64,6 +66,9 @@ const webhook = await load('stripe-webhook.mjs');
 const myPass = await load('my-pass.mjs');
 const redeem = await load('gift-redeem.mjs');
 const cal = await load('cal-webhook.mjs');
+const drillsFn = await load('drills.mjs');
+const statsFn = await load('shop-stats.mjs');
+const { runDue } = await import(pathToFileURL(join(dir, 'fn', 'shop-reminders.mjs')).href);
 
 const post = async (fn, path, obj, headers = {}) => {
   const r = await fn(new Request('https://site.test' + path, { method: 'POST', headers, body: typeof obj === 'string' ? obj : JSON.stringify(obj) }));
@@ -250,7 +255,7 @@ v = await get(myPass, `/p?t=${plPass.token}`);
 eq([v.credits.drill, v.drills.map((d) => d.slug)], [1, ['letting-someone-go']], 'pass shows only future paid drills');
 eq(v.coachingLink, undefined, 'no coaching link without coaching sessions');
 r = await post(myPass, '/p', { t: plPass.token, action: 'book-drill', event: 'letting-someone-go' });
-eq([r.status, r.view.credits.drill, r.view.booked.length], [200, 0, 1], 'drill booked, session used');
+eq([r.status, r.view.credits.drill, r.view.upcoming.length], [200, 0, 1], 'drill booked, session used');
 ok([...globalThis.__stores.get('bookings').keys()].some((k) => k.startsWith('letting-someone-go/2099-01-12/')), 'booking written where the places cap counts');
 eq((await post(myPass, '/p', { t: plPass.token, action: 'book-drill', event: 'letting-someone-go' })).again, true, 'booking twice is one booking');
 eq((await post(myPass, '/p', { t: giftPass.token, action: 'book-drill', event: 'letting-someone-go' })).status, 409, 'no sessions left');
@@ -289,5 +294,96 @@ const firstAt = gmr().sale.vatEvent.at;
 await calFire(booking('BOOKING_CANCELLED', 'g1', gmr().token));
 await calFire(booking('BOOKING_CREATED', 'g2', gmr().token));
 eq(gmr().sale.vatEvent.at, firstAt, 'VAT is recorded once, not on every booking');
+
+/* ── 7. paid reservations (G 18 Dec: money up front) ── */
+r = await post(checkout, '/c', { ...buyer, email: 'res@example.com', product: 'drill_single', from: 'request',
+  reserve: { topic: 'giving-feedback', days: ['Tue', 'Thu', 'Nope'], times: 'Evening', tz: 'Europe/Warsaw', where: 'online' } });
+s = lastStripe();
+eq([r.status, s.get('metadata[reserve]'), s.get('line_items[0][price_data][product_data][name]'), s.get('line_items[0][price_data][unit_amount]')],
+  [200, 'giving-feedback', 'Skill drill, one session: Giving Feedback, reserved', '5000'], 'reservation: a EUR 50 drill, named');
+eq((await post(checkout, '/c', { ...buyer, product: 'coaching_single', reserve: { topic: 'giving-feedback' } })).status, 400, 'only a drill can be reserved');
+eq((await post(checkout, '/c', { ...buyer, product: 'drill_single', reserve: { topic: 'made-up' } })).status, 400, 'unknown drill refused');
+const resPass = passes().find((x) => x.buyer.email === 'res@example.com');
+eq([resPass.reserve.days, resPass.reserve.times, resPass.from], [['Tue', 'Thu'], ['Evening'], 'request'], 'preferences cleaned and kept');
+await fire(done('evt_res', resPass));
+ok(alerts().at(-1).detail.includes('RESERVED: Giving Feedback. Days: Tue, Thu. Times: Evening. Zone: Europe/Warsaw'), 'G told what was reserved and when they want it');
+let dr = await get(drillsFn, '/d');
+const gf = dr.groups.flatMap((g) => g.topics).find((t) => t.id === 'giving-feedback');
+eq([gf.reserved, gf.minPlaces, dr.groups[1].group], [1, null, 'Tough conversations'], 'drills list: one paid reservation, no target until G sets one');
+v = await get(myPass, `/p?t=${resPass.token}`);
+eq([v.reserve.name, v.reserve.count, v.credits.drill], ['Giving Feedback', 1, 1], 'pass shows the reservation and keeps the drill to book');
+
+/* ── 8. gift add-on at checkout ── */
+r = await post(checkout, '/c', { ...buyer, email: 'add@example.com', product: 'drill_single', addGift: true });
+s = lastStripe();
+eq([s.get('line_items[1][price_data][unit_amount]'), s.get('line_items[1][price_data][product_data][name]'), s.get('metadata[addon]')],
+  ['5000', 'Gift pass: one skill drill', 'gift_drill'], 'add-on: a second line, a EUR 50 gift drill pass');
+ok(s.get('line_items[1][price_data][product_data][description]').startsWith('Multi-purpose gift voucher'), 'add-on carries the voucher wording');
+await post(checkout, '/c', { ...buyer, email: 'addm@example.com', product: 'coaching_month', addGift: true });
+eq(lastStripe().get('line_items[1][price_data][unit_amount]'), null, 'no add-on on a monthly subscription');
+const addPass = passes().find((x) => x.buyer.email === 'add@example.com');
+const fkAdd = sent('fakturownia').length;
+await fire(done('evt_add', addPass, { amount_total: 10000 }));
+p = passBySession(addPass.stripe.session);
+v = await get(myPass, `/p?t=${addPass.token}`);
+eq([p.credits.drill, v.addonGift?.balanceCents, sent('fakturownia').length - fkAdd], [1, 5000, 1], 'paid: drill credited, gift code issued, one invoice (the drill only)');
+ok(!alerts().at(-1).detail.includes('WARNING'), 'EUR 100 total matches drill plus add-on');
+eq((await get(redeem, `/r?code=${p.addonVoucher}`)).balanceCents, 5000, 'add-on code redeemable');
+
+/* ── 9. customer emails: off by default, on with the switch ── */
+eq([p.emails[0].kind, p.emails[0].skipped?.startsWith('emails off')], ['pass', true], 'emails off: pass email recorded, not sent');
+ok(!sent('api.resend.com').length, 'nothing sent while off');
+eq((await get(checkout, '/c')).emails, false, 'catalog: buy page promises no email while off');
+ok(alerts().at(-1).detail.includes('Pass link NOT emailed'), 'G told the link was not emailed');
+process.env.CUSTOMER_EMAILS = 'yes'; process.env.RESEND_API_KEY = 're_test'; process.env.EMAIL_FROM = 'Galeno <hello@5spheresofempathy.com>';
+eq((await get(checkout, '/c')).emails, true, 'catalog: buy page promises the email when on');
+await post(checkout, '/c', { ...buyer, email: 'mail@example.com', product: 'drill_single' });
+const mp = passes().find((x) => x.buyer.email === 'mail@example.com');
+await fire(done('evt_mail', mp));
+let em = JSON.parse(sent('api.resend.com').at(-1).body);
+eq([em.to[0], em.subject], ['mail@example.com', 'Your 5 Spheres pass'], 'pass link emailed when on');
+ok(em.text.includes(`/my-pass/?t=${mp.token}`) && !em.text.includes('—'), 'email carries the pass link, no em dash');
+await fire(done('evt_mail2', mp));
+eq(sent('api.resend.com').length, 1, 'pass email once only');
+r = await post(myPass, '/p', { t: mp.token, action: 'book-drill', event: 'letting-someone-go' });
+em = JSON.parse(sent('api.resend.com').at(-1).body);
+eq([em.subject.startsWith('Booked: Letting Someone Go'), em.attachments?.[0]?.filename], [true, 'letting-someone-go.ics'], 'booking confirmation with calendar file');
+const icsText = Buffer.from(em.attachments[0].content, 'base64').toString();
+ok(icsText.includes('DTSTART:20990112T110000Z') && icsText.includes('DTEND:20990112T130000Z'), 'calendar file has the exact UTC times');
+const dueKeys = () => [...globalThis.__stores.get('shop-passes').keys()].filter((k) => k.startsWith(`due/`) && k.includes(mp.token));
+eq(dueKeys().length, 2, 'reminder and follow-up queued');
+let ran = await runDue('https://site.test', Date.parse('2099-01-11T12:00:00Z'));
+eq([ran.some((x) => x.startsWith('reminder letting-someone-go sent')), dueKeys().length, JSON.parse(sent('api.resend.com').at(-1).body).subject], [true, 1, 'Tomorrow: Letting Someone Go'], 'reminder goes the day before, follow-up still waiting');
+ran = await runDue('https://site.test', Date.parse('2099-01-14T00:00:00Z'));
+eq([dueKeys().length, JSON.parse(sent('api.resend.com').at(-1).body).subject], [0, 'After Letting Someone Go'], 'follow-up goes after, queue empty');
+delete process.env.CUSTOMER_EMAILS;
+
+/* ── 10. the monthly place: renewal date, stopping ── */
+await fire({ id: 'evt_s1', type: 'checkout.session.completed', data: { object: { mode: 'subscription', subscription: 'sub_9', customer: 'cus_9', client_reference_id: subPass.token, payment_status: 'paid' } } });
+await fire({ ...month('evt_s2', 'in_9') });
+v = await get(myPass, `/p?t=${subPass.token}`);
+eq([v.recurring, v.canManage, v.renewsAt], [true, true, new Date(1799600000 * 1000).toISOString()], 'monthly: renewal date and a manage link');
+r = await post(myPass, '/p', { t: subPass.token, action: 'manage' });
+eq([r.url, new URLSearchParams(lastStripe().toString()).get('customer')], ['https://billing.stripe.com/p/session/x', 'cus_9'], 'manage opens Stripe\'s portal for this customer');
+eq((await post(myPass, '/p', { t: plPass.token, action: 'manage' })).status, 409, 'no monthly place, no portal');
+await fire({ id: 'evt_s3', type: 'customer.subscription.updated', data: { object: { metadata: { token: subPass.token }, cancel_at_period_end: true, current_period_end: 1799600000 } } });
+eq((await get(myPass, `/p?t=${subPass.token}`)).endsAt, new Date(1799600000 * 1000).toISOString(), 'set to stop: last day shown');
+
+/* ── 11. Cal.com bookings kept on the pass ── */
+await calFire({ triggerEvent: 'BOOKING_CREATED', payload: { uid: 'c9', startTime: '2099-02-01T09:00:00Z', endTime: '2099-02-01T10:30:00Z', metadata: { pass: subPass.token } } });
+v = await get(myPass, `/p?t=${subPass.token}`);
+eq(v.upcoming.filter((b) => b.kind === 'coaching').map((b) => b.startsUtc), ['2099-02-01T09:00:00.000Z'], 'coaching booking shown as upcoming');
+await calFire({ triggerEvent: 'BOOKING_RESCHEDULED', payload: { uid: 'c10', rescheduleUid: 'c9', startTime: '2099-02-03T09:00:00Z', endTime: '2099-02-03T10:30:00Z', metadata: { pass: subPass.token } } });
+v = await get(myPass, `/p?t=${subPass.token}`);
+eq(v.upcoming.filter((b) => b.kind === 'coaching').map((b) => b.startsUtc), ['2099-02-03T09:00:00.000Z'], 'reschedule moves it');
+await calFire({ triggerEvent: 'BOOKING_CANCELLED', payload: { uid: 'c10', startTime: '2099-02-03T09:00:00Z', metadata: { pass: subPass.token } } });
+eq((await get(myPass, `/p?t=${subPass.token}`)).upcoming.filter((b) => b.kind === 'coaching').length, 0, 'cancel removes it');
+eq((await get(myPass, `/p?t=${plPass.token}`)).held, { coaching: false, drill: true }, 'a drill pass never held coaching, so the page hides it');
+
+/* ── 12. counts ── */
+eq((await get(statsFn, '/s')).status, 403, 'counts refused without STATS_KEY');
+process.env.STATS_KEY = 'k';
+const st = await get(statsFn, '/s?key=k');
+ok(st.totals.paid >= 3 && st.totals.booked >= 1 && st.byOffer['paid: request'] === 1 && st.byReserve['paid: giving-feedback'] === 1, 'counts: paid, booked, by offer, by reservation');
 
 console.log(process.exitCode ? 'shop: FAILURES above' : `shop: ${n} assertions pass`);

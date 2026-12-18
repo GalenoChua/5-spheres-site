@@ -17,6 +17,7 @@
 import { PRODUCTS, REDEEMABLE, priceOf } from './_catalog.mjs';
 import { EU, amounts, SETTINGS } from './_vat.mjs';
 import { json, getVoucher, putVoucher, putPass, newToken, addCredits, tellG, checkVat } from './_shop.mjs';
+import { count } from './_stats.mjs';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const eur = (c) => `EUR ${(c / 100).toFixed(2)}`;
@@ -78,6 +79,7 @@ async function handle(request) {
   /* Take the value off the code first, then make the pass, so a failure in between loses
      nothing the person can see and G can put it back by hand. */
   const token = newToken();
+  await count('redeemed', { product: id });
   v.balanceCents -= price;
   if (v.balanceCents === 0) v.status = 'used';
   /* The voucher register TaxSafe asks for: code, payment, redemption, country, amount, and

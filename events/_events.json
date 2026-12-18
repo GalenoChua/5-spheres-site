@@ -61,10 +61,10 @@
       "icsPath": "events/public-speaking/public-speaking-drill.ics",
       "icsDescription": "A 120-minute live session on holding a room. You deliver, you get read back against twelve delivery behaviours, and you deliver again.\n\nBring ninety seconds of something real you have to say soon.\n\nDetails: https://5spheresofempathy.com/events/public-speaking/",
       "alsoOn": [
-        "skilldrills/index.html",
         "index.html",
         "events/index.html"
       ],
+      "alsoOnRemoved": "skilldrills/index.html, 18 Dec 2026: the date had passed and the board now shows Public Speaking as monthly (G).",
       "priceNote": "pay what you like, to a fundraiser"
     },
     "letting-someone-go": {

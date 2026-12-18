@@ -32,5 +32,9 @@ export default async (request, context) => {
     CAL_COACHING_URL: has('CAL_COACHING_URL') ? 'set' : 'missing',
     CAL_WEBHOOK_SECRET: has('CAL_WEBHOOK_SECRET') ? 'set' : 'missing',
     OSS_REGISTERED: { value: exact('OSS_REGISTERED'), on: process.env.OSS_REGISTERED === 'yes' },
+    CUSTOMER_EMAILS: { value: exact('CUSTOMER_EMAILS'), on: process.env.CUSTOMER_EMAILS === 'yes' },
+    RESEND_API_KEY: has('RESEND_API_KEY') ? 'set' : 'missing',
+    EMAIL_FROM: exact('EMAIL_FROM'),
+    STATS_KEY: has('STATS_KEY') ? 'set' : 'missing',
   });
 };
