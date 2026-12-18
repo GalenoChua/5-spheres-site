@@ -1,6 +1,7 @@
 /* Sends the day-before reminder and the day-after follow-up for booked drills.
  *
- * Runs every hour (Netlify scheduled function). my-pass.mjs queues each send as a key
+ * Runs once a day at 07:00 UTC (Netlify scheduled function). Hourly was 720 runs a
+ * month for a send that only needs the right day. my-pass.mjs queues each send as a key
  * due/<ISO time>/<kind>/<pass token>/<drill slug> when a drill is booked. Anything due is
  * sent once and its key deleted; a drill the person no longer holds is skipped.
  * Obeys CUSTOMER_EMAILS like every other customer email: while it is off, the attempt is
@@ -18,7 +19,10 @@ export async function runDue(origin, now = Date.now()) {
     if (Date.parse(at) > now) continue;
     const pass = await getPass(token);
     const b = pass && (pass.booked || []).find((x) => x.slug === slug);
-    if (b) {
+    /* Booked on the day itself: the confirmation already went, and "Tomorrow" would be wrong. */
+    const late = kind === 'reminder' && b && Date.parse(b.startsUtc) - now < 12 * 3600e3;
+    if (late) done.push(`${kind} ${slug} skipped, starts within 12h`);
+    if (b && !late) {
       const drill = { ...b, page: `/events/${slug}/` };
       const res = await sendMail(kind, pass.buyer.email, { pass, drill, link: `${origin}/my-pass/?t=${token}` });
       logMail(pass, res);
@@ -41,4 +45,4 @@ export default async () => {
   return new Response('ok');
 };
 
-export const config = { schedule: '@hourly' };
+export const config = { schedule: '0 7 * * *' };

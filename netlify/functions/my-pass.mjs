@@ -123,8 +123,11 @@ async function bookDrill(pass, slug, origin) {
     [{ filename: `${slug}.ics`, content: Buffer.from(ics(drill, origin)).toString('base64') }]);
   logMail(pass, res);
   const due = store();
-  const remindAt = new Date(Date.parse(drill.startsUtc) - 24 * 3600e3).toISOString();
-  const followAt = new Date(Date.parse(drill.endsUtc) + 20 * 3600e3).toISOString();
+  /* shop-reminders runs once a day at 07:00 UTC, so queue each send for that run:
+     the reminder on the day before, the follow-up on the day after. */
+  const runOn = (iso, days) => { const d = new Date(iso); d.setUTCHours(7, 0, 0, 0); d.setUTCDate(d.getUTCDate() + days); return d.toISOString(); };
+  const remindAt = runOn(drill.startsUtc, -1);
+  const followAt = runOn(drill.endsUtc, 1);
   await due.set(`due/${remindAt}/reminder/${pass.token}/${slug}`, drill.startsUtc);
   await due.set(`due/${followAt}/followup/${pass.token}/${slug}`, drill.startsUtc);
   await putPass(pass);

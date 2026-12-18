@@ -149,7 +149,7 @@
         pill = '<span class="ui-pill">Reserved</span>';
         title = esc(r.name);
         meta = r.minPlaces ? `${r.count} of ${r.minPlaces} places reserved` : `${r.count} reserved so far`;
-        main = `<section class="ui-panel primary ui-in"><ul class="ui-rows">${row('Paid', '1 place')}${row('Days', esc(r.days.join(', ') || 'Any'))}${row('Times', esc(r.times.join(', ') || 'Any'))}${row('Date', 'Shown here when set')}</ul>
+        main = `<section class="ui-panel primary ui-in"><ul class="ui-rows">${row('Paid', '1 place')}${row('Days', esc(r.days.join(', ') || 'Any'))}${row('Times', esc(r.times.join(', ') || 'Any'))}${row('Date', 'Shown here when set')}${row('Refund', 'Any time before the date is set')}</ul>
           <div class="ui-actions"><a class="ui-btn quiet" href="${requestUrl(p)}">Change days or times</a></div></section>`;
       } else if (c.drill > 0) {
         pill = '<span class="ui-pill">Pass</span>';
@@ -200,6 +200,7 @@
     app.innerHTML = `${pill}<h1 class="ui-title">${title}</h1>${meta ? `<p class="ui-meta">${meta}</p>` : '<div style="height:24px"></div>'}
       ${main}${extra}${off}
       <section class="ui-panel ui-in noprint"><p class="ui-label">Your link</p><div class="ui-actions" style="margin-top:0"><button class="ui-btn quiet" data-copy="${esc(location.href.replace(/&paid=1/, ''))}">Copy link</button></div></section>
+      <p class="ui-sub noprint"><a class="ui-link" href="/terms/">Refunds and changes</a></p>
       ${hist ? `<details class="ui-more"><summary>History</summary><ul class="ui-rows" style="margin-top:12px">${hist}</ul></details>` : ''}`;
     wire();
     return true;

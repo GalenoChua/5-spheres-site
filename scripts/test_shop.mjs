@@ -356,6 +356,10 @@ let ran = await runDue('https://site.test', Date.parse('2099-01-11T12:00:00Z'));
 eq([ran.some((x) => x.startsWith('reminder letting-someone-go sent')), dueKeys().length, JSON.parse(sent('api.resend.com').at(-1).body).subject], [true, 1, 'Tomorrow: Letting Someone Go'], 'reminder goes the day before, follow-up still waiting');
 ran = await runDue('https://site.test', Date.parse('2099-01-14T00:00:00Z'));
 eq([dueKeys().length, JSON.parse(sent('api.resend.com').at(-1).body).subject], [0, 'After Letting Someone Go'], 'follow-up goes after, queue empty');
+const sentBefore = sent('api.resend.com').length;
+globalThis.__stores.get('shop-passes').set(`due/2099-01-11T07:00:00.000Z/reminder/${mp.token}/letting-someone-go`, 'x');
+ran = await runDue('https://site.test', Date.parse('2099-01-12T07:00:00Z'));
+eq([ran[0], sent('api.resend.com').length - sentBefore, dueKeys().length], ['reminder letting-someone-go skipped, starts within 12h', 0, 0], 'no "Tomorrow" email on the day itself');
 delete process.env.CUSTOMER_EMAILS;
 
 /* ── 10. the monthly place: renewal date, stopping ── */
