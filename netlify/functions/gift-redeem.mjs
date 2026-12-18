@@ -66,6 +66,15 @@ async function handle(request) {
     ? amounts(price, { product: PRODUCTS[id].vatProduct, country, business, vatIdValid: !!vies?.valid })
     : { treatment: 'SETTLED_AT_SALE', note: 'VAT was charged when the gift was bought.' };
 
+  /* Live drills for EU consumers outside Poland are off until OSS is registered. A gift
+     used for one owes VAT in their country at booking, the same as a paid drill, so it is
+     refused here before anything is taken off the code. */
+  if (a.treatment === 'OSS' && process.env.OSS_REGISTERED !== 'yes')
+    return json(409, {
+      error: "Live drills aren't open in your country yet, so this code can't be used for one. You can use it for coaching, or keep it until drills open. Nothing has been taken off it.",
+      detail: 'OSS registration not yet in place',
+    });
+
   /* Take the value off the code first, then make the pass, so a failure in between loses
      nothing the person can see and G can put it back by hand. */
   const token = newToken();
@@ -104,8 +113,6 @@ async function handle(request) {
       `${country}${business ? `, business ${pass.buyer.company || ''} ${pass.buyer.vatNumber || '(VAT number not confirmed)'}` : ''}`,
       `VAT expected when they book: ${a.treatment}${a.rate != null ? ` at ${Math.round(a.rate * 1000) / 10}%` : ''}${a.vatCountry ? ` (${a.vatCountry})` : ''}.`,
       'Nothing to invoice yet. VAT is due on their first confirmed booking, and you get another email then.',
-      a.treatment === 'OSS' && process.env.OSS_REGISTERED !== 'yes'
-        ? 'NOTE: this is an OSS sale and OSS_REGISTERED is not set. Register for OSS before it is booked.' : '',
       `Pass: ${origin}/my-pass/?t=${token}`,
     ].filter(Boolean).join('\n'),
   });
