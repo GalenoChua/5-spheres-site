@@ -10,7 +10,7 @@
  * cal-webhook.mjs takes one session off when the booking lands.
  */
 import { PRODUCTS, GIFTS, calUrl } from './_catalog.mjs';
-import { json, getPass, putPass, getVoucher, tellG } from './_shop.mjs';
+import { json, getPass, putPass, getVoucher, tellG, recordGiftVat, VOUCHER_LABEL } from './_shop.mjs';
 import { getStore } from '@netlify/blobs';
 
 /* Upcoming paid drills, from the same file the event pages are built from. */
@@ -39,6 +39,9 @@ function coachingLink(pass) {
   return u.toString();
 }
 
+/* Who issued the voucher, as it appears on the confirmation. */
+const SELLER = 'Optomize Galeno Chua, Warsaw, Poland. NIP 9512656725';
+
 async function view(pass, origin) {
   const out = {
     kind: pass.kind,
@@ -51,8 +54,12 @@ async function view(pass, origin) {
   };
   if (pass.kind === 'gift' && pass.voucher) {
     const v = await getVoucher(pass.voucher);
+    /* The payment confirmation TaxSafe asks for: code, issue date, amount, currency and
+       their wording. Shown here and printable; nothing is emailed from the site. */
     out.gift = { code: v.code, valueCents: v.valueCents, balanceCents: v.balanceCents,
-      suggests: v.suggests ? PRODUCTS[v.suggests].name : null, giftName: GIFTS[pass.product].name };
+      suggests: v.suggests ? PRODUCTS[v.suggests].name : null, giftName: GIFTS[pass.product].name,
+      label: v.label || VOUCHER_LABEL, issuedAt: v.issuedAt || v.createdAt, currency: v.currency || 'EUR',
+      buyer: pass.buyer.billingName || pass.buyer.name, seller: SELLER };
   }
   if (pass.credits.coaching > 0) out.coachingLink = coachingLink(pass);
   if (pass.credits.drill > 0) out.drills = await upcomingDrills(origin);
@@ -71,6 +78,7 @@ async function bookDrill(pass, slug, origin) {
   pass.credits.drill -= 1;
   pass.booked.push({ slug, name: drill.name, startsUtc: drill.startsUtc, at: new Date().toISOString() });
   pass.history.push({ at: new Date().toISOString(), what: `Booked: ${drill.name}, ${drill.startsUtc.slice(0, 10)}`, credits: { drill: -1 } });
+  const vatLines = await recordGiftVat(pass, `drill ${slug} ${drill.startsUtc.slice(0, 10)}`);
   await putPass(pass);
 
   /* Also written where subscribe.mjs counts places, in its key format, so a place cap on
@@ -85,7 +93,7 @@ async function bookDrill(pass, slug, origin) {
     subject: `Drill booked from a pass: ${drill.name}, ${date}`,
     name: pass.buyer.name,
     email: pass.buyer.email,
-    detail: `Add them to the calendar invite for this drill. Drill sessions left: ${pass.credits.drill}.`,
+    detail: [`Add them to the calendar invite for this drill. Drill sessions left: ${pass.credits.drill}.`, ...vatLines].join('\n'),
   });
   return json(200, { ok: true, view: await view(pass, origin) });
 }

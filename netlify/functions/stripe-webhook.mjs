@@ -12,8 +12,22 @@
 import { PRODUCTS, GIFTS } from './_catalog.mjs';
 import { invoicePayload, createInvoice } from './_fakturownia.mjs';
 import {
-  json, getPass, putPass, putVoucher, newCode, addCredits, store, tellG, stripeSignatureOk,
+  json, getPass, putPass, putVoucher, newCode, addCredits, store, tellG, stripeSignatureOk, VOUCHER_LABEL,
 } from './_shop.mjs';
+
+/* Stripe's billing address, kept on the pass for the invoice. The country the buyer chose
+   on our form set the VAT; if Stripe's billing country differs, the VAT evidence conflicts
+   and G is told rather than anything being changed. */
+function keepAddress(pass, address, name, lines) {
+  if (!address || pass.buyer.address) return;
+  pass.buyer.address = {
+    line1: address.line1 || '', line2: address.line2 || '', postcode: address.postal_code || '',
+    city: address.city || '', country: address.country || '',
+  };
+  if (name) pass.buyer.billingName = name;
+  if (address.country && address.country !== pass.buyer.country)
+    lines.push(`CHECK VAT: they chose ${pass.buyer.country} on the form but their billing address is in ${address.country}. VAT was set by ${pass.buyer.country}.`);
+}
 
 const eur = (c) => `EUR ${(c / 100).toFixed(2)}`;
 const day = (unix) => new Date((unix || Date.now() / 1000) * 1000).toISOString().slice(0, 10);
@@ -57,12 +71,17 @@ async function paidOnce(s, origin) {
   pass.status = 'active';
   pass.paidAt = new Date().toISOString();
   pass.stripe.paymentIntent = s.payment_intent || null;
+  keepAddress(pass, s.customer_details?.address, s.customer_details?.name, lines);
 
   if (pass.kind === 'gift') {
-    const code = newCode();
+    const code = pass.voucherCode || newCode();
     await putVoucher({
       code,
       status: 'active',
+      label: VOUCHER_LABEL,
+      issuedAt: pass.paidAt,
+      currency: 'EUR',
+      payment: s.payment_intent || s.id,
       valueCents: pass.sale.priceCents,
       balanceCents: pass.sale.priceCents,
       suggests: GIFTS[pass.product].suggests,
@@ -71,7 +90,7 @@ async function paidOnce(s, origin) {
       createdAt: pass.paidAt,
     });
     pass.voucher = code;
-    lines.push(`Gift code ${code}, worth ${eur(pass.sale.priceCents)}. VAT at redemption, so no invoice now.`);
+    lines.push(`Gift code ${code}, worth ${eur(pass.sale.priceCents)}. ${VOUCHER_LABEL}, so no invoice. VAT is due when it is first used for a confirmed booking.`);
   } else {
     addCredits(pass, PRODUCTS[pass.product].credits, `Bought: ${pass.itemName}`);
     lines.push(invoiceLine(await invoiceFor(pass, s.payment_intent || s.id, s.created, pass.sale.a)));
@@ -95,6 +114,8 @@ async function paidMonth(inv, origin) {
   if (!inv.amount_paid) return 'nothing paid';
   if (pass.invoices.some((x) => x.oid === inv.id)) return 'month already added';
   pass.status = 'active';
+  const warn = [];
+  keepAddress(pass, inv.customer_address, inv.customer_name, warn);
   const period = inv.lines?.data?.[0]?.period;
   const label = period ? `${day(period.start)} to ${day(period.end)}` : day(inv.created);
   addCredits(pass, PRODUCTS[pass.product].credits, `Coaching month ${label}`);
@@ -105,7 +126,7 @@ async function paidMonth(inv, origin) {
     subject: `Paid: coaching month, ${eur(inv.amount_paid)}`,
     name: pass.buyer.name,
     email: pass.buyer.email,
-    detail: [`Month ${label}.`, invoiceLine(r), `Pass: ${origin}/my-pass/?t=${pass.token}`].join('\n'),
+    detail: [`Month ${label}.`, ...warn, invoiceLine(r), `Pass: ${origin}/my-pass/?t=${pass.token}`].join('\n'),
   });
   return 'ok';
 }

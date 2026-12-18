@@ -40,6 +40,36 @@ export function newCode() {
 }
 export const normCode = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/(.{4})(?=.)/g, '$1-');
 
+/* TaxSafe, written, Dec 2026: a gift pass is a multi-purpose voucher. Its payment
+   confirmation carries exactly this line, and the voucher sale gets no VAT invoice. */
+export const VOUCHER_LABEL = 'Multi-purpose gift voucher – no VAT due on issue';
+
+/* TaxSafe: account for a gift pass's VAT "when the voucher is applied to a confirmed
+   booking". A pass made from a gift records it once, on its first confirmed booking,
+   for the whole value used, by the service chosen and the redeemer's country. Returns
+   the lines for G's email, or [] if there is nothing to record. */
+export async function recordGiftVat(pass, booking) {
+  const s = pass.sale || {};
+  if (!s.fromVoucher || s.vatEvent) return [];
+  const at = new Date().toISOString();
+  s.vatEvent = { at, booking, ...s.a };
+  const v = await getVoucher(s.fromVoucher);
+  if (v) {
+    const r = v.redemptions.find((x) => x.pass === pass.token);
+    if (r) { r.vat = s.a; r.vatAt = at; r.booking = booking; }
+    await putVoucher(v);
+  }
+  const a = s.a;
+  const pct = a.rate != null ? ` at ${Math.round(a.rate * 1000) / 10}%` : '';
+  const money = (c) => (c == null ? '' : `EUR ${(c / 100).toFixed(2)}`);
+  return [
+    `GIFT PASS ${s.fromVoucher}: VAT is due now, on this first confirmed booking.`,
+    `${a.treatment}${pct}${a.vatCountry ? ` (${a.vatCountry})` : ''}: gross ${money(a.gross)}, net ${money(a.net)}, VAT ${money(a.vat)}. ${a.note || ''}`,
+    a.blocked ? `NOTE: ${a.blocked}.` : '',
+    'Issue the invoice by hand in Fakturownia.',
+  ].filter(Boolean);
+}
+
 export async function getPass(token) {
   if (!/^[0-9a-f]{32}$/.test(String(token || ''))) return null;
   return store().get(`pass/${token}`, { type: 'json' });

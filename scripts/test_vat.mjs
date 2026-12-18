@@ -38,7 +38,9 @@ ok(t('voucher', 'DE'), 'DEFER', 'voucher VAT at redemption');
 ok(treatment({ product: 'voucher', redeemAs: 'drill_live', country: 'PL', business: false }, { ...SETTINGS, voucherMode: 'sale' }).treatment, 'PL_VAT', 'voucher at sale, when switched');
 assert.throws(() => treatment({ product: 'voucher', country: 'PL', business: false }, { ...SETTINGS, voucherMode: 'sale' })); n++;
 // Unconfirmed EU rates block the sale rather than charge a guess.
-ok(treatment({ product: 'drill_live', country: 'FR', business: false }).blocked, 'EU rates not yet confirmed by TaxSafe', 'OSS blocked until rates confirmed');
+ok(treatment({ product: 'drill_live', country: 'FR', business: false }).blocked, undefined, 'EU rates confirmed against TEDB, so OSS is not blocked by the rules');
+ok(treatment({ product: 'drill_live', country: 'FR', business: false }).rate, 0.20, 'France 20% (TEDB 1 Jul 2026)');
+ok(treatment({ product: 'drill_live', country: 'FI', business: false }).rate, 0.255, 'Finland 25.5% (TEDB 1 Jul 2026)');
 ok(EU.length, 27, '27 EU countries'); ok(EU.every((c) => EU_RATES[c] > 0), true, 'a rate for every EU country');
 
 // Amounts, from a placeholder consumer price of 100.00 (not a real price).
