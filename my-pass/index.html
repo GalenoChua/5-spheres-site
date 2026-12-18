@@ -162,7 +162,7 @@
         const lead = !main;
         if (lead) { pill = '<span class="ui-pill">Pass</span>'; title = `${c.coaching} coaching session${c.coaching > 1 ? 's' : ''} to book`; }
         const link = p.coachingLink ? `<a class="ui-btn${lead ? '' : ' quiet'}" href="${esc(p.coachingLink)}">Choose a time</a>` : `<a class="ui-btn${lead ? '' : ' quiet'}" href="${WA}">Message me to book</a>`;
-        main += `<section class="ui-panel${lead ? ' primary' : ''} ui-in"><p class="ui-label">Coaching</p><div class="ui-event"><h2>One to one, 90 minutes</h2><div class="ui-sub">Live online</div></div><div class="ui-actions">${link}</div></section>`;
+        main += `<section class="ui-panel${lead ? ' primary' : ''} ui-in"><p class="ui-label">Coaching</p><div class="ui-event"><h2>One to one, one hour</h2><div class="ui-sub">Live online</div></div><div class="ui-actions">${link}</div></section>`;
       }
       if (!main && up.length) {
         const b = up[0];
