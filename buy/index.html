@@ -22,7 +22,7 @@
   .bp-head .sub{color:var(--text);font-size:1.12rem;max-width:52ch;margin:0}
   .bp-wrap{max-width:1120px;margin:0 auto;padding:0 28px}
   .tabs{display:inline-flex;background:var(--paper-warm);border:1px solid var(--line);border-radius:999px;padding:4px;margin:26px 0 8px}
-  .tabs button{font:inherit;font-weight:600;border:0;background:none;color:var(--muted);padding:9px 22px;border-radius:999px;cursor:pointer}
+  .tabs button{font:inherit;font-weight:600;border:0;background:none;color:var(--text);padding:9px 22px;border-radius:999px;cursor:pointer}
   .tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
   .tabnote{color:var(--muted);font-size:.95rem;margin:6px 0 0;max-width:60ch}
   .off{display:flex;gap:10px;align-items:center;background:var(--paper-warm);border:1px solid var(--line);border-left:3px solid var(--ember);border-radius:6px;padding:10px 14px;font-size:.95rem;margin:18px 0 0}
@@ -45,7 +45,8 @@
   .card2 select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);margin:0 0 14px}
   .card2 .choose{margin-top:auto;text-align:center;font-weight:700;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:10px}
   .card2:has(input:checked) .choose{background:var(--ember);border-color:var(--ember);color:var(--ink)}
-  .card2:has(input:checked) .choose::before{content:'✓ '}
+  .choose .c2,.card2:has(input:checked) .choose .c1{display:none}.card2:has(input:checked) .choose .c2{display:inline}
+  .card2:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
   .unsure{color:var(--muted);font-size:.95rem;margin:4px 0 0}
   .unsure a{color:var(--ink)}
   .checkout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px;align-items:start;margin:44px 0 70px}
@@ -53,6 +54,7 @@
   .form{display:grid;gap:14px}
   .form label{display:grid;gap:5px;font-size:.92rem;font-weight:600;color:var(--ink)}
   .form label.row{display:flex;gap:10px;align-items:center;font-weight:500}
+  .form label.row input{width:20px;height:20px;accent-color:var(--ink)}
   .form input[type=text],.form input[type=email],.form select{font:inherit;padding:12px 13px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
   .form .hint{font-size:.86rem;color:var(--muted);font-weight:400}
   .summary{position:sticky;top:96px;background:var(--ink);color:var(--paper);border-radius:12px;padding:26px 24px}
@@ -140,7 +142,7 @@
     <form id="buy" novalidate>
       <div class="cards" id="mine"></div>
       <div class="cards" id="gifts" hidden></div>
-      <p class="unsure">Not sure which? Start with a free thirty-minute conversation. <a href="https://wa.me/48792417093">Message me on WhatsApp</a>.</p>
+      <p class="unsure">If you are not sure which, start with a free thirty-minute conversation. <a href="https://wa.me/48792417093">Message me on WhatsApp</a>.</p>
 
       <div class="checkout">
         <div class="form">
@@ -171,9 +173,9 @@
           </ol>
           <button class="pay" type="submit" id="go" disabled>Choose an option</button>
           <ul class="trust">
-            <li>Card payment handled by Stripe. Your card details never reach this site.</li>
-            <li id="trust-inv">A VAT invoice for every payment.</li>
-            <li id="trust-month" hidden>No minimum term. Stop the monthly place whenever you want.</li>
+            <li>Stripe handles the payment, so your card details never reach this site.</li>
+            <li id="trust-inv">Every payment gets a VAT invoice.</li>
+            <li id="trust-month" hidden>There is no minimum term, and you can stop the monthly place whenever you want.</li>
           </ul>
         </aside>
       </div>
@@ -203,22 +205,22 @@
   /* Card content. Wording comes from /coaching/ and /skilldrills/. Prices come from the catalogue. */
   const CARD = {
     drill_single: { order: 1, badge: 'Start here', unit: '',
-      tag: 'Two hours on one skill, live online, in a small group.',
-      li: ['A hot seat, so you practise rather than listen', 'You score yourself before and after', 'You leave with one thing to work on for ninety days', `Pick a date on the ${drillsLink}, or ask for a skill that is not scheduled yet`] },
+      tag: 'You spend two hours on one skill, live online, in a small group.',
+      li: ['You take the hot seat, so you practise rather than listen.', 'You score yourself before and after, so there is data rather than a feeling.', 'You leave with one thing to work on for the next ninety days.', `You pick a date on the ${drillsLink}, or ask for a skill that is not scheduled yet.`] },
     coaching_single: { order: 2, unit: '',
-      tag: 'One session, one to one, on a real decision of yours.',
-      li: ['Ninety minutes, live, online', 'Booked at a time that suits you', 'No commitment beyond the session'] },
+      tag: 'We work through one real decision of yours, one to one.',
+      li: ['The session runs ninety minutes, live online.', 'You book a time that suits you.', 'Nothing carries on afterwards unless you want it to.'] },
     coaching_month: { order: 3, badge: 'Five places at a time', quiet: true, unit: ' a month',
-      tag: 'Everything, every month, with a channel open in between.',
-      li: ['<b>One live session a month.</b> Ninety minutes, one to one, moved as often as you need', '<b>Messages between sessions.</b> Voice notes or text, both ways, no schedule', '<b>Your practice reviewed.</b> Send recordings of yourself using a skill with real people', '<b>Every skill drill</b>, and the Optomize AI coach for the decisions that arrive at 2am', 'No minimum term. <a href="/coaching/">More about coaching</a>'] },
-    gift_drill: { order: 1, unit: '', tag: 'Worth one skill drill.',
-      li: ['You get a code to give them', 'They pick a drill date that suits them', 'Use it any time'] },
-    gift_coaching: { order: 2, unit: '', tag: 'Worth one coaching session.',
-      li: ['Ninety minutes, one to one', 'They book a time that suits them', 'Or they use it on skill drills instead'] },
-    gift_month: { order: 3, unit: '', tag: 'Worth one month of coaching.',
-      li: ['A session, messages between, and every drill for a month', 'Or they use it on single sessions or drills'] },
-    gift_value: { order: 4, unit: '', tag: 'An amount they spend on whatever suits them.',
-      li: ['€50 is one drill, €150 is three', '€400 is a coaching session, €600 a month'] },
+      tag: 'You get everything each month, and a channel that stays open in between.',
+      li: ['<b>You get one live session a month.</b> It runs ninety minutes, one to one, and moves as often as you need.', '<b>You can message me between sessions.</b> Voice notes or text both work, either way round, with no schedule.', '<b>I review your practice.</b> You send recordings of yourself using a skill with real people, and I respond.', '<b>Every skill drill is included</b>, and so is the Optomize AI coach for the decisions that arrive at 2am.', 'There is no minimum term. <a href="/coaching/">Read more about coaching</a>.'] },
+    gift_drill: { order: 1, unit: '', tag: 'It is worth one skill drill.',
+      li: ['You get a code to give them.', 'They pick a drill date that suits them.'] },
+    gift_coaching: { order: 2, unit: '', tag: 'It is worth one coaching session.',
+      li: ['They book a ninety-minute session at a time that suits them.', 'They can use it on skill drills instead.'] },
+    gift_month: { order: 3, unit: '', tag: 'It is worth one month of coaching.',
+      li: ['It covers a session, messages between, and every drill for a month.', 'They can use it on single sessions or drills instead.'] },
+    gift_value: { order: 4, unit: '', tag: 'They spend it on whatever suits them.',
+      li: ['€50 is one drill, and €150 is three.', '€400 is a coaching session, and €600 is a month.'] },
   };
   const title = (n) => { const t = n.replace(/^Gift pass: /, ''); return t.charAt(0).toUpperCase() + t.slice(1); };
   const card = (id, name, cents, extra = '') => {
@@ -229,7 +231,7 @@
       ${cents != null ? `<div class="price">${eur(cents)}<small>${c.unit}</small></div><div class="vat">${id.startsWith('gift_') ? 'No VAT until it is used' : 'VAT included'}</div>` : ''}
       <p class="tag">${c.tag || ''}</p>${extra}
       <ul>${c.li.map((x) => `<li>${x}</li>`).join('')}</ul>
-      <span class="choose">Choose</span></label>`;
+      <span class="choose"><span class="c1">Choose</span><span class="c2">Chosen</span></span></label>`;
   };
   let cat;
   try { cat = await (await fetch('/.netlify/functions/checkout-create')).json(); } catch (e) { cat = { enabled: false, products: [], gifts: [] }; }
@@ -247,13 +249,13 @@
     if (amt) { const p = amt.closest('.card2').querySelector('.price'); p.firstChild.textContent = eur(Number(amt.value)); }
     document.getElementById('sum').hidden = !r; document.getElementById('sum-empty').hidden = !!r;
     document.getElementById('trust-month').hidden = !(r && r.value === 'coaching_month');
-    document.getElementById('sum-vat').textContent = isGift() ? 'A gift voucher. No VAT is due until it is used.' : 'VAT included';
-    document.getElementById('trust-inv').textContent = isGift() ? 'A payment confirmation with the code. The VAT invoice follows when it is used.' : 'A VAT invoice for every payment.';
+    document.getElementById('sum-vat').textContent = isGift() ? 'This is a gift voucher, so no VAT is due until it is used.' : 'VAT included';
+    document.getElementById('trust-inv').textContent = isGift() ? 'You get a payment confirmation with the code. The VAT invoice follows when it is used.' : 'Every payment gets a VAT invoice.';
     document.getElementById('step2').textContent = isGift() ? 'Your gift code arrives by email straight away.' : 'Your pass link arrives by email straight away.';
     document.getElementById('step3').textContent = isGift() ? 'Pass the code on. They choose what to use it for.' : 'Book your date from the pass.';
     if (!r) { go.textContent = 'Choose an option'; go.disabled = true; return; }
     const cents = r.value === 'gift_value' ? Number(amt.value) : Number(r.dataset.cents);
-    document.getElementById('sum-name').textContent = r.dataset.name;
+    document.getElementById('sum-name').textContent = isGift() ? r.dataset.name.replace(/^Gift pass: /, 'Gift pass for ') : title(r.dataset.name);
     document.getElementById('sum-price').innerHTML = `${eur(cents)}<small>${esc(r.dataset.unit)}</small>`;
     go.textContent = `Pay ${eur(cents)}${r.dataset.unit}`;
     go.disabled = !cat.enabled;
