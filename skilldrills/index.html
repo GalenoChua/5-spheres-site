@@ -489,7 +489,6 @@
       <form name="drill-requests" method="POST" data-netlify="true"
             netlify-honeypot="bot-field" action="/skilldrills/thanks/" id="req">
         <input type="hidden" name="form-name" value="drill-requests">
-        <input type="hidden" name="timezone" id="req-tz">
         <input type="hidden" name="pass" id="req-pass">
         <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
         <div class="rgrid">
@@ -528,12 +527,36 @@
               <option value="warsaw">In person, Warsaw</option>
             </select>
           </label>
+          <label>Your time zone
+            <select name="timezone" id="req-tz">
+              <option value="Europe/Warsaw">Poland (Warsaw)</option>
+              <option value="Europe/London">UK and Ireland (London)</option>
+              <option value="Europe/Lisbon">Portugal (Lisbon)</option>
+              <option value="Europe/Berlin">Central Europe (Berlin, Paris)</option>
+              <option value="Europe/Kyiv">Eastern Europe (Kyiv, Athens)</option>
+              <option value="Asia/Dubai">Gulf (Dubai)</option>
+              <option value="Asia/Kolkata">India</option>
+              <option value="Asia/Phnom_Penh">Cambodia, Thailand, Vietnam</option>
+              <option value="Asia/Singapore">Singapore, Malaysia, Manila</option>
+              <option value="Asia/Hong_Kong">Hong Kong, China, Taiwan</option>
+              <option value="Asia/Tokyo">Japan, Korea</option>
+              <option value="Australia/Perth">Australia west (Perth)</option>
+              <option value="Australia/Sydney">Australia east (Sydney)</option>
+              <option value="Pacific/Auckland">New Zealand</option>
+              <option value="America/New_York">US/Canada east (New York)</option>
+              <option value="America/Chicago">US/Canada central (Chicago)</option>
+              <option value="America/Denver">US/Canada mountain (Denver)</option>
+              <option value="America/Los_Angeles">US/Canada west (Los Angeles)</option>
+              <option value="America/Sao_Paulo">Brazil (São Paulo)</option>
+              <option value="other">Somewhere else (say below)</option>
+            </select>
+          </label>
         </div>
         <p class="req-count" id="req-count" aria-live="polite"></p>
         <fieldset class="chips"><legend>Days that suit you <span class="opt">tick any</span></legend>
           <label><input type="checkbox" name="days" value="Mon"><span>Mon</span></label><label><input type="checkbox" name="days" value="Tue"><span>Tue</span></label><label><input type="checkbox" name="days" value="Wed"><span>Wed</span></label><label><input type="checkbox" name="days" value="Thu"><span>Thu</span></label><label><input type="checkbox" name="days" value="Fri"><span>Fri</span></label><label><input type="checkbox" name="days" value="Sat"><span>Sat</span></label><label><input type="checkbox" name="days" value="Sun"><span>Sun</span></label>
         </fieldset>
-        <fieldset class="chips"><legend>Time of day <span class="opt" id="req-tz-label">your time</span></legend>
+        <fieldset class="chips"><legend>Time of day <span class="opt">in your time zone</span></legend>
           <label><input type="checkbox" name="times" value="Morning"><span>Morning</span></label><label><input type="checkbox" name="times" value="Lunchtime"><span>Lunchtime</span></label><label><input type="checkbox" name="times" value="Afternoon"><span>Afternoon</span></label><label><input type="checkbox" name="times" value="Evening"><span>Evening</span></label>
         </fieldset>
         <div class="rgrid">
@@ -599,10 +622,22 @@
     if (!form || !select || !target) return;
     var data = {};
 
-    var tz = '';
-    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-    document.getElementById('req-tz').value = tz;
-    if (tz) document.getElementById('req-tz-label').textContent = 'your time, ' + tz.replace(/_/g, ' ');
+    /* Time zone is a plain choice on the form. We only preselect a guess from the
+       browser: the reader's own zone if it is on the list, or one with the same
+       clock right now (Warsaw for Berlin). If nothing matches it stays on the
+       first option and they pick. */
+    var tzSel = document.getElementById('req-tz');
+    try {
+      var mine = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      var off = function (z) { return new Date().toLocaleString('en-GB', { timeZone: z, hour: '2-digit', minute: '2-digit', day: 'numeric' }); };
+      var hit = null;
+      for (var i = 0; i < tzSel.options.length && !hit; i++) if (tzSel.options[i].value === mine) hit = tzSel.options[i];
+      for (var j = 0; j < tzSel.options.length && !hit && mine; j++) {
+        var v = tzSel.options[j].value;
+        if (v !== 'other' && off(v) === off(mine)) hit = tzSel.options[j];
+      }
+      if (hit) hit.selected = true;
+    } catch (e) {}
 
     function pick(value) {
       for (var i = 0; i < select.options.length; i++) {
@@ -676,7 +711,7 @@
       }
       var p = new URLSearchParams({
         p: 'drill_single', reserve: select.value, days: ticked('days'), times: ticked('times'),
-        tz: tz, where: document.getElementById('req-where').value, from: 'request'
+        tz: tzSel.value === 'other' ? '' : tzSel.value, where: document.getElementById('req-where').value, from: 'request'
       });
       location.href = '/buy/?' + p.toString();
     });

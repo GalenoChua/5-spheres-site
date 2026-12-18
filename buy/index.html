@@ -248,7 +248,7 @@
     : card(g.id, g.name, g.priceCents)).join('');
 
   const go = document.getElementById('go');
-  const isGift = () => (form.product.value || '').startsWith('gift_');
+  const isGift = () => ((form.product && form.product.value) || '').startsWith('gift_');
   function sync() {
     const r = form.querySelector('[name=product]:checked');
     const amt = form.querySelector('[name=giftValueCents]');
