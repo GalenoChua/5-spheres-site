@@ -53,13 +53,52 @@ Before and after, from the pass page:
 - One column, `max-width: 640px`. On a phone everything stacks and buttons go full width
   (ui.css does this).
 - **Order:** title and pill → the one primary panel (`.ui-panel.primary`) holding the next
-  action → supporting panels (what you have, details) → `details.ui-more` for history.
+  action → Balance → the one offer (`.ui-offer`, finished states only) → `details.ui-more` for history.
 - **One primary button per screen.** Everything else is `.ui-btn.quiet` or `.ui-link`.
 - Containers are `.ui-panel` only. Hairline border, 12px radius, no shadow.
 - Scan data goes in `.ui-rows` (label left, value right), not in sentences.
 - Colours come from the tokens in `styles.css` (`--ink`, `--paper`, `--paper-warm`,
   `--ember`, `--line`, `--muted`) plus `--ok` in ui.css. Ember is for focus and hover only,
   not for text on paper: it fails contrast.
+
+## Balance: always visible on a pass or account page
+
+Every page that holds something for the reader shows a **Balance** panel, in
+`.ui-rows`, straight after the primary panel. One row per thing they hold:
+
+| Row | Shows |
+|---|---|
+| `Skill drills` | number left to book, 0 included once they have held one |
+| `Coaching sessions` | number left, same rule. Hide a type they have never held |
+| `Booked` | count of upcoming bookings, each one linked to its date |
+| `Gift code` | the code and its value left, only on a gift pass |
+| `Monthly place` | `Renews 1 Feb` or `Ends 31 Jan`, only on a coaching month |
+
+If every count is 0, show one row, `Nothing left to book`, and let the offer below do
+the work.
+
+## Upsell: one offer, after the job is done
+
+Every tool page that ends in a finished state (booked, paid, redeemed) carries **one**
+offer, in `.ui-offer`, below the balance. Never more than one, never above the primary
+action, never on the confirm step, never while something is loading.
+
+- The offer's button is outlined (`.ui-offer .ui-btn`), never filled: the page already has its one primary button.
+- The offer is a **named product with its price** from `_catalog.mjs`, and a button that
+  opens `/buy/?p=<product id>` with that product already chosen.
+- Copy is the product line from the /buy/ cards, cut to a label. No "Why not…", no "You
+  might also like".
+- Pick it by what the reader holds now, the next step up:
+
+| Reader holds | Offer |
+|---|---|
+| A drill (bought or gifted), booked | `Coaching, one month`, €600 a month, `coaching_month` |
+| A drill, still to book | none yet. Booking comes first |
+| A single coaching session | `Coaching, one month`, `coaching_month` |
+| A coaching month | `Gift a skill drill`, €50, `gift_drill` |
+| A gift card with value left | none. The primary action is to use it |
+
+Prices are never typed into a page. Read them from the catalog response, as /buy/ does.
 
 ## Motion
 

@@ -112,3 +112,15 @@ details.ui-more > *:not(summary) { animation: ui-in var(--t) var(--ease); }
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
   .ui-done path { stroke-dashoffset: 0; }
 }
+
+/* Offer: the one upsell, after the job is done. Quieter than the primary
+   panel, so it never competes with it. */
+.ui-offer { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); flex-wrap: wrap;
+  background: var(--paper-warm); border-radius: var(--r); padding: var(--s5); margin: 0 0 var(--s4); }
+.ui-offer .what { color: var(--ink); font-weight: 600; }
+.ui-offer .what span, .ui-offer .price span { display: block; font-family: 'Source Sans 3', sans-serif; font-weight: 400; color: #575b67; font-size: .9rem; }
+.ui-offer .price span { display: inline; }
+.ui-offer .price { font-family: 'Fraunces', serif; font-weight: 700; color: var(--ink); font-size: 1.2rem; white-space: nowrap; }
+.ui-offer .ui-btn { min-height: 44px; background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.ui-offer .ui-btn:hover { background: var(--ink); color: var(--paper); }
+@media (max-width: 520px) { .ui-offer .ui-btn { width: 100%; } }
