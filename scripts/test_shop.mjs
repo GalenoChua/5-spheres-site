@@ -213,6 +213,9 @@ eq((await post(redeem, '/r', { code: p.voucher, redeemFor: 'coaching_single', ..
 const bo = { name: 'Bo', email: 'bo@example.com', country: 'FR' };
 eq((await post(redeem, '/r', { code: p.voucher, redeemFor: 'drill_single', ...bo })).status, 400, 'redemption needs an address for the invoice');
 r = await post(redeem, '/r', { code: p.voucher, redeemFor: 'drill_single', ...bo, street: '1 rue X', postcode: '75001', city: 'Paris' });
+eq([r.status, r.detail, (await get(redeem, `/r?code=${p.voucher}`)).balanceCents], [409, 'OSS registration not yet in place', 5000], 'France drill redemption refused until OSS_REGISTERED=yes, code untouched');
+process.env.OSS_REGISTERED = 'yes';
+r = await post(redeem, '/r', { code: p.voucher, redeemFor: 'drill_single', ...bo, street: '1 rue X', postcode: '75001', city: 'Paris' });
 let redeemed = passes().find((x) => x.buyer.email === 'bo@example.com');
 eq([r.status, redeemed.credits.drill, redeemed.sale.a.treatment, redeemed.sale.a.vatCountry, redeemed.sale.vatEvent, redeemed.buyer.address.city],
   [200, 1, 'OSS', 'FR', null, 'Paris'], 'redeemed in France: VAT worked out, not yet recorded');
@@ -222,6 +225,7 @@ r = await post(myPass, '/p', { t: redeemed.token, action: 'book-drill', event: '
 redeemed = passes().find((x) => x.buyer.email === 'bo@example.com');
 eq([r.status, redeemed.sale.vatEvent?.treatment, redeemed.sale.vatEvent?.vatCountry, redeemed.sale.vatEvent?.booking],
   [200, 'OSS', 'FR', 'drill letting-someone-go 2099-01-12'], 'gift VAT recorded on the first confirmed booking');
+delete process.env.OSS_REGISTERED;
 const reg = (await get(redeem, `/r?code=${p.voucher}`));
 eq(reg.status, 404, 'fully used code is closed');
 const vrec = JSON.parse(globalThis.__stores.get('shop-passes').get(`voucher/${p.voucher}`)).redemptions[0];

@@ -93,7 +93,7 @@ async function handle(request) {
     a.blocked = 'OSS registration not yet in place';
   if (a.blocked)
     return json(409, {
-      error: "I can't take card payments for this from your country yet, while I confirm the VAT rules. Message me on WhatsApp, +48 792 417 093, and I'll sort it out by hand.",
+      error: "Live drills aren't on sale in your country yet. Coaching is. If you'd like to hear when drills open, message me on WhatsApp, +48 792 417 093.",
       detail: a.blocked,
     });
 
