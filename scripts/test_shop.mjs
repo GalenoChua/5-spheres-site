@@ -77,7 +77,7 @@ const passBySession = (id) => passes().find((p) => p.stripe.session === id);
 
 /* ── 1. the switches ── */
 let cat = await get(checkout, '/c');
-eq([cat.enabled, cat.products.map((x) => x.id), cat.gifts.map((x) => x.id)], [false, ['coaching_month', 'drill_single'], ['gift_drill', 'gift_month', 'gift_value']], 'catalog: unpriced items hidden, off by default');
+eq([cat.enabled, cat.products.map((x) => x.id), cat.gifts.map((x) => x.id)], [false, ['coaching_month', 'coaching_single', 'drill_single'], ['gift_drill', 'gift_coaching', 'gift_month', 'gift_value']], 'catalog: all priced, off by default');
 eq((await post(checkout, '/c', { ...buyer, product: 'drill_single' })).status, 503, 'off until CHECKOUT_ENABLED=yes');
 process.env.CHECKOUT_ENABLED = 'yes';
 process.env.STRIPE_SECRET_KEY = 'sk_live_abc';
@@ -108,7 +108,8 @@ r = await post(checkout, '/c', { ...buyer, country: 'DE', product: 'coaching_mon
 s = lastStripe();
 eq([r.status, s.get('mode'), s.get('line_items[0][price_data][recurring][interval]'), s.get('line_items[0][price_data][unit_amount]'), s.get('subscription_data[metadata][token]') != null],
   [200, 'subscription', 'month', '60000', true], 'coaching month is a monthly subscription at EUR 600, PL VAT');
-eq((await post(checkout, '/c', { ...buyer, product: 'coaching_single' })).status, 409, 'single coaching not on sale until priced');
+r = await post(checkout, '/c', { ...buyer, product: 'coaching_single' });
+eq([r.status, lastStripe().get('mode'), lastStripe().get('line_items[0][price_data][unit_amount]')], [200, 'payment', '40000'], 'single coaching session: one payment of EUR 400');
 r = await post(checkout, '/c', { ...buyer, country: 'US', product: 'drill_single' });
 eq([r.status, lastStripe().get('metadata[treatment]'), lastStripe().get('line_items[0][price_data][unit_amount]')], [200, 'OUT_OF_SCOPE', '5000'], 'US consumer: same price, no PL VAT');
 viesAnswer = 'down';
@@ -207,9 +208,9 @@ eq([p.voucher, v.gift.label, v.gift.currency, typeof v.gift.issuedAt, v.gift.sel
   [giftPass.voucherCode, 'Multi-purpose gift voucher – no VAT due on issue', 'EUR', 'string', true], 'pass page holds the payment confirmation');
 
 r = await get(redeem, `/r?code=${p.voucher.toLowerCase().replace(/-/g, '')}`);
-eq([r.balanceCents, r.suggests, r.options.map((o) => o.id)], [5000, 'drill_single', ['drill_single', 'coaching_month']], 'code is typed loosely; unpriced products not offered');
+eq([r.balanceCents, r.suggests, r.options.map((o) => o.id)], [5000, 'drill_single', ['drill_single', 'coaching_single', 'coaching_month']], 'code is typed loosely; every priced product offered');
 eq((await post(redeem, '/r', { code: p.voucher, redeemFor: 'coaching_month', ...buyer })).status, 409, 'cannot redeem for more than it holds');
-eq((await post(redeem, '/r', { code: p.voucher, redeemFor: 'coaching_single', ...buyer })).status, 409, 'unpriced product refused');
+eq((await post(redeem, '/r', { code: p.voucher, redeemFor: 'coaching_single', ...buyer })).status, 409, 'EUR 50 code cannot buy a EUR 400 session');
 const bo = { name: 'Bo', email: 'bo@example.com', country: 'FR' };
 eq((await post(redeem, '/r', { code: p.voucher, redeemFor: 'drill_single', ...bo })).status, 400, 'redemption needs an address for the invoice');
 r = await post(redeem, '/r', { code: p.voucher, redeemFor: 'drill_single', ...bo, street: '1 rue X', postcode: '75001', city: 'Paris' });
@@ -233,12 +234,13 @@ eq([vrec.country, vrec.vat?.treatment, vrec.booking, vrec.cents], ['FR', 'OSS', 
 ok(alerts().at(-1).detail.includes('GIFT PASS') && alerts().at(-1).detail.includes('Issue the invoice by hand'), 'G told to invoice at booking');
 eq((await post(redeem, '/r', { code: p.voucher, redeemFor: 'drill_single', ...buyer })).status, 404, 'used code cannot be used again');
 
-await post(checkout, '/c', { ...buyer, product: 'gift_value', giftValueCents: 10000 });
+await post(checkout, '/c', { ...buyer, product: 'gift_value', giftValueCents: 15000 });
 const card = passes().find((x) => x.product === 'gift_value');
 await fire(done('evt_10', card));
 const code = passBySession(card.stripe.session).voucher;
 await post(redeem, '/r', { code, redeemFor: 'drill_single', ...buyer, email: 'c@example.com' });
-eq((await get(redeem, `/r?code=${code}`)).balanceCents, 5000, 'gift card keeps what is left');
+eq((await get(redeem, `/r?code=${code}`)).balanceCents, 10000, 'EUR 150 card keeps what is left');
+eq((await post(checkout, '/c', { ...buyer, product: 'gift_value', giftValueCents: 10000 })).status >= 400, true, 'old placeholder amount EUR 100 refused');
 
 /* ── 5. the pass page and drills ── */
 v = await get(myPass, `/p?t=${plPass.token}`);

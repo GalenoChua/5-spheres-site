@@ -11,11 +11,10 @@
  * is null, and refuses everything while CHECKOUT_ENABLED is not "yes", so a placeholder
  * can never take money on its own.
  *
- *   coaching_month   EUR 600   coaching/index.html:211 "EUR 600 a month". The page says
- *                              "billed monthly in arrears"; Stripe charges at the start of
- *                              each month. G decides which is true before go-live.
- *   coaching_single  null      no single-session price exists anywhere. Required input.
- *   drill_single     EUR 50    skilldrills/index.html "EUR 50 a session".
+ *   coaching_month   EUR 600   confirmed by G, 18 Dec 2026. Billed at the start of each
+ *                              month (G, 18 Dec), which is how Stripe charges.
+ *   coaching_single  EUR 400   set by G, 18 Dec 2026.
+ *   drill_single     EUR 50    confirmed by G, 18 Dec 2026.
  *
  * `credits` is what one purchase adds to the buyer's pass.
  */
@@ -28,7 +27,7 @@ export const PRODUCTS = {
     vatProduct: 'coaching',
     recurring: 'month',
     priceCents: 60000,
-    confirmed: false,
+    confirmed: true,
     // coaching/index.html: "One session a month, messages between, every drill included."
     // Drills run about once a month, so one drill a month. Messages need no counting.
     credits: { coaching: 1, drill: 1 },
@@ -36,15 +35,15 @@ export const PRODUCTS = {
   coaching_single: {
     name: 'Coaching, one session',
     vatProduct: 'coaching',
-    priceCents: null, // REQUIRED INPUT from G
-    confirmed: false,
+    priceCents: 40000,
+    confirmed: true,
     credits: { coaching: 1 },
   },
   drill_single: {
     name: 'Skill drill, one session',
     vatProduct: 'drill_live',
     priceCents: 5000,
-    confirmed: false,
+    confirmed: true,
     credits: { drill: 1 },
   },
 };
@@ -60,8 +59,9 @@ export const GIFTS = {
   gift_value: { name: 'Gift card', suggests: null },
 };
 
-/* Amounts a gift card can be bought for. PLACEHOLDER, G to confirm. */
-export const GIFT_VALUES_CENTS = [5000, 10000, 20000, 60000];
+/* Amounts a gift card can be bought for. Each one buys something whole (G, 18 Dec 2026):
+   one drill, three drills, one coaching session, one month. */
+export const GIFT_VALUES_CENTS = [5000, 15000, 40000, 60000];
 
 /* What one purchase or redemption costs. null means not on sale. */
 export function priceOf(id) {
