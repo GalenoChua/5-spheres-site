@@ -199,7 +199,7 @@ None of this is currently published anywhere.
 | Skill drill | EUR 50, 90 minutes, small group, monthly |
 | Ninety days of practice | free, and where the change happens |
 | Supervision | EUR 200, recorded practice reviewed in depth |
-| A coaching place | EUR 600 a month, five at a time, no minimum term, billed in arrears |
+| A coaching place | EUR 600 a month, five at a time, no minimum term, billed at the start of each month |
 
 Drills and supervision are included in a coaching place and cost EUR 250 a month bought
 separately. If the number does not work, there is a smaller version rather than a lower rate.
