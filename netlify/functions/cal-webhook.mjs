@@ -10,7 +10,7 @@
  * Cal.com cannot be stopped from taking a booking with no session left, so that case is
  * let through and G is told, rather than the booking silently failing.
  */
-import { json, getPass, putPass, store, tellG, hmacHex, safeEqual } from './_shop.mjs';
+import { json, getPass, putPass, store, tellG, hmacHex, safeEqual, recordGiftVat } from './_shop.mjs';
 
 async function handle(request) {
   if (request.method !== 'POST') return json(405, { error: 'POST only' });
@@ -41,9 +41,10 @@ async function handle(request) {
       const had = pass.credits.coaching || 0;
       pass.credits.coaching = had - 1;
       pass.history.push({ at: new Date().toISOString(), what: `Coaching booked: ${when} UTC`, credits: { coaching: -1 }, cal: uid });
+      const vatLines = await recordGiftVat(pass, `coaching ${when} UTC, Cal.com ${uid}`);
       await putPass(pass);
       await tellG(origin, { subject: `Coaching booked, ${when} UTC`, name: pass.buyer.name, email: pass.buyer.email,
-        detail: had > 0 ? `Coaching sessions left: ${had - 1}.` : 'WARNING: this pass had no coaching sessions left. It now shows -1.' });
+        detail: [had > 0 ? `Coaching sessions left: ${had - 1}.` : 'WARNING: this pass had no coaching sessions left. It now shows -1.', ...vatLines].join('\n') });
       result = had > 0 ? 'used' : 'overdrawn';
     }
   } else if (triggerEvent === 'BOOKING_CANCELLED' && pass) {

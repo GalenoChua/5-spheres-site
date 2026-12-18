@@ -35,6 +35,10 @@
   .count div{min-width:9rem}
   .count b{display:block;font-family:'Fraunces',serif;font-size:2.4rem;color:var(--ink);line-height:1}
   .hist{font-size:.9rem;color:var(--muted);padding-left:1.1rem}
+  .conf{border-collapse:collapse;margin:10px 0;font-size:.95rem}
+  .conf td{padding:6px 14px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .conf tr:first-child td{font-weight:700;color:var(--ink)}
+  .hint{font-size:.86rem;color:var(--muted)}
   @media print{nav,footer,.noprint{display:none!important}}
 </style>
 </head>
@@ -112,6 +116,9 @@
         <label>Business name, for the invoice <input type="text" name="company" maxlength="200"></label>
         <label class="vat">EU VAT number <span class="hint">Checked with the EU register. With a valid number the price is shown without Polish VAT.</span><input type="text" name="vatNumber" maxlength="20"></label>
       </div>
+      <label>Street and number <span class="hint">For the invoice.</span><input type="text" name="street" autocomplete="street-address" required maxlength="200"></label>
+      <label>Postcode <input type="text" name="postcode" autocomplete="postal-code" maxlength="20"></label>
+      <label>City <input type="text" name="city" autocomplete="address-level2" required maxlength="100"></label>
       <div class="msg" id="err2" role="alert"></div>
       <button class="btn" type="submit" id="go">Use the gift pass</button>
     </form>
@@ -150,7 +157,7 @@
     const err = document.getElementById('err2'), go = document.getElementById('go');
     err.textContent = ''; go.disabled = true;
     const r = await fetch('/.netlify/functions/gift-redeem', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ ...buyerFields(use), code, redeemFor: use.redeemFor.value }) });
+      body: JSON.stringify({ ...buyerFields(use), code, redeemFor: use.redeemFor.value, street: use.street.value, postcode: use.postcode.value, city: use.city.value }) });
     const j = await r.json();
     if (j.url) { location.href = j.url; return; }
     err.textContent = j.error || 'Something went wrong. Please try again.'; go.disabled = false;

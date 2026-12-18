@@ -70,7 +70,7 @@ const post = async (fn, path, obj, headers = {}) => {
   return { status: r.status, ...(await r.json()) };
 };
 const get = async (fn, path) => { const r = await fn(new Request('https://site.test' + path)); return { status: r.status, ...(await r.json()) }; };
-const buyer = { name: 'Ana Test', email: 'ana@example.com', country: 'PL' };
+const buyer = { name: 'Ana Test', email: 'ana@example.com', country: 'PL', street: 'ul. Testowa 1', postcode: '00-001', city: 'Warszawa' };
 const lastStripe = () => new URLSearchParams(sent('api.stripe.com').at(-1).body);
 const passes = () => [...globalThis.__stores.get('shop-passes').entries()].filter(([k]) => k.startsWith('pass/')).map(([, v]) => JSON.parse(v));
 const passBySession = (id) => passes().find((p) => p.stripe.session === id);
@@ -91,6 +91,7 @@ r = await post(checkout, '/c', { ...buyer, product: 'drill_single' });
 eq(r.status, 200, 'PL consumer drill opens checkout');
 let s = lastStripe();
 eq([s.get('mode'), s.get('line_items[0][price_data][unit_amount]'), s.get('metadata[treatment]')], ['payment', '5000', 'PL_VAT'], 'PL consumer pays EUR 50 incl 23%');
+eq(s.get('billing_address_collection'), 'required', 'Stripe asks for the billing address');
 const plSession = sent('api.stripe.com').length;
 
 r = await post(checkout, '/c', { ...buyer, country: 'DE', business: true, company: 'Acme GmbH', vatNumber: 'DE123456789', product: 'drill_single' });
@@ -129,12 +130,15 @@ eq(plPass.status, 'pending', 'pass waits for payment');
 eq((await post(webhook, '/w', JSON.stringify({ id: 'evt_x' }), { 'stripe-signature': 't=1,v1=00' })).status, 400, 'unsigned webhook refused');
 const done = (id, session, extra = {}) => ({ id, type: 'checkout.session.completed', data: { object: {
   id: session.stripe.session, mode: 'payment', payment_status: 'paid', client_reference_id: session.token,
-  amount_total: session.sale.a.gross, payment_intent: 'pi_' + id, created: 1797000000, ...extra } } });
+  amount_total: session.sale.a.gross, payment_intent: 'pi_' + id, created: 1797000000,
+  customer_details: { name: session.buyer.name, address: { line1: 'Main St 1', line2: null, postal_code: '00-001', city: 'Town', country: session.buyer.country } },
+  ...extra } } });
 r = await fire(done('evt_1', plPass));
 let p = passBySession(plPass.stripe.session);
 eq([r.result, p.status, p.credits.drill], ['ok', 'active', 1], 'paid drill: pass active with one drill');
 let fk = JSON.parse(sent('fakturownia').at(-1).body).invoice;
 eq([fk.positions[0].tax, fk.positions[0].total_price_gross, fk.currency, fk.status, fk.oid], [23, '50.00', 'EUR', 'paid', 'pi_evt_1'], 'invoice: 23% PL VAT, paid, EUR');
+eq([fk.buyer_street, fk.buyer_post_code, fk.buyer_city, fk.buyer_country], ['Main St 1', '00-001', 'Town', 'PL'], 'invoice carries the billing address from Stripe');
 ok(!calls.some((c) => c.url.includes('send_by_email')), 'invoice never emailed');
 ok(alerts().at(-1).subject.startsWith('Paid: Skill drill'), 'G told');
 const fkBefore = sent('fakturownia').length;
@@ -150,7 +154,8 @@ eq([fk.reverse_charge, fk.np_tax_kind, fk.buyer_tax_no, fk.buyer_tax_no_kind, fk
 
 const usPass = passes().find((x) => x.buyer.country === 'US');
 fkOk = false;
-await fire(done('evt_3', usPass));
+await fire(done('evt_3', usPass, { customer_details: { name: 'U', address: { line1: 'x', city: 'London', postal_code: 'N1', country: 'GB' } } }));
+ok(alerts().at(-1).detail.includes('CHECK VAT: they chose US on the form but their billing address is in GB'), 'G told when billing country differs from the VAT country');
 p = passBySession(usPass.stripe.session);
 ok(p.status === 'active' && p.invoices[0].error, 'Fakturownia failure: sale still stands, failure recorded');
 ok(alerts().at(-1).detail.includes('NO INVOICE'), 'G told to invoice by hand');
@@ -184,6 +189,8 @@ eq((await fire({ id: 'evt_8', type: 'invoice.paid', data: { object: { id: 'in_ot
 await post(checkout, '/c', { ...buyer, country: 'DE', product: 'gift_drill' });
 eq([lastStripe().get('metadata[treatment]'), lastStripe().get('line_items[0][price_data][unit_amount]')], ['DEFER', '5000'], 'gift: VAT deferred, even for a DE consumer');
 const giftPass = passes().find((x) => x.kind === 'gift');
+const gd = lastStripe().get('line_items[0][price_data][product_data][description]');
+eq([gd, lastStripe().get('payment_intent_data[description]')], [`Multi-purpose gift voucher – no VAT due on issue. Code ${giftPass.voucherCode}.`, gd], 'Stripe confirmation carries TaxSafe wording and the code');
 const fkGift = sent('fakturownia').length;
 await fire(done('evt_9', giftPass));
 p = passBySession(giftPass.stripe.session);
@@ -191,16 +198,30 @@ ok(/^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(p.voucher), 'gift code made');
 eq(sent('fakturownia').length, fkGift, 'no invoice when a gift is bought');
 let v = await get(myPass, `/p?t=${giftPass.token}`);
 eq([v.gift.code, v.gift.balanceCents], [p.voucher, 5000], 'buyer sees the code');
+eq([p.voucher, v.gift.label, v.gift.currency, typeof v.gift.issuedAt, v.gift.seller.includes('NIP')],
+  [giftPass.voucherCode, 'Multi-purpose gift voucher – no VAT due on issue', 'EUR', 'string', true], 'pass page holds the payment confirmation');
 
 r = await get(redeem, `/r?code=${p.voucher.toLowerCase().replace(/-/g, '')}`);
 eq([r.balanceCents, r.suggests, r.options.map((o) => o.id)], [5000, 'drill_single', ['drill_single', 'coaching_month']], 'code is typed loosely; unpriced products not offered');
 eq((await post(redeem, '/r', { code: p.voucher, redeemFor: 'coaching_month', ...buyer })).status, 409, 'cannot redeem for more than it holds');
 eq((await post(redeem, '/r', { code: p.voucher, redeemFor: 'coaching_single', ...buyer })).status, 409, 'unpriced product refused');
-r = await post(redeem, '/r', { code: p.voucher, redeemFor: 'drill_single', name: 'Bo', email: 'bo@example.com', country: 'FR' });
-const redeemed = passes().find((x) => x.buyer.email === 'bo@example.com');
-eq([r.status, redeemed.credits.drill, redeemed.sale.a.treatment, redeemed.sale.a.vatCountry], [200, 1, 'OSS', 'FR'], 'redeemed in France: drill, VAT set at redemption (OSS FR)');
+const bo = { name: 'Bo', email: 'bo@example.com', country: 'FR' };
+eq((await post(redeem, '/r', { code: p.voucher, redeemFor: 'drill_single', ...bo })).status, 400, 'redemption needs an address for the invoice');
+r = await post(redeem, '/r', { code: p.voucher, redeemFor: 'drill_single', ...bo, street: '1 rue X', postcode: '75001', city: 'Paris' });
+let redeemed = passes().find((x) => x.buyer.email === 'bo@example.com');
+eq([r.status, redeemed.credits.drill, redeemed.sale.a.treatment, redeemed.sale.a.vatCountry, redeemed.sale.vatEvent, redeemed.buyer.address.city],
+  [200, 1, 'OSS', 'FR', null, 'Paris'], 'redeemed in France: VAT worked out, not yet recorded');
 eq(sent('fakturownia').length, fkGift, 'no automatic invoice at redemption');
-ok(alerts().at(-1).detail.includes('OSS'), 'G told the VAT treatment');
+ok(alerts().at(-1).detail.includes('Nothing to invoice yet'), 'G told VAT waits for a booking');
+r = await post(myPass, '/p', { t: redeemed.token, action: 'book-drill', event: 'letting-someone-go' });
+redeemed = passes().find((x) => x.buyer.email === 'bo@example.com');
+eq([r.status, redeemed.sale.vatEvent?.treatment, redeemed.sale.vatEvent?.vatCountry, redeemed.sale.vatEvent?.booking],
+  [200, 'OSS', 'FR', 'drill letting-someone-go 2099-01-12'], 'gift VAT recorded on the first confirmed booking');
+const reg = (await get(redeem, `/r?code=${p.voucher}`));
+eq(reg.status, 404, 'fully used code is closed');
+const vrec = JSON.parse(globalThis.__stores.get('shop-passes').get(`voucher/${p.voucher}`)).redemptions[0];
+eq([vrec.country, vrec.vat?.treatment, vrec.booking, vrec.cents], ['FR', 'OSS', 'drill letting-someone-go 2099-01-12', 5000], 'voucher register: code, country, booking, amount, VAT');
+ok(alerts().at(-1).detail.includes('GIFT PASS') && alerts().at(-1).detail.includes('Issue the invoice by hand'), 'G told to invoice at booking');
 eq((await post(redeem, '/r', { code: p.voucher, redeemFor: 'drill_single', ...buyer })).status, 404, 'used code cannot be used again');
 
 await post(checkout, '/c', { ...buyer, product: 'gift_value', giftValueCents: 10000 });
@@ -241,5 +262,18 @@ eq((await calFire(booking('BOOKING_CREATED', 'u1', subPass.token))).duplicate, t
 await calFire(booking('BOOKING_CANCELLED', 'u1', subPass.token));
 eq(passBySession(subPass.stripe.session).credits.coaching, 2, 'cancel gives it back');
 eq((await calFire(booking('BOOKING_CREATED', 'u2', null))).result, 'no pass', 'booking without a pass: G told');
+
+/* a gift month, used for coaching: VAT recorded once, on the first Cal.com booking */
+await post(checkout, '/c', { ...buyer, email: 'gm@example.com', product: 'gift_month' });
+const gm = passes().find((x) => x.buyer.email === 'gm@example.com');
+await fire(done('evt_gm', gm));
+await post(redeem, '/r', { code: passBySession(gm.stripe.session).voucher, redeemFor: 'coaching_month', ...buyer, email: 'gmr@example.com' });
+const gmr = () => passes().find((x) => x.buyer.email === 'gmr@example.com');
+await calFire(booking('BOOKING_CREATED', 'g1', gmr().token));
+eq([gmr().sale.vatEvent?.treatment, gmr().sale.vatEvent?.gross, gmr().credits.coaching], ['PL_VAT', 60000, 0], 'gift month: PL VAT recorded at the Cal.com booking');
+const firstAt = gmr().sale.vatEvent.at;
+await calFire(booking('BOOKING_CANCELLED', 'g1', gmr().token));
+await calFire(booking('BOOKING_CREATED', 'g2', gmr().token));
+eq(gmr().sale.vatEvent.at, firstAt, 'VAT is recorded once, not on every booking');
 
 console.log(process.exitCode ? 'shop: FAILURES above' : `shop: ${n} assertions pass`);

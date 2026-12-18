@@ -11,7 +11,7 @@
  */
 import { PRODUCTS, GIFTS, GIFT_VALUES_CENTS, CURRENCY, priceOf } from './_catalog.mjs';
 import { EU, amounts } from './_vat.mjs';
-import { json, newToken, putPass, stripeKey, stripe, checkVat } from './_shop.mjs';
+import { json, newToken, newCode, putPass, stripeKey, stripe, checkVat, VOUCHER_LABEL } from './_shop.mjs';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -98,6 +98,10 @@ async function handle(request) {
   const recurring = !gift && product.recurring === 'month';
   const itemName = gift ? gift.name : product.name;
   const meta = { token, product: id, treatment: a.treatment };
+  /* A gift's code is made now, not at payment, so the confirmation Stripe sends can name
+     it beside TaxSafe's wording. It works only once the webhook says the money arrived. */
+  const voucherCode = gift ? newCode() : null;
+  const giftLine = gift ? `${VOUCHER_LABEL}. Code ${voucherCode}.` : null;
 
   const params = {
     mode: recurring ? 'subscription' : 'payment',
@@ -106,18 +110,22 @@ async function handle(request) {
     success_url: `${origin}/my-pass/?t=${token}&paid=1`,
     cancel_url: `${origin}/buy/?cancelled=1`,
     metadata: meta,
+    /* TaxSafe: invoices show the buyer's billing address. Stripe asks for it; the webhook
+       copies it onto the pass and the Fakturownia invoice. */
+    billing_address_collection: 'required',
     line_items: {
       0: {
         quantity: 1,
         price_data: {
           currency: CURRENCY,
           unit_amount: a.gross,
-          product_data: { name: itemName },
+          product_data: { name: itemName, ...(giftLine ? { description: giftLine } : {}) },
           ...(recurring ? { recurring: { interval: 'month' } } : {}),
         },
       },
     },
-    ...(recurring ? { subscription_data: { metadata: meta } } : { payment_intent_data: { metadata: meta } }),
+    ...(recurring ? { subscription_data: { metadata: meta } }
+      : { payment_intent_data: { metadata: meta, ...(giftLine ? { description: giftLine } : {}) } }),
   };
 
   let session;
@@ -140,6 +148,7 @@ async function handle(request) {
     history: [],
     stripe: { session: session.id },
     invoices: [],
+    ...(voucherCode ? { voucherCode } : {}),
     createdAt: new Date().toISOString(),
   });
   return json(200, { url: session.url });

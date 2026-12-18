@@ -43,6 +43,11 @@ export function invoicePayload({ oid, paidDate, buyer, item, a }) {
     oid_unique: 'yes',
     buyer_email: buyer.email,
     buyer_country: buyer.country,
+    ...(buyer.address ? {
+      buyer_street: [buyer.address.line1, buyer.address.line2].filter(Boolean).join(', '),
+      buyer_post_code: buyer.address.postcode,
+      buyer_city: buyer.address.city,
+    } : {}),
     buyer_company: business ? '1' : '0',
     buyer_name: business ? buyer.company || buyer.name : buyer.name,
     internal_note: `Stripe ${oid}. VAT: ${a.treatment}. ${a.note || ''}`.trim(),

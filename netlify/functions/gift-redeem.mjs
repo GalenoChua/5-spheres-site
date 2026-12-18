@@ -7,10 +7,12 @@
  *      swappable). It costs what that product costs, and whatever is left stays on the code.
  *
  * ── VAT ───────────────────────────────────────────────────────────────────────────────
- * A gift pass is a multi-purpose voucher, so the VAT is decided HERE, by what it is used
- * for and where the person using it is (TaxSafe 16-17 Dec; PROVISIONAL until their written
- * confirmation). The treatment is worked out and recorded on the redemption. No invoice is
- * created automatically: G is told, and issues it by hand until TaxSafe confirms the form.
+ * A gift pass is a multi-purpose voucher (TaxSafe, confirmed in writing, Dec 2026). The VAT
+ * follows what it is used for and where the person using it is, and TaxSafe says to account
+ * for it "when the voucher is applied to a confirmed booking". So the treatment is worked
+ * out HERE, while we know the service and the country, but it is only RECORDED as due on
+ * the pass's first confirmed booking (recordGiftVat in _shop.mjs, called by my-pass.mjs and
+ * cal-webhook.mjs). G is emailed then and issues the invoice by hand.
  */
 import { PRODUCTS, REDEEMABLE, priceOf } from './_catalog.mjs';
 import { EU, amounts, SETTINGS } from './_vat.mjs';
@@ -50,6 +52,13 @@ async function handle(request) {
   if (!name) return json(400, { error: 'Please add your name.' });
   if (!EMAIL.test(email)) return json(400, { error: 'Please check your email address.' });
   if (!/^[A-Z]{2}$/.test(country)) return json(400, { error: 'Please choose where you are based.' });
+  /* TaxSafe: an invoice shows the buyer's billing address. There is no Stripe step here,
+     so the form asks for it. */
+  const address = {
+    line1: String(b.street || '').trim().slice(0, 200), line2: '',
+    postcode: String(b.postcode || '').trim().slice(0, 20), city: String(b.city || '').trim().slice(0, 100), country,
+  };
+  if (!address.line1 || !address.city) return json(400, { error: 'Please add your address. It goes on the invoice.' });
 
   let vies = null;
   if (business && EU.includes(country) && b.vatNumber) vies = await checkVat(country, b.vatNumber);
@@ -62,7 +71,10 @@ async function handle(request) {
   const token = newToken();
   v.balanceCents -= price;
   if (v.balanceCents === 0) v.status = 'used';
-  v.redemptions.push({ at: new Date().toISOString(), pass: token, product: id, cents: price, vat: a });
+  /* The voucher register TaxSafe asks for: code, payment, redemption, country, amount, and
+     (filled in at the first confirmed booking) the VAT. */
+  v.redemptions.push({ at: new Date().toISOString(), pass: token, product: id, cents: price, country,
+    expectedVat: a, vat: null, vatAt: null, booking: null });
   await putVoucher(v);
 
   const pass = {
@@ -72,8 +84,8 @@ async function handle(request) {
     product: id,
     itemName: `${PRODUCTS[id].name} (gift)`,
     buyer: { name, email, country, business, company: business ? String(b.company || '').slice(0, 200) : null,
-      vatNumber: vies?.valid ? vies.number : null, vies },
-    sale: { priceCents: price, a, fromVoucher: v.code },
+      vatNumber: vies?.valid ? vies.number : null, vies, address },
+    sale: { priceCents: price, a, fromVoucher: v.code, vatEvent: null },
     credits: { coaching: 0, drill: 0 },
     history: [],
     stripe: {},
@@ -90,9 +102,8 @@ async function handle(request) {
     detail: [
       `Code ${v.code}: ${eur(price)} used, ${eur(v.balanceCents)} left.`,
       `${country}${business ? `, business ${pass.buyer.company || ''} ${pass.buyer.vatNumber || '(VAT number not confirmed)'}` : ''}`,
-      `VAT on this redemption: ${a.treatment}${a.rate != null ? ` at ${Math.round(a.rate * 1000) / 10}%` : ''}${a.vatCountry ? ` (${a.vatCountry})` : ''}. ${a.note || ''}`,
-      a.blocked ? `NOTE: ${a.blocked}.` : '',
-      'No invoice was created. Issue it by hand until TaxSafe confirms how vouchers are invoiced.',
+      `VAT expected when they book: ${a.treatment}${a.rate != null ? ` at ${Math.round(a.rate * 1000) / 10}%` : ''}${a.vatCountry ? ` (${a.vatCountry})` : ''}.`,
+      'Nothing to invoice yet. VAT is due on their first confirmed booking, and you get another email then.',
       `Pass: ${origin}/my-pass/?t=${token}`,
     ].filter(Boolean).join('\n'),
   });
