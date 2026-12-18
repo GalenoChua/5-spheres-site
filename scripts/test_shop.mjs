@@ -83,6 +83,9 @@ process.env.CHECKOUT_ENABLED = 'yes';
 process.env.STRIPE_SECRET_KEY = 'sk_live_abc';
 let r = await post(checkout, '/c', { ...buyer, product: 'drill_single' });
 eq([r.status, r.detail], [503, 'A live Stripe key is set but STRIPE_LIVE is not "yes".'], 'live key refused without STRIPE_LIVE');
+process.env.STRIPE_SECRET_KEY = 'rk_live_abc';
+r = await post(checkout, '/c', { ...buyer, product: 'drill_single' });
+eq([r.status, r.detail], [503, 'A live Stripe key is set but STRIPE_LIVE is not "yes".'], 'restricted live key refused without STRIPE_LIVE too');
 process.env.STRIPE_SECRET_KEY = 'sk_test_abc';
 eq((await get(checkout, '/c')).enabled, true, 'catalog says on once enabled with a key');
 
