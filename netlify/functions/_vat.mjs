@@ -22,12 +22,16 @@ export const PL_RATE = 0.23;
 
 /* Standard VAT rates of the other EU countries, for consumer sales that are
    taxed where the customer is (reported through OSS).
-   NOT CONFIRMED. Written from memory of the rates in force in 2026 and NOT
-   checked against the European Commission's table. Some countries also exempt
-   or reduce education. TaxSafe must confirm the rate for live online training
-   in each country before go-live. Until RATES_CONFIRMED is true, the checkout
-   refuses consumer sales to other EU countries rather than charge a guess. */
-export const RATES_CONFIRMED = false;
+   CONFIRMED 18 Dec 2026 against the European Commission's Taxes in Europe
+   Database (TEDB, ec.europa.eu/taxation_customs/tedb, VAT search, all member
+   states, situation on 1 July 2026; GR and PT on 1 January 2026). All 27 match.
+   TEDB lists a second Spanish "standard" rate of 7%: that is the Canary Islands,
+   which are outside the EU VAT area, so ES stays 21%.
+   TEDB shows rates as they were on its latest date; it does not announce future
+   changes. Re-check each January and July.
+   Separately, OSS registration must be in place before the first such sale
+   (TaxSafe): checkout-create.mjs refuses OSS sales until OSS_REGISTERED=yes. */
+export const RATES_CONFIRMED = true;
 export const EU_RATES = {
   AT: 0.20, BE: 0.21, BG: 0.20, HR: 0.25, CY: 0.19, CZ: 0.21, DK: 0.25, EE: 0.24, FI: 0.255,
   FR: 0.20, DE: 0.19, GR: 0.24, HU: 0.27, IE: 0.23, IT: 0.22, LV: 0.21, LT: 0.21, LU: 0.17,
@@ -35,9 +39,9 @@ export const EU_RATES = {
 };
 
 /* Settings that TaxSafe or G can change without touching the rules.
-   voucherMode: 'redemption' is PROVISIONAL (TaxSafe 17 Dec). If TaxSafe says
-   the place of supply and treatment ARE known when a voucher is sold, set
-   'sale' and the voucher is taxed like the product it is for. */
+   voucherMode: 'redemption' is CONFIRMED in writing by TaxSafe (Dec 2026): gift
+   passes are multi-purpose vouchers, no VAT on issue, VAT at the first confirmed
+   booking. 'sale' remains only in case that advice ever changes. */
 export const SETTINGS = {
   voucherMode: 'redemption',
   coachingCountsAsTraining: false, // TaxSafe: "ordinary 1:1 coaching generally 23% PL VAT"

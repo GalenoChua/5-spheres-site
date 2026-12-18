@@ -104,6 +104,8 @@ async function handle(request) {
       `${country}${business ? `, business ${pass.buyer.company || ''} ${pass.buyer.vatNumber || '(VAT number not confirmed)'}` : ''}`,
       `VAT expected when they book: ${a.treatment}${a.rate != null ? ` at ${Math.round(a.rate * 1000) / 10}%` : ''}${a.vatCountry ? ` (${a.vatCountry})` : ''}.`,
       'Nothing to invoice yet. VAT is due on their first confirmed booking, and you get another email then.',
+      a.treatment === 'OSS' && process.env.OSS_REGISTERED !== 'yes'
+        ? 'NOTE: this is an OSS sale and OSS_REGISTERED is not set. Register for OSS before it is booked.' : '',
       `Pass: ${origin}/my-pass/?t=${token}`,
     ].filter(Boolean).join('\n'),
   });

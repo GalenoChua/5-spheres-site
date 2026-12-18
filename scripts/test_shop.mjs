@@ -98,7 +98,12 @@ r = await post(checkout, '/c', { ...buyer, country: 'DE', business: true, compan
 s = lastStripe();
 eq([r.status, s.get('line_items[0][price_data][unit_amount]'), s.get('metadata[treatment]')], [200, '4065', 'REVERSE_CHARGE'], 'DE business: net price, reverse charge');
 
-eq((await post(checkout, '/c', { ...buyer, country: 'DE', product: 'drill_single' })).status, 409, 'DE consumer drill blocked until EU rates confirmed');
+r = await post(checkout, '/c', { ...buyer, country: 'DE', product: 'drill_single' });
+eq([r.status, r.detail], [409, 'OSS registration not yet in place'], 'DE consumer drill refused until OSS_REGISTERED=yes');
+process.env.OSS_REGISTERED = 'yes';
+r = await post(checkout, '/c', { ...buyer, country: 'DE', product: 'drill_single' });
+eq([r.status, lastStripe().get('metadata[treatment]'), lastStripe().get('line_items[0][price_data][unit_amount]')], [200, 'OSS', '5000'], 'with OSS registered: DE consumer pays the same EUR 50, German VAT inside it');
+delete process.env.OSS_REGISTERED;
 r = await post(checkout, '/c', { ...buyer, country: 'DE', product: 'coaching_month' });
 s = lastStripe();
 eq([r.status, s.get('mode'), s.get('line_items[0][price_data][recurring][interval]'), s.get('line_items[0][price_data][unit_amount]'), s.get('subscription_data[metadata][token]') != null],

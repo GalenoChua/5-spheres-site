@@ -87,6 +87,10 @@ async function handle(request) {
   } catch (err) {
     return json(409, { error: 'This one is not on sale yet.', detail: String(err) });
   }
+  /* TaxSafe: register for OSS before the first sale taxed in another EU country. G sets
+     OSS_REGISTERED=yes in Netlify once the tax office has accepted the registration. */
+  if (a.treatment === 'OSS' && process.env.OSS_REGISTERED !== 'yes')
+    a.blocked = 'OSS registration not yet in place';
   if (a.blocked)
     return json(409, {
       error: "I can't take card payments for this from your country yet, while I confirm the VAT rules. Message me on WhatsApp, +48 792 417 093, and I'll sort it out by hand.",
