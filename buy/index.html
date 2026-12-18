@@ -15,35 +15,69 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 <style>
-  .shop{display:grid;gap:14px;margin:22px 0}
-  .opt{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px;cursor:pointer}
-  .opt:has(input:checked){box-shadow:inset 3px 0 0 var(--ember);background:var(--paper-warm, #f5efe3)}
-  .opt input{margin-top:5px}
-  .opt .n{font-weight:600;color:var(--ink)}
-  .opt .d{font-size:.92rem;color:var(--muted);margin-top:3px}
-  .opt .d ul.inc{margin:6px 0 6px 18px;padding:0}.opt .d ul.inc li{margin:3px 0}.opt .d a{color:inherit;text-decoration:underline}
-  .opt .p{font-family:'Fraunces',serif;font-weight:700;color:var(--ink);white-space:nowrap}
-  .form{display:grid;gap:12px;max-width:34rem;margin:18px 0}
+  [hidden]{display:none!important}
+  body{font-size:17px;line-height:1.6}
+  .bp-head{padding:56px 0 18px}
+  .bp-head h1{color:var(--ink);font-size:clamp(2rem,4.4vw,3rem);line-height:1.08;margin:6px 0 12px;max-width:22ch}
+  .bp-head .sub{color:var(--text);font-size:1.12rem;max-width:52ch;margin:0}
+  .bp-wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .tabs{display:inline-flex;background:var(--paper-warm);border:1px solid var(--line);border-radius:999px;padding:4px;margin:26px 0 8px}
+  .tabs button{font:inherit;font-weight:600;border:0;background:none;color:var(--text);padding:9px 22px;border-radius:999px;cursor:pointer}
+  .tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+  .tabnote{color:var(--muted);font-size:.95rem;margin:6px 0 0;max-width:60ch}
+  .off{display:flex;gap:10px;align-items:center;background:var(--paper-warm);border:1px solid var(--line);border-left:3px solid var(--ember);border-radius:6px;padding:10px 14px;font-size:.95rem;margin:18px 0 0}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin:22px 0 10px;align-items:stretch}
+  .card2{position:relative;display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:24px 22px 20px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+  .card2:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .card2:has(input:checked){border-color:var(--ember);box-shadow:0 0 0 3px rgba(232,134,46,.22)}
+  .card2 input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+  .card2 .badge{position:absolute;top:-11px;left:20px;background:var(--ember);color:var(--ink);font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+  .card2 .badge.quiet{background:var(--ink);color:var(--paper)}
+  .card2 .n{font-weight:700;color:var(--ink);font-size:1.05rem}
+  .card2 .price{font-family:'Fraunces',serif;font-weight:700;color:var(--ink);font-size:2.4rem;line-height:1;margin:12px 0 2px}
+  .card2 .price small{font-family:inherit;font-size:1rem;font-weight:600;color:var(--muted)}
+  .card2 .vat{font-size:.8rem;color:var(--muted)}
+  .card2 .tag{color:var(--text);margin:12px 0 10px;font-size:.98rem}
+  .card2 ul{list-style:none;margin:0 0 16px;padding:0;font-size:.93rem;color:var(--text)}
+  .card2 li{position:relative;padding-left:24px;margin:7px 0}
+  .card2 li::before{content:'';position:absolute;left:2px;top:.42em;width:11px;height:6px;border-left:2px solid var(--sage);border-bottom:2px solid var(--sage);transform:rotate(-45deg)}
+  .card2 li a{color:inherit;text-decoration:underline}
+  .card2 select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);margin:0 0 14px}
+  .card2 .choose{margin-top:auto;text-align:center;font-weight:700;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:10px}
+  .card2:has(input:checked) .choose{background:var(--ember);border-color:var(--ember);color:var(--ink)}
+  .choose .c2,.card2:has(input:checked) .choose .c1{display:none}.card2:has(input:checked) .choose .c2{display:inline}
+  .card2:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+  .unsure{color:var(--muted);font-size:.95rem;margin:4px 0 0}
+  .unsure a{color:var(--ink)}
+  .checkout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px;align-items:start;margin:44px 0 70px}
+  .checkout h2{font-size:1.5rem;color:var(--ink);margin:0 0 6px}
+  .form{display:grid;gap:14px}
   .form label{display:grid;gap:5px;font-size:.92rem;font-weight:600;color:var(--ink)}
   .form label.row{display:flex;gap:10px;align-items:center;font-weight:500}
-  .form input[type=text],.form input[type=email],.form select{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+  .form label.row input{width:20px;height:20px;accent-color:var(--ink)}
+  .form input[type=text],.form input[type=email],.form select{font:inherit;padding:12px 13px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
   .form .hint{font-size:.86rem;color:var(--muted);font-weight:400}
-  .msg{padding:12px 14px;border-radius:4px;background:var(--paper-warm, #f5efe3);border-left:3px solid var(--ember);margin:14px 0}
+  .summary{position:sticky;top:96px;background:var(--ink);color:var(--paper);border-radius:12px;padding:26px 24px}
+  .summary .k{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ember-soft);font-weight:700}
+  .summary .item{font-weight:700;font-size:1.1rem;margin:10px 0 2px}
+  .summary .total{font-family:'Fraunces',serif;font-size:2.3rem;font-weight:700;line-height:1.1}
+  .summary .total small{font-size:1rem;color:rgba(250,246,239,.75)}
+  .summary .empty{color:rgba(250,246,239,.75);margin:10px 0}
+  .summary ol{margin:18px 0 20px;padding-left:1.2rem;font-size:.92rem;color:rgba(250,246,239,.88)}
+  .summary ol li{margin:5px 0}
+  .pay{width:100%;font:inherit;font-weight:700;font-size:1.05rem;background:var(--ember);color:var(--ink);border:0;border-radius:999px;padding:15px;cursor:pointer;transition:transform .15s,background .15s}
+  .pay:hover:not(:disabled){background:var(--ember-soft);transform:translateY(-2px)}
+  .pay:disabled{opacity:.55;cursor:not-allowed}
+  .trust{list-style:none;padding:0;margin:16px 0 0;font-size:.85rem;color:rgba(250,246,239,.8)}
+  .trust li{margin:5px 0}
+  .msg{padding:12px 14px;border-radius:6px;background:var(--paper-warm);border-left:3px solid var(--ember);margin:4px 0;color:var(--ink)}
+  .summary .msg{background:rgba(250,246,239,.1);color:var(--paper);font-size:.92rem;margin-top:14px}
   .msg:empty{display:none}
-  [hidden]{display:none!important}
-  .big{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;color:var(--ink);letter-spacing:.04em}
-  .count{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}
-  .count div{min-width:9rem}
-  .count b{display:block;font-family:'Fraunces',serif;font-size:2.4rem;color:var(--ink);line-height:1}
-  .hist{font-size:.9rem;color:var(--muted);padding-left:1.1rem}
-  .conf{border-collapse:collapse;margin:10px 0;font-size:.95rem}
-  .conf td{padding:6px 14px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
-  .conf tr:first-child td{font-weight:700;color:var(--ink)}
-  .hint{font-size:.86rem;color:var(--muted)}
-  @media print{nav,footer,.noprint{display:none!important}}
+  @media (max-width:860px){.checkout{grid-template-columns:1fr}.summary{position:static}}
+  @media (max-width:520px){.bp-wrap{padding:0 16px}.bp-head{padding-top:36px}.tabs{display:flex}.tabs button{flex:1;padding:9px 10px}}
 </style>
 </head>
-<body class="method-page">
+<body>
 
 <nav>
   <div class="wrap">
@@ -91,39 +125,63 @@
   </div>
 </nav>
 
-<header class="method-dark">
-  <div class="deco"></div>
-  <div class="wrap-narrow">
-    <div class="kicker">Book and pay</div>
-    <h1>Coaching, skill drills, and gift passes</h1>
-    <p class="sub">Pay by card. You get a pass link straight away with your sessions on it and where to book them.</p>
-  </div>
-</header>
-
-<section>
-  <div class="wrap-narrow">
-    <div class="msg" id="off" hidden>Card payments aren't switched on yet. Message me on WhatsApp or Telegram on <a href="https://wa.me/48792417093">+48 792 417 093</a> and I'll book you in by hand.</div>
-    <form class="form" id="buy" style="max-width:none">
-      <div class="kicker">For you</div>
-      <div class="shop" id="mine"></div>
-      <div class="kicker">As a gift</div>
-      <p class="prose-body" style="margin:0">They get a code. When they use it, they choose a skill drill or coaching, whichever suits them.</p>
-      <div class="shop" id="gifts"></div>
-      <div class="kicker">Your details</div>
-      <label>Your name <input type="text" name="name" autocomplete="name" required maxlength="120"></label>
-      <label>Email <span class="hint">Your pass link and receipt go here.</span><input type="email" name="email" autocomplete="email" required></label>
-      <label>Where you are based <span class="hint">This sets the VAT.</span><select name="country" required></select></label>
-      <label class="row"><input type="checkbox" name="business" value="yes"> I am buying for a business</label>
-      <div class="biz form" hidden style="margin:0">
-        <label>Business name, for the invoice <input type="text" name="company" maxlength="200"></label>
-        <label class="vat">EU VAT number <span class="hint">Checked with the EU register. With a valid number the price is shown without Polish VAT.</span><input type="text" name="vatNumber" maxlength="20"></label>
+<main>
+  <div class="bp-wrap">
+    <header class="bp-head">
+      <div class="kicker">Book and pay</div>
+      <h1>Choose how you want to practise</h1>
+      <p class="sub">Pay by card in a couple of minutes. Your pass arrives straight away, with your sessions on it and where to book them.</p>
+      <div class="off" id="off" hidden>Card payments open soon. To book now, message me on WhatsApp or Telegram on&nbsp;<a href="https://wa.me/48792417093">+48&nbsp;792&nbsp;417&nbsp;093</a>.</div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="mine">For me</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="gifts">As a gift</button>
       </div>
-      <p class="hint">Prices include VAT. You can stop the monthly place at any time.</p>
-      <div class="msg" id="err" role="alert"></div>
-      <button class="btn" type="submit" id="go">Go to payment</button>
+      <p class="tabnote" id="giftnote" hidden>You get a code to pass on. They use it on a skill drill or coaching, whichever suits them, up to its value.</p>
+    </header>
+
+    <form id="buy" novalidate>
+      <div class="cards" id="mine"></div>
+      <div class="cards" id="gifts" hidden></div>
+      <p class="unsure">If you are not sure which, start with a free thirty-minute conversation. <a href="https://wa.me/48792417093">Message me on WhatsApp</a>.</p>
+
+      <div class="checkout">
+        <div class="form">
+          <h2>Your details</h2>
+          <label>Your name <input type="text" name="name" autocomplete="name" required maxlength="120"></label>
+          <label>Email <span class="hint">Your pass link and receipt go here.</span><input type="email" name="email" autocomplete="email" required></label>
+          <label>Where you are based <span class="hint">This sets the VAT. The price stays the same.</span><select name="country" required></select></label>
+          <label class="row"><input type="checkbox" name="business" value="yes"> I am buying for a business</label>
+          <div class="biz form" hidden>
+            <label>Business name, for the invoice <input type="text" name="company" maxlength="200"></label>
+            <label class="vat">EU VAT number <span class="hint">Checked with the EU register. With a valid number the price is shown without Polish VAT.</span><input type="text" name="vatNumber" maxlength="20"></label>
+          </div>
+          <div class="msg" id="err" role="alert"></div>
+        </div>
+
+        <aside class="summary" aria-live="polite">
+          <div class="k">Your order</div>
+          <div id="sum-empty" class="empty">Choose an option above.</div>
+          <div id="sum" hidden>
+            <div class="item" id="sum-name"></div>
+            <div class="total" id="sum-price"></div>
+            <div style="font-size:.85rem;color:rgba(250,246,239,.75)" id="sum-vat">VAT included</div>
+          </div>
+          <ol>
+            <li>Pay securely by card.</li>
+            <li id="step2">Your pass link arrives by email straight away.</li>
+            <li id="step3">Book your date from the pass.</li>
+          </ol>
+          <button class="pay" type="submit" id="go" disabled>Choose an option</button>
+          <ul class="trust">
+            <li>Stripe handles the payment, so your card details never reach this site.</li>
+            <li id="trust-inv">Every payment gets a VAT invoice.</li>
+            <li id="trust-month" hidden>There is no minimum term, and you can stop the monthly place whenever you want.</li>
+          </ul>
+        </aside>
+      </div>
     </form>
   </div>
-</section>
+</main>
 <!-- Netlify Form, never shown. Netlify reads it at deploy so the shop functions can post
      a `purchase-alert` and Netlify emails G. See tellG in netlify/functions/_shop.mjs. -->
 <form name="purchase-alert" data-netlify="true" netlify-honeypot="website" hidden>
@@ -143,29 +201,103 @@
 (async function () {
   const form = document.getElementById('buy');
   fillCountries(form.country); wireBusiness(form);
-  const desc = {
-    coaching_month: '<ul class="inc"><li><b>One live session a month.</b> Ninety minutes, one to one, on a real decision of yours. Moved as often as you need.</li><li><b>Messages between sessions.</b> Voice notes or text, both ways, whenever something comes up. No schedule, and no pressure to reply quickly.</li><li><b>Your practice reviewed.</b> Send recordings of yourself using a skill with real people, and get a response.</li><li><b>Every skill drill</b>, and the Optomize AI coach for the decisions that arrive at 2am.</li></ul>No minimum term. Renews monthly until you stop it. <a href="/coaching/">More about coaching</a>',
-    coaching_single: 'One session, one to one, on a date you choose.',
-    drill_single: 'Two hours on one skill, live online, in a small group with a hot seat. Pick a date on the <a href="/skilldrills/">skill drills page</a>. Want a skill that is not scheduled yet? Request it there and it moves up the queue.',
-    gift_drill: 'Worth one skill drill.', gift_coaching: 'Worth one coaching session.', gift_month: 'Worth one month of coaching.',
-    gift_value: 'An amount they spend on whatever suits them.',
+  const drillsLink = '<a href="/skilldrills/">skill drills page</a>';
+  /* Card content. Wording comes from /coaching/ and /skilldrills/. Prices come from the catalogue. */
+  const CARD = {
+    drill_single: { order: 1, badge: 'Start here', unit: '',
+      tag: 'You spend two hours on one skill, live online, in a small group.',
+      li: ['You take the hot seat, so you practise rather than listen.', 'You score yourself before and after, so there is data rather than a feeling.', 'You leave with one thing to work on for the next ninety days.', `You pick a date on the ${drillsLink}, or ask for a skill that is not scheduled yet.`] },
+    coaching_single: { order: 2, unit: '',
+      tag: 'We work through one real decision of yours, one to one.',
+      li: ['The session runs ninety minutes, live online.', 'You book a time that suits you.', 'Nothing carries on afterwards unless you want it to.'] },
+    coaching_month: { order: 3, badge: 'Five places at a time', quiet: true, unit: ' a month',
+      tag: 'You get everything each month, and a channel that stays open in between.',
+      li: ['<b>You get one live session a month.</b> It runs ninety minutes, one to one, and moves as often as you need.', '<b>You can message me between sessions.</b> Voice notes or text both work, either way round, with no schedule.', '<b>I review your practice.</b> You send recordings of yourself using a skill with real people, and I respond.', '<b>Every skill drill is included</b>, and so is the Optomize AI coach for the decisions that arrive at 2am.', 'There is no minimum term. <a href="/coaching/">Read more about coaching</a>.'] },
+    gift_drill: { order: 1, unit: '', tag: 'It is worth one skill drill.',
+      li: ['You get a code to give them.', 'They pick a drill date that suits them.'] },
+    gift_coaching: { order: 2, unit: '', tag: 'It is worth one coaching session.',
+      li: ['They book a ninety-minute session at a time that suits them.', 'They can use it on skill drills instead.'] },
+    gift_month: { order: 3, unit: '', tag: 'It is worth one month of coaching.',
+      li: ['It covers a session, messages between, and every drill for a month.', 'They can use it on single sessions or drills instead.'] },
+    gift_value: { order: 4, unit: '', tag: 'They spend it on whatever suits them.',
+      li: ['€50 is one drill, and €150 is three.', '€400 is a coaching session, and €600 is a month.'] },
   };
-  const opt = (id, name, price, extra = '') => `<label class="opt"><input type="radio" name="product" value="${id}" required>
-    <div><div class="n">${esc(name)}</div><div class="d">${desc[id] || ''}</div>${extra}</div><div class="p">${price}</div></label>`;
+  const title = (n) => { const t = n.replace(/^Gift pass: /, ''); return t.charAt(0).toUpperCase() + t.slice(1); };
+  const card = (id, name, cents, extra = '') => {
+    const c = CARD[id] || { li: [], unit: '' };
+    return `<label class="card2">${c.badge ? `<span class="badge${c.quiet ? ' quiet' : ''}">${c.badge}</span>` : ''}
+      <input type="radio" name="product" value="${id}" data-name="${esc(name)}" data-cents="${cents ?? ''}" data-unit="${c.unit}">
+      <div class="n">${esc(title(name))}</div>
+      ${cents != null ? `<div class="price">${eur(cents)}<small>${c.unit}</small></div><div class="vat">${id.startsWith('gift_') ? 'No VAT until it is used' : 'VAT included'}</div>` : ''}
+      <p class="tag">${c.tag || ''}</p>${extra}
+      <ul>${c.li.map((x) => `<li>${x}</li>`).join('')}</ul>
+      <span class="choose"><span class="c1">Choose</span><span class="c2">Chosen</span></span></label>`;
+  };
   let cat;
   try { cat = await (await fetch('/.netlify/functions/checkout-create')).json(); } catch (e) { cat = { enabled: false, products: [], gifts: [] }; }
-  document.getElementById('mine').innerHTML = cat.products.map((p) => opt(p.id, p.name, eur(p.priceCents) + (p.recurring ? ' a month' : ''))).join('');
-  document.getElementById('gifts').innerHTML = cat.gifts.map((g) => g.id === 'gift_value'
-    ? opt(g.id, g.name, '', `<select name="giftValueCents" style="margin-top:8px">${cat.giftValuesCents.map((c) => `<option value="${c}">${eur(c)}</option>`).join('')}</select>`)
-    : opt(g.id, g.name, eur(g.priceCents))).join('');
-  const want = new URLSearchParams(location.search).get('p');
-  if (want && form.querySelector(`[value="${CSS.escape(want)}"]`)) form.querySelector(`[value="${CSS.escape(want)}"]`).checked = true;
-  if (!cat.enabled) { document.getElementById('off').hidden = false; document.getElementById('go').disabled = true; }
-  if (new URLSearchParams(location.search).get('cancelled')) document.getElementById('err').textContent = 'Payment cancelled. Nothing was charged.';
+  const byOrder = (a, b) => ((CARD[a.id] || {}).order || 9) - ((CARD[b.id] || {}).order || 9);
+  document.getElementById('mine').innerHTML = [...cat.products].sort(byOrder).map((p) => card(p.id, p.name, p.priceCents)).join('');
+  document.getElementById('gifts').innerHTML = [...cat.gifts].sort(byOrder).map((g) => g.id === 'gift_value'
+    ? card(g.id, g.name, cat.giftValuesCents[0], `<select name="giftValueCents" aria-label="Amount">${cat.giftValuesCents.map((c) => `<option value="${c}">${eur(c)}</option>`).join('')}</select>`)
+    : card(g.id, g.name, g.priceCents)).join('');
+
+  const go = document.getElementById('go');
+  const isGift = () => (form.product.value || '').startsWith('gift_');
+  function sync() {
+    const r = form.querySelector('[name=product]:checked');
+    const amt = form.querySelector('[name=giftValueCents]');
+    if (amt) { const p = amt.closest('.card2').querySelector('.price'); p.firstChild.textContent = eur(Number(amt.value)); }
+    document.getElementById('sum').hidden = !r; document.getElementById('sum-empty').hidden = !!r;
+    document.getElementById('trust-month').hidden = !(r && r.value === 'coaching_month');
+    document.getElementById('sum-vat').textContent = isGift() ? 'This is a gift voucher, so no VAT is due until it is used.' : 'VAT included';
+    document.getElementById('trust-inv').textContent = isGift() ? 'You get a payment confirmation with the code. The VAT invoice follows when it is used.' : 'Every payment gets a VAT invoice.';
+    document.getElementById('step2').textContent = isGift() ? 'Your gift code arrives by email straight away.' : 'Your pass link arrives by email straight away.';
+    document.getElementById('step3').textContent = isGift() ? 'Pass the code on. They choose what to use it for.' : 'Book your date from the pass.';
+    if (!r) { go.textContent = 'Choose an option'; go.disabled = true; return; }
+    const cents = r.value === 'gift_value' ? Number(amt.value) : Number(r.dataset.cents);
+    document.getElementById('sum-name').textContent = isGift() ? r.dataset.name.replace(/^Gift pass: /, 'Gift pass for ') : title(r.dataset.name);
+    document.getElementById('sum-price').innerHTML = `${eur(cents)}<small>${esc(r.dataset.unit)}</small>`;
+    go.textContent = `Pay ${eur(cents)}${r.dataset.unit}`;
+    go.disabled = !cat.enabled;
+  }
+  form.addEventListener('change', sync);
+  /* On a phone the details sit below the cards, so take the buyer there once they choose. */
+  form.addEventListener('click', (e) => {
+    const c = e.target.closest('.card2');
+    if (!c || e.target.closest('a, select') || window.innerWidth > 860) return;
+    setTimeout(() => document.querySelector('.checkout').scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+  });
+  /* Choosing an amount chooses the gift card too. */
+  const amtSel = form.querySelector('[name=giftValueCents]');
+  if (amtSel) ['focus', 'change'].forEach((ev) => amtSel.addEventListener(ev, () => { form.querySelector('[value=gift_value]').checked = true; sync(); }));
+
+  const tabs = document.querySelectorAll('.tabs button');
+  function show(tab) {
+    tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    document.getElementById('mine').hidden = tab !== 'mine';
+    document.getElementById('gifts').hidden = tab !== 'gifts';
+    document.getElementById('giftnote').hidden = tab !== 'gifts';
+    const r = form.querySelector('[name=product]:checked');
+    if (r && r.closest('.cards').id !== tab) r.checked = false;
+    sync();
+  }
+  tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
+
+  const q = new URLSearchParams(location.search);
+  const want = q.get('p') && form.querySelector(`[name=product][value="${CSS.escape(q.get('p'))}"]`);
+  if (want) { show(want.closest('.cards').id); want.checked = true; }
+  else if (q.get('gift')) show('gifts');
+  if (!cat.enabled) document.getElementById('off').hidden = false;
+  if (q.get('cancelled')) document.getElementById('err').textContent = 'Payment cancelled. Nothing was charged.';
+  sync();
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const err = document.getElementById('err'), go = document.getElementById('go');
-    err.textContent = ''; go.disabled = true; go.textContent = 'Opening payment...';
+    const err = document.getElementById('err');
+    err.textContent = '';
+    if (!form.reportValidity()) return;
+    const label = go.textContent;
+    go.disabled = true; go.textContent = 'Opening payment...';
     const body = { ...buyerFields(form), product: form.product.value, giftValueCents: Number(form.giftValueCents ? form.giftValueCents.value : 0) };
     try {
       const r = await fetch('/.netlify/functions/checkout-create', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -173,7 +305,7 @@
       if (j.url) { location.href = j.url; return; }
       err.textContent = j.error || 'Something went wrong. Please try again.';
     } catch (x) { err.textContent = 'No connection. Please try again.'; }
-    go.disabled = false; go.textContent = 'Go to payment';
+    go.disabled = false; go.textContent = label;
   });
 })();
 </script>
