@@ -603,7 +603,7 @@
     $("geo-trivialabel").textContent=stripPy(t.know, tlang);
     Array.prototype.forEach.call(document.querySelectorAll("[data-geo-t]"),function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-geo-t")===tlang?"true":"false"); });
     if(!cur) return;
-    var front = level===1 || level===3 || answered ? cur.name[tlang] : "?";
+    var front = level===3 || answered ? cur.name[tlang] : "?";
     $("geo-flipfront").innerHTML='<span>'+esc(stripPy(t.know, tlang))+'</span><span class="geo-big">'+esc(front)+'</span>';
     var fact, src=null;
     if(cur.rec && cur.rec.length){ var r=cur.rec[factIdx % cur.rec.length]; fact=tlang==="zh" ? r.zh+" ("+r.zhpy+")" : r[tlang]; src=r.src; }
@@ -614,10 +614,11 @@
     $("geo-triviatip").innerHTML=esc(stripPy(t.tip, tlang))+(src?' · <a href="'+esc(src)+'" target="_blank" rel="noopener">'+esc(stripPy(t.source, tlang))+'</a>':'');
   }
 
-  /* The flip card's front names the country, so on the shape levels it waits
-     for the answer before showing it, or it would give the answer away. */
+  /* The flip card's front names the country, so on every shape level, warm-up
+     included, it waits for the answer before showing it, or it would give the
+     answer away. Only the capitals level names the country in the question. */
   $("geo-flip").addEventListener("click",function(){
-    if(!(level===1 || level===3 || answered)) return;
+    if(!(level===3 || answered)) return;
     $("geo-flip").classList.toggle("geo-flipped");
   });
   $("geo-next").addEventListener("click", newQuestion);
