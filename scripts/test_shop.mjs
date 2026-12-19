@@ -341,7 +341,7 @@ await post(checkout, '/c', { ...buyer, email: 'mail@example.com', product: 'dril
 const mp = passes().find((x) => x.buyer.email === 'mail@example.com');
 await fire(done('evt_mail', mp));
 let em = JSON.parse(sent('api.resend.com').at(-1).body);
-eq([em.to[0], em.subject], ['mail@example.com', 'Your 5 Spheres pass'], 'pass link emailed when on');
+eq([em.to[0], em.subject], ['mail@example.com', "You're in: Skill drill, one session"], 'pass link emailed when on');
 ok(em.text.includes(`/my-pass/?t=${mp.token}`) && !em.text.includes('—'), 'email carries the pass link, no em dash');
 await fire(done('evt_mail2', mp));
 eq(sent('api.resend.com').length, 1, 'pass email once only');
@@ -355,7 +355,7 @@ eq(dueKeys().length, 2, 'reminder and follow-up queued');
 let ran = await runDue('https://site.test', Date.parse('2099-01-11T12:00:00Z'));
 eq([ran.some((x) => x.startsWith('reminder letting-someone-go sent')), dueKeys().length, JSON.parse(sent('api.resend.com').at(-1).body).subject], [true, 1, 'Tomorrow: Letting Someone Go'], 'reminder goes the day before, follow-up still waiting');
 ran = await runDue('https://site.test', Date.parse('2099-01-14T00:00:00Z'));
-eq([dueKeys().length, JSON.parse(sent('api.resend.com').at(-1).body).subject], [0, 'After Letting Someone Go'], 'follow-up goes after, queue empty');
+eq([dueKeys().length, JSON.parse(sent('api.resend.com').at(-1).body).subject], [0, 'Thanks for coming to Letting Someone Go'], 'follow-up goes after, queue empty');
 const sentBefore = sent('api.resend.com').length;
 globalThis.__stores.get('shop-passes').set(`due/2099-01-11T07:00:00.000Z/reminder/${mp.token}/letting-someone-go`, 'x');
 ran = await runDue('https://site.test', Date.parse('2099-01-12T07:00:00Z'));
