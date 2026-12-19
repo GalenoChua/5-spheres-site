@@ -43,7 +43,7 @@ const first = (name) => String(name || '').trim().split(/\s+/)[0] || 'there';
    Voice (G, 19 Dec): the book reservation email's. Full, warm sentences, never labels.
    "Good on you" always says what for. Signed G. No em dashes, no emojis. */
 const euro = (c) => `€${(c / 100).toFixed(c % 100 ? 2 : 0)}`;
-const ASK = `If anything comes up, you can message me on WhatsApp at ${WA} or write to hello@5spheresofempathy.com, whichever is easier.`;
+const ASK = `And if anything comes up, I'm only a message away on WhatsApp at ${WA}, or at hello@5spheresofempathy.com, whichever is easier for you.`;
 const BYE = ['', 'Have a great day ahead,', 'G'];
 
 /* "Tue 12 Jan, from 12:00 to 14:00 Warsaw time (18:00 to 20:00 ICT)" */
@@ -57,11 +57,11 @@ function whenSentence(d) {
 
 /* What "Good on you" is for, by what they bought. */
 function forWhat(pass) {
-  if (pass.reserve) return `for saving your place on ${pass.reserve.name}`;
+  if (pass.reserve) return `for saving your place on ${pass.reserve.name}. There's now a seat with your name on it`;
   const id = String(pass.product || '');
-  if (id.startsWith('coaching_month')) return 'for giving yourself a month of coaching';
-  if (id.startsWith('coaching')) return 'for making time to work through a real decision';
-  return 'for signing up to practise a skill properly';
+  if (id.startsWith('coaching_month')) return 'for giving yourself a month of coaching. Future you says thank you';
+  if (id.startsWith('coaching')) return 'for making time to work through a real decision. Bring the messy version, that\'s where the good stuff is';
+  return 'for signing up to practise a skill rather than just read about it. You\'re already ahead of most people';
 }
 
 export const TEMPLATES = {
@@ -72,9 +72,9 @@ export const TEMPLATES = {
       text: [
         `Good on you ${name}, someone is in for a treat.`,
         '',
-        `Your gift code is ${pass.voucher}, worth ${euro(pass.sale?.priceCents || 0)}, and it's ready to hand over. Whoever receives it can use it at 5spheresofempathy.com/redeem for a skill drill or for coaching, whichever suits them.`,
+        `Your gift code is ${pass.voucher}, worth ${euro(pass.sale?.priceCents || 0)}, all wrapped up and ready to hand over. Whoever receives it can use it at 5spheresofempathy.com/redeem for a skill drill or for coaching, whichever suits them.`,
         '',
-        `Your pass keeps the code and your receipt together in one place: ${link}`,
+        `Your pass keeps the code and your receipt safe together, in case this email gets buried: ${link}`,
         '',
         ASK,
         ...BYE,
@@ -87,10 +87,10 @@ export const TEMPLATES = {
         `Good on you ${name}, ${forWhat(pass)}.`,
         '',
         pass.reserve
-          ? `Your payment has come through and your place is saved. The date will appear on your pass as soon as I set it, and you can check on it here whenever you like: ${link}`
-          : `Your payment has come through and your pass is ready for you here: ${link}`,
-        pass.reserve ? null : `It's where you'll ${coaching ? 'choose your time' : 'pick your date'}, so keep this email somewhere you'll find it again.`,
-        pass.addonVoucher ? `\nThe gift drill you added is ready to pass on too. The code is ${pass.addonVoucher}, and whoever you give it to can use it at 5spheresofempathy.com/redeem.` : null,
+          ? `Your payment has come through, and the date will pop up on your pass the moment I set it. Peek in whenever you like: ${link}`
+          : `Your payment has come through, and your pass is all set up and waiting for you here: ${link}`,
+        pass.reserve ? null : `Think of it as your backstage pass. It's where you'll ${coaching ? 'choose your time' : 'pick your date'}, so keep this email somewhere you'll find it again.`,
+        pass.addonVoucher ? `\nThe gift drill you added is all wrapped up too. The code is ${pass.addonVoucher}, and whoever you give it to can use it at 5spheresofempathy.com/redeem. Lucky them :)` : null,
         '',
         ASK,
         ...BYE,
@@ -100,11 +100,11 @@ export const TEMPLATES = {
   booked: ({ pass, drill, link }) => ({
     subject: `Booked: ${drill.name}, ${whenText(drill.startsUtc, drill.endsUtc).split(',')[0]}`,
     text: [
-      `Good on you ${first(pass.buyer.name)}, you're booked in for ${drill.name}, and I'm looking forward to seeing you there.`,
+      `Good on you ${first(pass.buyer.name)}, you're booked in for ${drill.name}, and I can't wait to see you there.`,
       '',
-      `We'll meet on ${whenSentence(drill)}, for two hours ${drill.platform ? `on ${drill.platform}` : 'online'}. The calendar file is attached so it lands in your diary, and I'll send the joining link a couple of days before.`,
+      `We'll meet on ${whenSentence(drill)}, for two hours ${drill.platform ? `on ${drill.platform}` : 'online'}. The calendar file is attached so it can settle into your diary, and I'll send the joining link a couple of days before.`,
       '',
-      `If something comes up, tell me at least 48 hours before and we'll move you to another date. You can reply to this email or message me on WhatsApp at ${WA}.`,
+      `If life gets in the way, tell me at least 48 hours before and we'll happily move you to another date. Reply to this email or message me on WhatsApp at ${WA}.`,
       '',
       `Your pass is here whenever you need it: ${link}`,
       '',
@@ -117,13 +117,13 @@ export const TEMPLATES = {
     text: [
       `Hi ${first(pass.buyer.name)},`,
       '',
-      `This is a friendly nudge that ${drill.name} is tomorrow, ${whenSentence(drill)}.`,
+      `A friendly nudge from me: ${drill.name} is tomorrow, ${whenSentence(drill)}. Grab a coffee (or a tea, no judgement), find a quiet corner, and come as you are.`,
       '',
-      "If the joining link hasn't reached you yet, reply to this email and I'll send it straight over. And if something has come up, let me know and we'll find you another date.",
+      "If the joining link hasn't found its way to you yet, reply here and I'll send it straight over. And if something has come up, let me know and we'll find you another date.",
       '',
       `Your pass is here if you need it: ${link}`,
       '',
-      'See you tomorrow,',
+      'See you tomorrow :)',
       'G',
     ].join('\n'),
   }),
@@ -132,11 +132,11 @@ export const TEMPLATES = {
     text: [
       `Hi ${first(pass.buyer.name)},`,
       '',
-      `Thank you for coming to ${drill.name}. I hope you left with one thing you're keen to work on over the coming weeks.`,
+      `Thank you for coming to ${drill.name} and giving it a proper go. I hope you left with one thing you're keen to work on over the coming weeks.`,
       '',
       `Your pass shows the next drills and anything you have left to book: ${link}`,
       '',
-      "If you'd like someone in your corner while you practise, coaching gives you an hour with me each month, with every skill drill included:",
+      "And if you'd like someone in your corner while you practise, coaching gives you an hour with me each month, with every skill drill included. No pressure, the door is always open:",
       'https://5spheresofempathy.com/buy/?p=coaching_month&from=followup',
       ...BYE,
     ].join('\n'),
