@@ -40,27 +40,57 @@ export function whenText(startsUtc, endsUtc, zone, zoneLabel) {
 const first = (name) => String(name || '').trim().split(/\s+/)[0] || 'there';
 
 /* The texts. G approves these; change wording here and nowhere else.
-   Voice (G, 19 Dec): the book reservation email's, "Good on you", warm and a bit playful,
-   signed G. Short. No em dashes, no emojis. */
+   Voice (G, 19 Dec): the book reservation email's. Full, warm sentences, never labels.
+   "Good on you" always says what for. Signed G. No em dashes, no emojis. */
 const euro = (c) => `€${(c / 100).toFixed(c % 100 ? 2 : 0)}`;
-const ASK = `Questions? Message me on WhatsApp, ${WA}, or write to hello@5spheresofempathy.com.`;
+const ASK = `If anything comes up, you can message me on WhatsApp at ${WA} or write to hello@5spheresofempathy.com, whichever is easier.`;
 const BYE = ['', 'Have a great day ahead,', 'G'];
+
+/* "Tue 12 Jan, from 12:00 to 14:00 Warsaw time (18:00 to 20:00 ICT)" */
+function whenSentence(d) {
+  const f = (tz, o) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, ...o });
+  const s = new Date(d.startsUtc), e = new Date(d.endsUtc);
+  const t = (tz) => `${f(tz, { hour: '2-digit', minute: '2-digit' }).format(s)} to ${f(tz, { hour: '2-digit', minute: '2-digit' }).format(e)}`;
+  const other = d.displayZone && d.displayZone !== 'Europe/Warsaw' ? ` (${t(d.displayZone)} ${d.displayZoneLabel || d.displayZone})` : '';
+  return `${f('Europe/Warsaw', { weekday: 'short', day: 'numeric', month: 'short' }).format(s)}, from ${t('Europe/Warsaw')} Warsaw time${other}`;
+}
+
+/* What "Good on you" is for, by what they bought. */
+function forWhat(pass) {
+  if (pass.reserve) return `for saving your place on ${pass.reserve.name}`;
+  const id = String(pass.product || '');
+  if (id.startsWith('coaching_month')) return 'for giving yourself a month of coaching';
+  if (id.startsWith('coaching')) return 'for making time to work through a real decision';
+  return 'for signing up to practise a skill properly';
+}
 
 export const TEMPLATES = {
   pass: ({ pass, link }) => {
-    const gift = pass.kind === 'gift';
-    return {
-      subject: gift ? `Your gift code: ${pass.voucher}` : `You're in: ${pass.itemName}`,
+    const name = first(pass.buyer.name);
+    if (pass.kind === 'gift') return {
+      subject: `Your gift code: ${pass.voucher}`,
       text: [
-        gift ? `Good on you ${first(pass.buyer.name)}, someone is in for a treat.` : `Good on you ${first(pass.buyer.name)},`,
+        `Good on you ${name}, someone is in for a treat.`,
         '',
-        gift ? `Gift code: ${pass.voucher}, worth ${euro(pass.sale?.priceCents || 0)}.` : `${pass.itemName}: paid${pass.reserve ? '.' : ', and ready for you.'}`,
-        gift ? 'They use it at 5spheresofempathy.com/redeem, for a skill drill or coaching.' : null,
-        pass.reserve ? `Your place on ${pass.reserve.name} is saved. The date lands on your pass as soon as it's set.` : null,
-        pass.addonVoucher ? `Your gift drill to pass on: ${pass.addonVoucher}. It works at 5spheresofempathy.com/redeem.` : null,
+        `Your gift code is ${pass.voucher}, worth ${euro(pass.sale?.priceCents || 0)}, and it's ready to hand over. Whoever receives it can use it at 5spheresofempathy.com/redeem for a skill drill or for coaching, whichever suits them.`,
         '',
-        `Here's your pass: ${link}`,
-        "It's your way back in, so keep this email somewhere handy.",
+        `Your pass keeps the code and your receipt together in one place: ${link}`,
+        '',
+        ASK,
+        ...BYE,
+      ].join('\n'),
+    };
+    const coaching = String(pass.product || '').startsWith('coaching');
+    return {
+      subject: pass.reserve ? `Your place on ${pass.reserve.name} is saved` : 'Your 5 Spheres pass is ready',
+      text: [
+        `Good on you ${name}, ${forWhat(pass)}.`,
+        '',
+        pass.reserve
+          ? `Your payment has come through and your place is saved. The date will appear on your pass as soon as I set it, and you can check on it here whenever you like: ${link}`
+          : `Your payment has come through and your pass is ready for you here: ${link}`,
+        pass.reserve ? null : `It's where you'll ${coaching ? 'choose your time' : 'pick your date'}, so keep this email somewhere you'll find it again.`,
+        pass.addonVoucher ? `\nThe gift drill you added is ready to pass on too. The code is ${pass.addonVoucher}, and whoever you give it to can use it at 5spheresofempathy.com/redeem.` : null,
         '',
         ASK,
         ...BYE,
@@ -70,17 +100,13 @@ export const TEMPLATES = {
   booked: ({ pass, drill, link }) => ({
     subject: `Booked: ${drill.name}, ${whenText(drill.startsUtc, drill.endsUtc).split(',')[0]}`,
     text: [
-      `Good on you ${first(pass.buyer.name)}, you're booked.`,
+      `Good on you ${first(pass.buyer.name)}, you're booked in for ${drill.name}, and I'm looking forward to seeing you there.`,
       '',
-      drill.name,
-      whenText(drill.startsUtc, drill.endsUtc, drill.displayZone, drill.displayZoneLabel),
-      `Two hours${drill.platform ? ` on ${drill.platform}` : ', online'}. The calendar file is attached, and I'll send the joining link a couple of days before.`,
+      `We'll meet on ${whenSentence(drill)}, for two hours ${drill.platform ? `on ${drill.platform}` : 'online'}. The calendar file is attached so it lands in your diary, and I'll send the joining link a couple of days before.`,
       '',
-      "Something come up? Tell me up to 48 hours before and we'll move you. Just reply here.",
+      `If something comes up, tell me at least 48 hours before and we'll move you to another date. You can reply to this email or message me on WhatsApp at ${WA}.`,
       '',
-      `Your pass: ${link}`,
-      '',
-      ASK,
+      `Your pass is here whenever you need it: ${link}`,
       '',
       `See you on the ${ordinal(drill.startsUtc)}!`,
       'G',
@@ -91,26 +117,26 @@ export const TEMPLATES = {
     text: [
       `Hi ${first(pass.buyer.name)},`,
       '',
-      `Tomorrow's the day. ${drill.name}:`,
-      whenText(drill.startsUtc, drill.endsUtc, drill.displayZone, drill.displayZoneLabel),
+      `This is a friendly nudge that ${drill.name} is tomorrow, ${whenSentence(drill)}.`,
       '',
-      "If anything has come up, reply here and we'll sort it.",
-      `Your pass: ${link}`,
+      "If the joining link hasn't reached you yet, reply to this email and I'll send it straight over. And if something has come up, let me know and we'll find you another date.",
+      '',
+      `Your pass is here if you need it: ${link}`,
       '',
       'See you tomorrow,',
       'G',
     ].join('\n'),
   }),
   followup: ({ pass, drill, link }) => ({
-    subject: `Thanks for coming to ${drill.name}`,
+    subject: `Thank you for coming to ${drill.name}`,
     text: [
       `Hi ${first(pass.buyer.name)},`,
       '',
-      `Thanks for coming to ${drill.name}. I hope you left with one thing to work on.`,
+      `Thank you for coming to ${drill.name}. I hope you left with one thing you're keen to work on over the coming weeks.`,
       '',
-      `Your pass shows the next drills and anything you have left: ${link}`,
+      `Your pass shows the next drills and anything you have left to book: ${link}`,
       '',
-      'Want someone in your corner between drills? Coaching is one hour a month, with every skill drill included:',
+      "If you'd like someone in your corner while you practise, coaching gives you an hour with me each month, with every skill drill included:",
       'https://5spheresofempathy.com/buy/?p=coaching_month&from=followup',
       ...BYE,
     ].join('\n'),

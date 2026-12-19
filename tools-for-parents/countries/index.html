@@ -210,7 +210,7 @@
   <div class="wrap-narrow">
     <div class="kicker"><a href="/tools-for-parents/" style="color:inherit">Tools for Parents</a></div>
     <h1>Countries of the World</h1>
-    <p>Look at a country's shape and name it, then find its capital. All 195 countries, every name in five languages, and a fact worth remembering for each one. Works on a phone, a tablet and a desktop, with nothing to install and nothing to sign up for.</p>
+    <p>Name a country from its shape, then find its capital. 195 countries, in five languages.</p>
   </div>
 </header>
 
@@ -305,10 +305,10 @@
   <div class="wrap-narrow">
     <div class="label">How this works</div>
     <h2>Nothing is collected</h2>
-    <p>No accounts, no adverts, no third party trackers and no analytics on this page. Nothing you or your child does here is sent anywhere. The app remembers five things in your own browser on your own device, the level, the continent, the app language, the fact language and whether pinyin is showing, and it keeps them nowhere else. Clear your browser data and they are gone.</p>
-    <p>The 195 are the 193 members of the United Nations, plus Palestine and Vatican City. Shapes come from Natural Earth, names from the Unicode list your phone already uses, and capitals and facts from Wikidata. Each world record links to where it comes from. Some faraway islands are left off a shape so the main outline is easy to see, and every shape is drawn at the same size, so the small map shows how big a country really is.</p>
-    <p>Israel and Palestine have no capital question. Where the capital is, is disputed, and a children's game is not the place to settle it.</p>
-    <p>The one thing I would ask for is how it went. The <a href="/tools-for-parents/#feedback">feedback form</a> is anonymous, it asks for no personal details and you send it only if you want to.</p>
+    <p>No accounts, adverts or trackers. The game remembers your settings in this browser and nowhere else.</p>
+    <p>The 195 are the 193 UN members, plus Palestine and Vatican City. Every shape is drawn the same size, and the small map shows how big each country really is.</p>
+    <p>Israel and Palestine have no capital question, because where their capitals are is disputed.</p>
+    <p>How did it go? The <a href="/tools-for-parents/#feedback">feedback form</a> is anonymous.</p>
     <p><a href="/tools-for-parents/">Back to Tools for Parents</a></p>
   </div>
 </section>
@@ -604,7 +604,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-geo-t]"),function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-geo-t")===tlang?"true":"false"); });
     if(!cur) return;
     var front = level===3 || answered ? cur.name[tlang] : "?";
-    $("geo-flipfront").innerHTML='<span>'+esc(stripPy(t.know, tlang))+'</span><span class="geo-big">'+esc(front)+'</span>';
+    $("geo-flipfront").innerHTML='<span class="geo-big">'+esc(front)+'</span>';
     var fact, src=null;
     if(cur.rec && cur.rec.length){ var r=cur.rec[factIdx % cur.rec.length]; fact=tlang==="zh" ? r.zh+" ("+r.zhpy+")" : r[tlang]; src=r.src; }
     else { var fs=factsFor(cur, tlang); fact=fs[factIdx % fs.length] || ""; }
