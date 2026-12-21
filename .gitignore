@@ -5,7 +5,8 @@
 
 # Local tooling state
 .netlify/
-.claude/
+.claude/*
+!.claude/skills/
 .vscode/
 .idea/
 
