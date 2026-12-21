@@ -29,47 +29,14 @@
     "10 November 2026: published. The 302! hold is lifted, the drills board links to it and the events index names it. alsoOn covers both, so the date cannot go stale on a surface the checker never looked at, which is how the 7 October drift happened.",
     "27 November 2026: every skill drill is 120 minutes, G's ruling. Letting Someone Go had no sign-ups for 30 November and moves to Tuesday 12 January 2027, the second Tuesday, same 11:00 UTC slot. Card payments are still not switched on, so there is no fee: people are asked to give what they like to G's wife's cancer recovery fundraiser instead.",
     "27 November 2026: seven places left for 2 December, first come first served. netlify/functions/subscribe.mjs now counts bookings and refuses past the limit.",
-    "27 November 2026: G's ruling. 2 December is the last session with no fee, while Ewa's fundraiser runs. From January drills are back to EUR 50. Letting Someone Go on 12 January is EUR 50, invoiced by hand until card payments are on."
+    "27 November 2026: G's ruling. 2 December is the last session with no fee, while Ewa's fundraiser runs. From January drills are back to EUR 50. Letting Someone Go on 12 January is EUR 50, invoiced by hand until card payments are on.",
+    "21 December 2026: G's ruling. Public Speaking runs Tuesday 12 January 2027 and Letting Someone Go moves two weeks later, to Tuesday 26 January. Same 11:00 UTC slot. Both EUR 50, eight places, paid by card on /buy/ and dated on the pass."
   ],
   "_howToCheck": "python scripts/check_event_facts.py  (the page)\npython scripts/build_ics.py --check   (the calendar file)",
   "events": {
     "public-speaking": {
       "name": "Human Intelligence: The Public Speaking Drill",
       "page": "events/public-speaking/index.html",
-      "startsUtc": "2026-12-02T11:00:00Z",
-      "endsUtc": "2026-12-02T13:00:00Z",
-      "displayZone": "Asia/Phnom_Penh",
-      "displayZoneLabel": "ICT",
-      "displayTime": "18:00 ICT",
-      "displayDate": "Wednesday 2 December",
-      "lengthMinutes": 120,
-      "lengthLabel": "120 minutes",
-      "platform": "Google Meet",
-      "retiredPlatforms": [
-        "Zoom"
-      ],
-      "priceEur": 0,
-      "availability": "seven places",
-      "retiredDurations": [
-        "110 minutes",
-        "110-minute",
-        "90 minutes",
-        "90-minute",
-        "Ninety minutes",
-        "ninety minutes"
-      ],
-      "icsPath": "events/public-speaking/public-speaking-drill.ics",
-      "icsDescription": "A 120-minute live session on holding a room. You deliver, you get read back against twelve delivery behaviours, and you deliver again.\n\nBring ninety seconds of something real you have to say soon.\n\nDetails: https://5spheresofempathy.com/events/public-speaking/",
-      "alsoOn": [
-        "index.html",
-        "events/index.html"
-      ],
-      "alsoOnRemoved": "skilldrills/index.html, 18 Dec 2026: the date had passed and the board now shows Public Speaking as monthly (G).",
-      "priceNote": "pay what you like, to a fundraiser"
-    },
-    "letting-someone-go": {
-      "name": "Letting Someone Go",
-      "page": "events/letting-someone-go/index.html",
       "startsUtc": "2027-01-12T11:00:00Z",
       "endsUtc": "2027-01-12T13:00:00Z",
       "displayZone": "Asia/Phnom_Penh",
@@ -92,9 +59,43 @@
         "Ninety minutes",
         "ninety minutes"
       ],
+      "icsPath": "events/public-speaking/public-speaking-drill.ics",
+      "icsDescription": "A 120-minute live session on holding a room. You deliver, you get read back against twelve delivery behaviours, and you deliver again.\n\nBring ninety seconds of something real you have to say soon.\n\nDetails: https://5spheresofempathy.com/events/public-speaking/",
+      "alsoOn": [
+        "index.html",
+        "events/index.html",
+        "skilldrills/index.html"
+      ]
+    },
+    "letting-someone-go": {
+      "name": "Letting Someone Go",
+      "page": "events/letting-someone-go/index.html",
+      "startsUtc": "2027-01-26T11:00:00Z",
+      "endsUtc": "2027-01-26T13:00:00Z",
+      "displayZone": "Asia/Phnom_Penh",
+      "displayZoneLabel": "ICT",
+      "displayTime": "18:00 ICT",
+      "displayDate": "Tuesday 26 January",
+      "lengthMinutes": 120,
+      "lengthLabel": "120 minutes",
+      "platform": "Google Meet",
+      "retiredPlatforms": [
+        "Zoom"
+      ],
+      "priceEur": 50,
+      "availability": "eight places",
+      "retiredDurations": [
+        "110 minutes",
+        "110-minute",
+        "90 minutes",
+        "90-minute",
+        "Ninety minutes",
+        "ninety minutes"
+      ],
       "icsPath": "events/letting-someone-go/letting-someone-go.ics",
       "icsDescription": "A 120-minute live session on delivering hard news so the other person still leaves feeling respected.\n\nYou deliver, somebody receives it, and both of you score it. Bring a real conversation you are avoiding, or use one of ours.\n\nDetails: https://5spheresofempathy.com/events/letting-someone-go/",
       "alsoOn": [
+        "index.html",
         "skilldrills/index.html",
         "events/index.html"
       ]

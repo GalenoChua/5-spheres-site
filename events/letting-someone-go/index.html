@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-<meta name="description" content="Deliver hard news so the other person still leaves feeling respected. You deliver, somebody receives it, and you both score it. 12 January, on Google Meet.">
+<meta name="description" content="Deliver hard news so the other person still leaves feeling respected. You deliver, somebody receives it, and you both score it. 26 January, on Google Meet.">
 <meta property="og:title" content="Letting Someone Go, a live 120-minute session">
 <meta property="og:description" content="Most public speaking advice tells you to be confident. This is the handful of things that actually change how a room receives you, and you practise all of them.">
 <meta property="og:type" content="website">
@@ -287,7 +287,7 @@ select {
 }
 input:focus, select:focus { outline: none; border-color: var(--orange); }
 
-button[type="submit"] {
+button[type="submit"], .drill-pay a.btn {
   font-family: 'Source Sans 3', sans-serif;
   font-size: 1rem; font-weight: 700;
   letter-spacing: .01em;
@@ -299,7 +299,8 @@ button[type="submit"] {
   margin-top: 8px;
   transition: background .18s ease;
 }
-button[type="submit"]:hover { background: var(--orange-soft); }
+.drill-pay a.btn { display: inline-block; text-decoration: none; }
+button[type="submit"]:hover, .drill-pay a.btn:hover { background: var(--orange-soft); }
 
 .fineprint {
   font-size: .88rem;
@@ -381,8 +382,8 @@ footer a:hover { color: var(--orange-soft); }
   "@type": "Event",
   "name": "Letting Someone Go",
   "description": "A 120-minute live session on holding a room. You deliver, you are scored against twelve delivery behaviours by the people who watched, and you deliver again.",
-  "startDate": "2027-01-12T18:00:00+07:00",
-  "endDate": "2027-01-12T20:00:00+07:00",
+  "startDate": "2027-01-26T18:00:00+07:00",
+  "endDate": "2027-01-26T20:00:00+07:00",
   "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
   "eventStatus": "https://schema.org/EventScheduled",
   "location": {
@@ -428,7 +429,7 @@ footer a:hover { color: var(--orange-soft); }
 
     <div class="details">
       <dl>
-        <div><dt>Date</dt><dd>Tuesday 12 January</dd></div>
+        <div><dt>Date</dt><dd>Tuesday 26 January</dd></div>
         <div><dt>Time</dt><dd>
           <span class="zone">12:00 Warsaw</span>
           <span class="zone">18:00 ICT Phnom Penh</span>
@@ -440,7 +441,7 @@ footer a:hover { color: var(--orange-soft); }
       </dl>
       <p class="facilitator">Facilitated by Galeno Chua</p>
       <p class="addcal">
-        <a class="addcal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Letting%20Someone%20Go&amp;dates=20270112T110000Z/20270112T130000Z&amp;details=A%20120-minute%20live%20session%20on%20delivering%20hard%20news%20so%20the%20other%20person%20still%20leaves%20feeling%20respected.%0A%0AYou%20deliver%2C%20somebody%20receives%20it%2C%20and%20both%20of%20you%20score%20it.%0A%0ADetails%3A%20https%3A//5spheresofempathy.com/events/letting-someone-go/&amp;location=Google%20Meet&amp;ctz=Asia/Phnom_Penh" target="_blank" rel="noopener">Google Calendar</a>
+        <a class="addcal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Letting%20Someone%20Go&amp;dates=20270126T110000Z/20270126T130000Z&amp;details=A%20120-minute%20live%20session%20on%20delivering%20hard%20news%20so%20the%20other%20person%20still%20leaves%20feeling%20respected.%0A%0AYou%20deliver%2C%20somebody%20receives%20it%2C%20and%20both%20of%20you%20score%20it.%0A%0ADetails%3A%20https%3A//5spheresofempathy.com/events/letting-someone-go/&amp;location=Google%20Meet&amp;ctz=Asia/Phnom_Penh" target="_blank" rel="noopener">Google Calendar</a>
         <a class="addcal-btn" href="/events/letting-someone-go/letting-someone-go.ics">Download .ics</a>
       </p>
     </div>
@@ -578,38 +579,20 @@ footer a:hover { color: var(--orange-soft); }
          Conversations. MailerLite's own widget is not used: it pulls in Google
          reCAPTCHA, which this site's CSP blocks, so it renders and then silently
          fails to submit. -->
-    <form class="drill-form" action="https://assets.mailerlite.com/jsonp/2409610/forms/202661305651299601/subscribe" method="post" target="_blank" rel="noopener">
-      <div class="field">
-        <label for="name-bottom">First name</label>
-        <input type="text" id="name-bottom" name="fields[name]" autocomplete="given-name" required>
-      </div>
-      <div class="field">
-        <label for="email-bottom">Email</label>
-        <input type="email" id="email-bottom" name="fields[email]" autocomplete="email" required>
-      </div>
-      <div class="field">
-        <label for="why-bottom">Who do you have to let go, and what&rsquo;s making it hard?</label>
-        <input type="text" id="why-bottom" name="fields[why_now]"
-               placeholder="Underperformance, a missed deadline, a habit nobody names">
-      </div>
-      <input type="hidden" name="ml-submit" value="1">
-      <input type="hidden" name="anticsrf" value="true">
-      <!-- A field no person sees and no person fills in. Answered means a bot. -->
-      <input class="nothanks" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <button type="submit">Take a place</button>
-      <p class="fineprint">&euro;50. Card payments aren&rsquo;t switched on yet, so I&rsquo;ll
-      contact you to arrange the invoice, to you or your company, along with the
-      Google Meet details.</p>
-    </form>
+    <div class="drill-pay">
+      <p class="intro">&euro;50, eight places. Pay by card, then pick Tuesday 26 January on your pass.</p>
+      <p><a class="btn" href="/buy/?p=drill_single&amp;from=letting-someone-go">Pay &euro;50 and take a place</a></p>
+      <p class="fineprint">Your pass and receipt arrive by email straight away. Changed your mind? <a href="/terms/">Refunds and changes</a>.</p>
+    </div>
     </div>
     <div class="row-success" style="display:none">
       <h2>Your place is held.</h2>
       <p class="intro">No card checkout yet while we set up payments. I&rsquo;ll email
       to arrange the invoice, to you or your company. Google Meet details follow before
-      Tuesday 12 January. Have a think about the conversation you want to practise.</p>
+      Tuesday 26 January. Have a think about the conversation you want to practise.</p>
       <div class="addcal">
         <span class="addcal-label">Add to calendar</span>
-        <a class="addcal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Letting%20Someone%20Go&amp;dates=20270112T110000Z/20270112T130000Z&amp;details=A%20120-minute%20live%20session%20on%20delivering%20hard%20news%20so%20the%20other%20person%20still%20leaves%20feeling%20respected.%0A%0AYou%20deliver%2C%20somebody%20receives%20it%2C%20and%20both%20of%20you%20score%20it.%0A%0ADetails%3A%20https%3A//5spheresofempathy.com/events/letting-someone-go/&amp;location=Google%20Meet&amp;ctz=Asia/Phnom_Penh" target="_blank" rel="noopener">Google Calendar</a>
+        <a class="addcal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Letting%20Someone%20Go&amp;dates=20270126T110000Z/20270126T130000Z&amp;details=A%20120-minute%20live%20session%20on%20delivering%20hard%20news%20so%20the%20other%20person%20still%20leaves%20feeling%20respected.%0A%0AYou%20deliver%2C%20somebody%20receives%20it%2C%20and%20both%20of%20you%20score%20it.%0A%0ADetails%3A%20https%3A//5spheresofempathy.com/events/letting-someone-go/&amp;location=Google%20Meet&amp;ctz=Asia/Phnom_Penh" target="_blank" rel="noopener">Google Calendar</a>
         <a class="addcal-btn" href="/events/letting-someone-go/letting-someone-go.ics" download>Download a calendar file for Outlook or Apple</a>
       </div>
     </div>

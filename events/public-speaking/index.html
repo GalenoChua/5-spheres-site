@@ -232,7 +232,7 @@ select {
 }
 input:focus, select:focus { outline: none; border-color: var(--orange); }
 
-button[type="submit"] {
+button[type="submit"], .drill-pay a.btn {
   font-family: 'Source Sans 3', sans-serif;
   font-size: 1rem; font-weight: 700;
   letter-spacing: .01em;
@@ -244,7 +244,8 @@ button[type="submit"] {
   margin-top: 8px;
   transition: background .18s ease;
 }
-button[type="submit"]:hover { background: var(--orange-soft); }
+.drill-pay a.btn { display: inline-block; text-decoration: none; }
+button[type="submit"]:hover, .drill-pay a.btn:hover { background: var(--orange-soft); }
 
 .fineprint {
   font-size: .88rem;
@@ -345,8 +346,8 @@ footer a:hover { color: var(--orange-soft); }
   "@type": "Event",
   "name": "Human Intelligence: The Public Speaking Drill",
   "description": "A 120-minute live session on holding a room. You deliver, you are scored against twelve delivery behaviours by the people who watched, and you deliver again.",
-  "startDate": "2026-12-02T18:00:00+07:00",
-  "endDate": "2026-12-02T20:00:00+07:00",
+  "startDate": "2027-01-12T18:00:00+07:00",
+  "endDate": "2027-01-12T20:00:00+07:00",
   "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
   "eventStatus": "https://schema.org/EventScheduled",
   "location": {
@@ -389,17 +390,17 @@ footer a:hover { color: var(--orange-soft); }
 
     <div class="details">
       <dl>
-        <div><dt>Date</dt><dd>Wednesday 2 December</dd></div>
+        <div><dt>Date</dt><dd>Tuesday 12 January</dd></div>
         <div><dt>Time</dt><dd>18:00 ICT, which is 12:00 in Warsaw and 19:00 in Kuala Lumpur</dd></div>
         <div><dt>Length</dt><dd>120 minutes</dd></div>
         <div><dt>Where</dt><dd>Google Meet</dd></div>
-        <div><dt>Cost</dt><dd>Pay what you like, seven places</dd></div>
+        <div><dt>Cost</dt><dd>&euro;50, eight places</dd></div>
       </dl>
       <p class="facilitator">Facilitated by Galeno Chua</p>
 
       <div class="addcal">
         <span class="addcal-label">Add to calendar</span>
-        <a class="addcal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Human%20Intelligence%3A%20The%20Public%20Speaking%20Drill&amp;dates=20261202T110000Z/20261202T130000Z&amp;details=A%20120-minute%20live%20session%20on%20holding%20a%20room.%20You%20deliver%2C%20you%20get%20read%20back%20against%20twelve%20delivery%20behaviours%2C%20and%20you%20deliver%20again.%0A%0ABring%20ninety%20seconds%20of%20something%20real%20you%20have%20to%20say%20soon.%0A%0ADetails%3A%20https%3A//5spheresofempathy.com/events/public-speaking/&amp;location=Google%20Meet&amp;ctz=Asia/Phnom_Penh" target="_blank" rel="noopener">Google Calendar</a>
+        <a class="addcal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Human%20Intelligence%3A%20The%20Public%20Speaking%20Drill&amp;dates=20270112T110000Z/20270112T130000Z&amp;details=A%20120-minute%20live%20session%20on%20holding%20a%20room.%20You%20deliver%2C%20you%20get%20read%20back%20against%20twelve%20delivery%20behaviours%2C%20and%20you%20deliver%20again.%0A%0ABring%20ninety%20seconds%20of%20something%20real%20you%20have%20to%20say%20soon.%0A%0ADetails%3A%20https%3A//5spheresofempathy.com/events/public-speaking/&amp;location=Google%20Meet&amp;ctz=Asia/Phnom_Penh" target="_blank" rel="noopener">Google Calendar</a>
         <a class="addcal-btn" href="/events/public-speaking/public-speaking-drill.ics" download>Download a calendar file for Outlook or Apple</a>
       </div>
     </div>
@@ -416,44 +417,20 @@ footer a:hover { color: var(--orange-soft); }
          Event 2026-10-22 Public Speaking. MailerLite's own embedded widget is not used
          anywhere it matters on this site: it pulls in Google reCAPTCHA, which this site's
          CSP blocks, so the widget renders and then silently fails to submit. -->
-    <form class="drill-form" action="#" method="post">
-      <div class="field">
-        <label for="name-top">First name</label>
-        <input type="text" id="name-top" name="fields[name]" autocomplete="given-name" required>
-      </div>
-      <div class="field">
-        <label for="email-top">Email</label>
-        <input type="email" id="email-top" name="fields[email]" autocomplete="email" required>
-      </div>
-      <div class="field">
-        <label for="why-top">What do you have to say soon, and to whom?</label>
-        <input type="text" id="why-top" name="fields[why_now]"
-               placeholder="A pitch, a board update, a eulogy, a lesson">
-      </div>
-      <input type="hidden" name="ml-submit" value="1">
-      <input type="hidden" name="anticsrf" value="true">
-      <!-- A field no person sees and no person fills in. Answered means a bot. -->
-      <input class="nothanks" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <button type="submit">Take a place</button>
-      <p class="places-left" aria-live="polite"></p>
-      <noscript><p class="fineprint">Booking needs JavaScript. Or message me on WhatsApp, +48 792 417 093, and I will hold a place for you.</p></noscript>
-      <p class="fineprint">There is no fee. If the session is worth something to you, give
-      whatever you like to <a href="https://pomagam.pl/333a47" target="_blank" rel="noopener">my wife&rsquo;s
-      cancer recovery fundraiser</a> instead. I will email you the Google Meet details.</p>
-    </form>
+    <div class="drill-pay">
+      <p class="intro">&euro;50, eight places. Pay by card, then pick Tuesday 12 January on your pass.</p>
+      <p><a class="btn" href="/buy/?p=drill_single&amp;from=public-speaking">Pay &euro;50 and take a place</a></p>
+      <p class="fineprint">Your pass and receipt arrive by email straight away. Changed your mind? <a href="/terms/">Refunds and changes</a>.</p>
+    </div>
     </div>
     <div class="row-success" style="display:none">
       <h2>Your place is held.</h2>
-      <p class="intro">There is nothing to pay. If the session is worth something to you,
-      give whatever you like to <a href="https://pomagam.pl/333a47" target="_blank" rel="noopener">my wife&rsquo;s
-      cancer recovery fundraiser</a> instead. I will send the Google Meet details before
-      Wednesday 2 December. Start thinking about the
-      ninety seconds you want to work on.</p>
+      <p class="intro">I will send the Google Meet details before Tuesday 12 January. Start thinking about the ninety seconds you want to work on.</p>
       <p class="intro">While you wait, you can <a href="/the-book/">reserve
       the field guide</a>, or <a href="#stay-close">join the letters</a> at the bottom of this page.</p>
       <div class="addcal">
         <span class="addcal-label">Add to calendar</span>
-        <a class="addcal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Human%20Intelligence%3A%20The%20Public%20Speaking%20Drill&amp;dates=20261202T110000Z/20261202T130000Z&amp;details=A%20120-minute%20live%20session%20on%20holding%20a%20room.%20You%20deliver%2C%20you%20get%20read%20back%20against%20twelve%20delivery%20behaviours%2C%20and%20you%20deliver%20again.%0A%0ABring%20ninety%20seconds%20of%20something%20real%20you%20have%20to%20say%20soon.%0A%0ADetails%3A%20https%3A//5spheresofempathy.com/events/public-speaking/&amp;location=Google%20Meet&amp;ctz=Asia/Phnom_Penh" target="_blank" rel="noopener">Google Calendar</a>
+        <a class="addcal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Human%20Intelligence%3A%20The%20Public%20Speaking%20Drill&amp;dates=20270112T110000Z/20270112T130000Z&amp;details=A%20120-minute%20live%20session%20on%20holding%20a%20room.%20You%20deliver%2C%20you%20get%20read%20back%20against%20twelve%20delivery%20behaviours%2C%20and%20you%20deliver%20again.%0A%0ABring%20ninety%20seconds%20of%20something%20real%20you%20have%20to%20say%20soon.%0A%0ADetails%3A%20https%3A//5spheresofempathy.com/events/public-speaking/&amp;location=Google%20Meet&amp;ctz=Asia/Phnom_Penh" target="_blank" rel="noopener">Google Calendar</a>
         <a class="addcal-btn" href="/events/public-speaking/public-speaking-drill.ics" download>Download a calendar file for Outlook or Apple</a>
       </div>
     </div>
@@ -621,44 +598,20 @@ footer a:hover { color: var(--orange-soft); }
          Event 2026-10-22 Public Speaking. MailerLite's own embedded widget is not used
          anywhere it matters on this site: it pulls in Google reCAPTCHA, which this site's
          CSP blocks, so the widget renders and then silently fails to submit. -->
-    <form class="drill-form" action="#" method="post">
-      <div class="field">
-        <label for="name-bottom">First name</label>
-        <input type="text" id="name-bottom" name="fields[name]" autocomplete="given-name" required>
-      </div>
-      <div class="field">
-        <label for="email-bottom">Email</label>
-        <input type="email" id="email-bottom" name="fields[email]" autocomplete="email" required>
-      </div>
-      <div class="field">
-        <label for="why-bottom">What do you have to say soon, and to whom?</label>
-        <input type="text" id="why-bottom" name="fields[why_now]"
-               placeholder="A pitch, a board update, a eulogy, a lesson">
-      </div>
-      <input type="hidden" name="ml-submit" value="1">
-      <input type="hidden" name="anticsrf" value="true">
-      <!-- A field no person sees and no person fills in. Answered means a bot. -->
-      <input class="nothanks" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <button type="submit">Take a place</button>
-      <p class="places-left" aria-live="polite"></p>
-      <noscript><p class="fineprint">Booking needs JavaScript. Or message me on WhatsApp, +48 792 417 093, and I will hold a place for you.</p></noscript>
-      <p class="fineprint">There is no fee. If the session is worth something to you, give
-      whatever you like to <a href="https://pomagam.pl/333a47" target="_blank" rel="noopener">my wife&rsquo;s
-      cancer recovery fundraiser</a> instead. I will email you the Google Meet details.</p>
-    </form>
+    <div class="drill-pay">
+      <p class="intro">&euro;50, eight places. Pay by card, then pick Tuesday 12 January on your pass.</p>
+      <p><a class="btn" href="/buy/?p=drill_single&amp;from=public-speaking">Pay &euro;50 and take a place</a></p>
+      <p class="fineprint">Your pass and receipt arrive by email straight away. Changed your mind? <a href="/terms/">Refunds and changes</a>.</p>
+    </div>
     </div>
     <div class="row-success" style="display:none">
       <h2>Your place is held.</h2>
-      <p class="intro">There is nothing to pay. If the session is worth something to you,
-      give whatever you like to <a href="https://pomagam.pl/333a47" target="_blank" rel="noopener">my wife&rsquo;s
-      cancer recovery fundraiser</a> instead. I will send the Google Meet details before
-      Wednesday 2 December. Start thinking about the
-      ninety seconds you want to work on.</p>
+      <p class="intro">I will send the Google Meet details before Tuesday 12 January. Start thinking about the ninety seconds you want to work on.</p>
       <p class="intro">While you wait, you can <a href="/the-book/">reserve
       the field guide</a>, or <a href="#stay-close">join the letters</a> at the bottom of this page.</p>
       <div class="addcal">
         <span class="addcal-label">Add to calendar</span>
-        <a class="addcal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Human%20Intelligence%3A%20The%20Public%20Speaking%20Drill&amp;dates=20261202T110000Z/20261202T130000Z&amp;details=A%20120-minute%20live%20session%20on%20holding%20a%20room.%20You%20deliver%2C%20you%20get%20read%20back%20against%20twelve%20delivery%20behaviours%2C%20and%20you%20deliver%20again.%0A%0ABring%20ninety%20seconds%20of%20something%20real%20you%20have%20to%20say%20soon.%0A%0ADetails%3A%20https%3A//5spheresofempathy.com/events/public-speaking/&amp;location=Google%20Meet&amp;ctz=Asia/Phnom_Penh" target="_blank" rel="noopener">Google Calendar</a>
+        <a class="addcal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Human%20Intelligence%3A%20The%20Public%20Speaking%20Drill&amp;dates=20270112T110000Z/20270112T130000Z&amp;details=A%20120-minute%20live%20session%20on%20holding%20a%20room.%20You%20deliver%2C%20you%20get%20read%20back%20against%20twelve%20delivery%20behaviours%2C%20and%20you%20deliver%20again.%0A%0ABring%20ninety%20seconds%20of%20something%20real%20you%20have%20to%20say%20soon.%0A%0ADetails%3A%20https%3A//5spheresofempathy.com/events/public-speaking/&amp;location=Google%20Meet&amp;ctz=Asia/Phnom_Penh" target="_blank" rel="noopener">Google Calendar</a>
         <a class="addcal-btn" href="/events/public-speaking/public-speaking-drill.ics" download>Download a calendar file for Outlook or Apple</a>
       </div>
     </div>
