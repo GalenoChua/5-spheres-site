@@ -70,7 +70,12 @@
   .pay:disabled{opacity:.55;cursor:not-allowed}
   .trust{list-style:none;padding:0;margin:16px 0 0;font-size:.85rem;color:rgba(250,246,239,.8)}
   .trust li{margin:5px 0}
+  .trust a{color:inherit;text-decoration:underline;text-underline-offset:2px}
   .msg{padding:12px 14px;border-radius:6px;background:var(--paper-warm);border-left:3px solid var(--ember);margin:4px 0;color:var(--ink)}
+  .summary .res{margin-top:12px;font-size:.9rem;color:rgba(250,246,239,.88);border-top:1px solid rgba(250,246,239,.2);padding-top:10px}
+  .summary .addon{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px;border:1px dashed rgba(250,246,239,.4);border-radius:8px;font-size:.92rem;cursor:pointer}
+  .summary .addon input{width:20px;height:20px;margin-top:2px;flex:none}
+  .summary .addon b{white-space:nowrap}
   .summary .msg{background:rgba(250,246,239,.1);color:var(--paper);font-size:.92rem;margin-top:14px}
   .msg:empty{display:none}
   @media (max-width:860px){.checkout{grid-template-columns:1fr}.summary{position:static}}
@@ -130,7 +135,7 @@
     <header class="bp-head">
       <div class="kicker">Book and pay</div>
       <h1>Choose how you want to practise</h1>
-      <p class="sub">Pay by card in a couple of minutes. Your pass arrives straight away, with your sessions on it and where to book them.</p>
+      <p class="sub">Your pass opens straight after payment, with your sessions on it and where to book them.</p>
       <div class="off" id="off" hidden>Card payments open soon. To book now, message me on WhatsApp or Telegram on&nbsp;<a href="https://wa.me/48792417093">+48&nbsp;792&nbsp;417&nbsp;093</a>.</div>
       <div class="tabs" role="tablist">
         <button type="button" role="tab" aria-selected="true" data-tab="mine">For me</button>
@@ -165,7 +170,9 @@
             <div class="item" id="sum-name"></div>
             <div class="total" id="sum-price"></div>
             <div style="font-size:.85rem;color:rgba(250,246,239,.75)" id="sum-vat">VAT included</div>
+            <div class="res" id="sum-res" hidden></div>
           </div>
+          <label class="addon" id="addon-row" hidden><input type="checkbox" name="addGift" id="addGift"><span>Add a gift drill for someone <b id="addon-price"></b><br><span style="color:rgba(250,246,239,.75)">You get a code to pass on.</span></span></label>
           <ol>
             <li>Pay securely by card.</li>
             <li id="step2">Your pass link arrives by email straight away.</li>
@@ -175,6 +182,7 @@
           <ul class="trust">
             <li>Stripe handles the payment, so your card details never reach this site.</li>
             <li id="trust-inv">Every payment gets a VAT invoice.</li>
+            <li id="trust-refund"></li>
             <li id="trust-month" hidden>There is no minimum term, and you can stop the monthly place whenever you want.</li>
           </ul>
         </aside>
@@ -209,14 +217,14 @@
       li: ['You take the hot seat, so you practise rather than listen.', 'You score yourself before and after, so there is data rather than a feeling.', 'You leave with one thing to work on for the next ninety days.', `You pick a date on the ${drillsLink}, or ask for a skill that is not scheduled yet.`] },
     coaching_single: { order: 2, unit: '',
       tag: 'We work through one real decision of yours, one to one.',
-      li: ['The session runs ninety minutes, live online.', 'You book a time that suits you.', 'Nothing carries on afterwards unless you want it to.'] },
+      li: ['The session runs one hour, live online.', 'You book a time that suits you.', 'Nothing carries on afterwards unless you want it to.'] },
     coaching_month: { order: 3, badge: 'Five places at a time', quiet: true, unit: ' a month',
       tag: 'You get everything each month, and a channel that stays open in between.',
-      li: ['<b>You get one live session a month.</b> It runs ninety minutes, one to one, and moves as often as you need.', '<b>You can message me between sessions.</b> Voice notes or text both work, either way round, with no schedule.', '<b>I review your practice.</b> You send recordings of yourself using a skill with real people, and I respond.', '<b>Every skill drill is included</b>, and so is the Optomize AI coach for the decisions that arrive at 2am.', 'There is no minimum term. <a href="/coaching/">Read more about coaching</a>.'] },
+      li: ['<b>You get one live session a month.</b> It runs one hour, one to one, and moves as often as you need.', '<b>You can message me between sessions.</b> Voice notes or text both work, either way round, with no schedule.', '<b>I review your practice.</b> You send recordings of yourself using a skill with real people, and I respond.', '<b>Every skill drill is included</b>, and so is the Optomize AI coach for the decisions that arrive at 2am.', 'There is no minimum term. <a href="/coaching/">Read more about coaching</a>.'] },
     gift_drill: { order: 1, unit: '', tag: 'It is worth one skill drill.',
       li: ['You get a code to give them.', 'They pick a drill date that suits them.'] },
     gift_coaching: { order: 2, unit: '', tag: 'It is worth one coaching session.',
-      li: ['They book a ninety-minute session at a time that suits them.', 'They can use it on skill drills instead.'] },
+      li: ['They book a one-hour session at a time that suits them.', 'They can use it on skill drills instead.'] },
     gift_month: { order: 3, unit: '', tag: 'It is worth one month of coaching.',
       li: ['It covers a session, messages between, and every drill for a month.', 'They can use it on single sessions or drills instead.'] },
     gift_value: { order: 4, unit: '', tag: 'They spend it on whatever suits them.',
@@ -242,7 +250,7 @@
     : card(g.id, g.name, g.priceCents)).join('');
 
   const go = document.getElementById('go');
-  const isGift = () => (form.product.value || '').startsWith('gift_');
+  const isGift = () => ((form.product && form.product.value) || '').startsWith('gift_');
   function sync() {
     const r = form.querySelector('[name=product]:checked');
     const amt = form.querySelector('[name=giftValueCents]');
@@ -251,11 +259,30 @@
     document.getElementById('trust-month').hidden = !(r && r.value === 'coaching_month');
     document.getElementById('sum-vat').textContent = isGift() ? 'This is a gift voucher, so no VAT is due until it is used.' : 'VAT included';
     document.getElementById('trust-inv').textContent = isGift() ? 'You get a payment confirmation with the code. The VAT invoice follows when it is used.' : 'Every payment gets a VAT invoice.';
-    document.getElementById('step2').textContent = isGift() ? 'Your gift code arrives by email straight away.' : 'Your pass link arrives by email straight away.';
-    document.getElementById('step3').textContent = isGift() ? 'Pass the code on. They choose what to use it for.' : 'Book your date from the pass.';
+    /* Only promise an email when emails are switched on. */
+    document.getElementById('step2').textContent = cat.emails
+      ? (isGift() ? 'Your gift code arrives by email straight away.' : 'Your pass link arrives by email straight away.')
+      : (isGift() ? 'Your gift code shows straight after payment.' : 'Your pass opens straight after payment.');
+    const reserving = res && r && r.value === 'drill_single';
+    const resBox = document.getElementById('sum-res');
+    resBox.hidden = !reserving;
+    if (reserving) resBox.innerHTML = `Reserving <b>${esc(res.name)}</b><br>${esc([res.days.join(', '), res.times.join(', ')].filter(Boolean).join(' · ') || 'Any day, any time')}`;
+    document.getElementById('step3').textContent = reserving ? 'The date goes on your pass when it is set.' : '';
+    /* The refund line for what is chosen, the same terms as /terms/. */
+    const refund = !r ? '' : reserving ? 'Full refund any time before the date is set.'
+      : isGift() ? 'Full refund within 14 days if the code is unused.'
+      : r.value === 'coaching_month' ? ' '
+      : r.value === 'coaching_single' ? 'Full refund until the session is booked.'
+      : 'Move or refund up to 48 hours before.';
+    document.getElementById('trust-refund').innerHTML = refund ? `${refund.trim()} <a href="/terms/">Refunds and changes</a>`.trim() : '';
+    document.getElementById('trust-refund').hidden = !refund;
+    const addOk = addonCents != null && r && !isGift() && r.value !== 'coaching_month';
+    document.getElementById('addon-row').hidden = !addOk;
+    if (!addOk) form.addGift.checked = false;
+    if (!document.getElementById('step3').textContent) document.getElementById('step3').textContent = isGift() ? 'Pass the code on. They choose what to use it for.' : 'Book your date from the pass.';
     if (!r) { go.textContent = 'Choose an option'; go.disabled = true; return; }
-    const cents = r.value === 'gift_value' ? Number(amt.value) : Number(r.dataset.cents);
-    document.getElementById('sum-name').textContent = isGift() ? r.dataset.name.replace(/^Gift pass: /, 'Gift pass for ') : title(r.dataset.name);
+    const cents = (r.value === 'gift_value' ? Number(amt.value) : Number(r.dataset.cents)) + (form.addGift.checked ? addonCents : 0);
+    document.getElementById('sum-name').textContent = (isGift() ? r.dataset.name.replace(/^Gift pass: /, 'Gift pass for ') : title(r.dataset.name)) + (form.addGift.checked ? ', plus a gift drill' : '');
     document.getElementById('sum-price').innerHTML = `${eur(cents)}<small>${esc(r.dataset.unit)}</small>`;
     go.textContent = `Pay ${eur(cents)}${r.dataset.unit}`;
     go.disabled = !cat.enabled;
@@ -284,6 +311,21 @@
   tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
 
   const q = new URLSearchParams(location.search);
+  /* A reservation arrives from the request form on /skilldrills/ as ?reserve=<drill>. */
+  const from = q.get('from') || null;
+  let res = null;
+  const ag = (cat.gifts || []).find((g) => g.id === 'gift_drill');
+  const addonCents = ag ? ag.priceCents : null;
+  if (addonCents != null) document.getElementById('addon-price').textContent = '+' + eur(addonCents);
+  if (q.get('reserve')) {
+    try {
+      const d = await (await fetch('/.netlify/functions/drills')).json();
+      const tp = d.groups.flatMap((g) => g.topics).find((x) => x.id === q.get('reserve'));
+      const list = (k, ok) => (q.get(k) || '').split(',').filter((x) => ok.includes(x));
+      if (tp) res = { topic: tp.id, name: tp.name, days: list('days', d.days), times: list('times', d.times), tz: q.get('tz') || '', where: q.get('where') || 'online' };
+    } catch (x) {}
+    if (res) { const dr = form.querySelector('[name=product][value=drill_single]'); if (dr) { show('mine'); dr.checked = true; } }
+  }
   const want = q.get('p') && form.querySelector(`[name=product][value="${CSS.escape(q.get('p'))}"]`);
   if (want) { show(want.closest('.cards').id); want.checked = true; }
   else if (q.get('gift')) show('gifts');
@@ -298,7 +340,8 @@
     if (!form.reportValidity()) return;
     const label = go.textContent;
     go.disabled = true; go.textContent = 'Opening payment...';
-    const body = { ...buyerFields(form), product: form.product.value, giftValueCents: Number(form.giftValueCents ? form.giftValueCents.value : 0) };
+    const body = { ...buyerFields(form), product: form.product.value, giftValueCents: Number(form.giftValueCents ? form.giftValueCents.value : 0),
+      addGift: form.addGift.checked, from, ...(res && form.product.value === 'drill_single' ? { reserve: res } : {}) };
     try {
       const r = await fetch('/.netlify/functions/checkout-create', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json();

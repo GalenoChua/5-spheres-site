@@ -10,40 +10,19 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 <meta name="description" content="Your sessions, and where to book them.">
-<!-- Not indexed while the buy flow is in test. Remove at go-live if G wants /buy/ found by search. -->
+<!-- Not indexed: every pass is private to its link. -->
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/ui.css">
 <style>
-  .shop{display:grid;gap:14px;margin:22px 0}
-  .opt{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px;cursor:pointer}
-  .opt:has(input:checked){box-shadow:inset 3px 0 0 var(--ember);background:var(--paper-warm, #f5efe3)}
-  .opt input{margin-top:5px}
-  .opt .n{font-weight:600;color:var(--ink)}
-  .opt .d{font-size:.92rem;color:var(--muted);margin-top:3px}
-  .opt .p{font-family:'Fraunces',serif;font-weight:700;color:var(--ink);white-space:nowrap}
-  .form{display:grid;gap:12px;max-width:34rem;margin:18px 0}
-  .form label{display:grid;gap:5px;font-size:.92rem;font-weight:600;color:var(--ink)}
-  .form label.row{display:flex;gap:10px;align-items:center;font-weight:500}
-  .form input[type=text],.form input[type=email],.form select{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
-  .form .hint{font-size:.86rem;color:var(--muted);font-weight:400}
-  .msg{padding:12px 14px;border-radius:4px;background:var(--paper-warm, #f5efe3);border-left:3px solid var(--ember);margin:14px 0}
-  .msg:empty{display:none}
+  .code{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;letter-spacing:.06em;color:var(--ink);margin:4px 0 0}
   [hidden]{display:none!important}
-  .big{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;color:var(--ink);letter-spacing:.04em}
-  .count{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}
-  .count div{min-width:9rem}
-  .count b{display:block;font-family:'Fraunces',serif;font-size:2.4rem;color:var(--ink);line-height:1}
-  .hist{font-size:.9rem;color:var(--muted);padding-left:1.1rem}
-  .conf{border-collapse:collapse;margin:10px 0;font-size:.95rem}
-  .conf td{padding:6px 14px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
-  .conf tr:first-child td{font-weight:700;color:var(--ink)}
-  .hint{font-size:.86rem;color:var(--muted)}
+  .ui-pill.warn{background:#fdeee0;color:#8a4a10}
   @media print{nav,footer,.noprint{display:none!important}}
 </style>
 </head>
-<body class="method-page">
-
+<body>
 <nav>
   <div class="wrap">
     <a class="mark" href="/">The 5 Spheres<span>.</span></a>
@@ -89,86 +68,177 @@
     </div>
   </div>
 </nav>
-
-<header class="method-dark">
-  <div class="deco"></div>
-  <div class="wrap-narrow">
-    <div class="kicker">Your pass</div>
-    <h1>Your sessions</h1>
-    <p class="sub">Keep this link. It is how you get back here to book. Anyone with it can see your pass, so keep it to yourself.</p>
-  </div>
-</header>
-
-<section>
-  <div class="wrap-narrow">
-    <div class="msg" id="msg" role="status"></div>
-    <div id="pass"></div>
-  </div>
-</section>
-
+<main class="ui" id="app" aria-live="polite">
+  <div class="ui-skel" style="width:30%"></div>
+  <div class="ui-skel" style="width:70%;height:34px"></div>
+  <div class="ui-panel"><div class="ui-skel"></div><div class="ui-skel" style="width:60%"></div></div>
+</main>
+<div class="ui-toast" id="toast" role="status" aria-live="polite"></div>
 <footer>
   <div class="wrap">
     <div>The 5 Spheres of Empathy &middot; Galeno Chua &middot; Warsaw</div>
     <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/skilldrills/">Skill Drills</a> &nbsp;&middot;&nbsp; <a href="mailto:hello@5spheresofempathy.com">Get in touch</a> &nbsp;&middot;&nbsp; <a href="/privacy/">Privacy</a> &nbsp;&middot;&nbsp; <a href="/pl/" lang="pl">Po polsku</a></div>
   </div>
 </footer>
-
 <script src="/script.js"></script>
 <script src="/shop.js"></script>
 <script>
+/* The pass page. Built to .claude/skills/five-spheres-pages: state first, one main
+   button, a balance, and at most one offer once the job is done. */
 (async function () {
   const t = new URLSearchParams(location.search).get('t');
-  const box = document.getElementById('pass'), msg = document.getElementById('msg');
+  const app = document.getElementById('app'), toast = document.getElementById('toast');
   const api = '/.netlify/functions/my-pass';
-  const draw = (p) => {
-    if (p.status === 'pending') { box.innerHTML = '<p class="prose-body">We are waiting for the payment to come through. This page will update by itself.</p>'; return false; }
-    let h = '';
-    if (p.gift) {
-      h += `<div class="kicker">${esc(p.gift.giftName)}</div>
-        <p class="prose-body">Give them this code. They use it at <a href="/redeem/">5spheresofempathy.com/redeem</a> and choose a skill drill or coaching.</p>
-        <p class="big">${esc(p.gift.code)}</p>
-        <p class="prose-body">Worth ${eur(p.gift.valueCents)}${p.gift.balanceCents < p.gift.valueCents ? `, ${eur(p.gift.balanceCents)} left` : ''}.</p>
-        <button class="btn noprint" onclick="print()">Print it as a card</button>
-        <h2>Payment confirmation</h2>
-        <table class="conf"><tr><td>${esc(p.gift.label)}</td><td></td></tr>
-        <tr><td>Voucher code</td><td>${esc(p.gift.code)}</td></tr>
-        <tr><td>Issue date</td><td>${esc(String(p.gift.issuedAt).slice(0, 10))}</td></tr>
-        <tr><td>Amount paid</td><td>${(p.gift.valueCents / 100).toFixed(2)} ${esc(p.gift.currency)}</td></tr>
-        <tr><td>Bought by</td><td>${esc(p.gift.buyer)}</td></tr>
-        <tr><td>Issued by</td><td>${esc(p.gift.seller)}</td></tr></table>
-        <p class="hint">This is a payment confirmation, not a VAT invoice. VAT is settled when the pass is used.</p>`;
-    } else {
-      h += `<div class="kicker">${esc(p.item)}${p.status === 'ended' ? ', monthly place ended' : ''}</div>
-        <div class="count"><div><b>${p.credits.coaching || 0}</b>coaching sessions left</div><div><b>${p.credits.drill || 0}</b>skill drills left</div></div>`;
-      if (p.coachingLink) h += `<p><a class="btn" href="${esc(p.coachingLink)}">Book a coaching session</a></p>`;
-      else if (p.credits.coaching > 0) h += '<p class="prose-body">Message me on WhatsApp, <a href="https://wa.me/48792417093">+48 792 417 093</a>, to book your coaching session.</p>';
-      if (p.drills && p.drills.length) h += '<h2>Book a skill drill</h2>' + p.drills.map((d) => `<div class="opt" style="cursor:default"><span></span><div><div class="n"><a href="${esc(d.page)}">${esc(d.name)}</a></div>
-        <div class="d">${esc(d.displayDate || d.startsUtc.slice(0, 10))}${d.displayTime ? ', ' + esc(d.displayTime) : ''}</div></div>
-        <div>${p.booked.some((b) => b.slug === d.slug) ? 'Booked' : `<button class="btn" data-drill="${esc(d.slug)}">Book</button>`}</div></div>`).join('');
-      else if (p.credits.drill > 0) h += '<p class="prose-body">No drill is open for booking yet. The next dates appear here as soon as they are set.</p>';
-    }
-    if (p.history.length) h += '<h2>History</h2><ul class="hist">' + p.history.map((x) => `<li>${esc(x.at.slice(0, 10))}: ${esc(x.what)}</li>`).join('') + '</ul>';
-    box.innerHTML = h;
-    box.querySelectorAll('[data-drill]').forEach((b) => b.addEventListener('click', async () => {
-      b.disabled = true;
-      const r = await (await fetch(api, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t, action: 'book-drill', event: b.dataset.drill }) })).json();
-      if (r.view) { draw(r.view); msg.textContent = 'Booked. I will send you the calendar invite.'; } else { msg.textContent = r.error; b.disabled = false; }
-    }));
-    return true;
+  const WA = 'https://wa.me/48792417093';
+  const say = (m) => { toast.textContent = m; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200); };
+  const fail = (m) => { app.innerHTML = `<span class="ui-pill warn">Pass</span><h1 class="ui-title">${esc(m)}</h1><p class="ui-meta"><a class="ui-link" href="${WA}">Message me on WhatsApp</a></p>`; };
+  if (!t) return fail('This page needs the link from your payment.');
+
+  /* Times: the reader's own zone first, the drill's published zone under it. */
+  const fmt = (iso, o, tz) => new Intl.DateTimeFormat('en-GB', { ...o, ...(tz ? { timeZone: tz } : {}) }).format(new Date(iso));
+  const day = (iso) => fmt(iso, { weekday: 'short', day: 'numeric', month: 'short' });
+  const hm = (iso, tz) => fmt(iso, { hour: '2-digit', minute: '2-digit' }, tz);
+  const span = (b, tz) => `${hm(b.startsUtc, tz)} to ${hm(b.endsUtc, tz)}`;
+  const mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const when = (b) => `${day(b.startsUtc)}, ${span(b)} your time`;
+  const theirs = (b) => (b.displayZone && b.displayZone !== mine ? `${span(b, b.displayZone)} ${esc(b.displayZoneLabel || b.displayZone)}` : '');
+  const short = (iso) => fmt(iso, { day: 'numeric', month: 'short' });
+  const row = (k, v) => `<li><span class="k">${k}</span><span class="v">${v}</span></li>`;
+
+  let cat = { products: [] };
+  try { cat = await (await fetch('/.netlify/functions/checkout-create')).json(); } catch (e) {}
+  const price = (id) => { const p = (cat.products || []).find((x) => x.id === id); return p ? p.priceCents : null; };
+  const offer = (id, title, line, label, from) => {
+    const c = price(id); if (c == null) return '';
+    const per = id === 'coaching_month' ? ' <span>a month</span>' : '';
+    return `<div class="ui-offer ui-in"><div class="what">${title}<span>${line}</span></div><div class="price">${eur(c)}${per}</div>
+      <a class="ui-btn" href="/buy/?p=${id}&from=${from}">${label}</a></div>`;
   };
-  if (!t) { msg.textContent = 'This page needs the link from your payment. Check your email, or message me.'; return; }
+  const requestUrl = (p) => `/skilldrills/?pass=${encodeURIComponent(t)}${p.reserve ? '&topic=' + p.reserve.topic : ''}#request`;
+
+  function draw(p) {
+    if (p.status === 'pending') return false;
+    const c = p.credits || {}, up = p.upcoming || [], done = p.done || [];
+    let pill = '', title = '', meta = '', main = '', extra = '', off = '';
+
+    if (p.kind === 'gift' && p.gift) {
+      const g = p.gift;
+      pill = '<span class="ui-pill">Gift</span>';
+      title = 'Gift code ready';
+      meta = `${esc(g.giftName)}, worth ${eur(g.valueCents)}`;
+      main = `<section class="ui-panel primary ui-in"><p class="ui-label">Code</p><p class="code">${esc(g.code)}</p>
+        <p class="ui-sub">Used at 5spheresofempathy.com/redeem for a skill drill or coaching${g.balanceCents < g.valueCents ? `. ${eur(g.balanceCents)} left` : ''}.</p>
+        <div class="ui-actions noprint"><button class="ui-btn" data-copy="${esc(g.code)}">Copy code</button><button class="ui-btn quiet" onclick="print()">Print</button></div></section>
+        <details class="ui-more ui-panel"><summary>Payment confirmation</summary><ul class="ui-rows" style="margin-top:12px">
+        ${row(esc(g.label), '')}${row('Code', esc(g.code))}${row('Issued', esc(String(g.issuedAt).slice(0, 10)))}
+        ${row('Paid', `${(g.valueCents / 100).toFixed(2)} ${esc(g.currency)}`)}${row('Bought by', esc(g.buyer))}${row('Issued by', esc(g.seller))}</ul>
+        <p class="ui-sub" style="margin-top:10px">A payment confirmation, not a VAT invoice. VAT is settled when the code is used.</p></details>`;
+    } else {
+      const next = (p.drills || [])[0];
+      const reservedDate = p.reserve && next && next.slug === p.reserve.topic;
+      if (c.drill > 0 && next && (!p.reserve || reservedDate)) {
+        pill = p.reserve ? '<span class="ui-pill ok">Date set</span>' : '<span class="ui-pill">Pass</span>';
+        title = `${c.drill} skill drill${c.drill > 1 ? 's' : ''} to book`;
+        main = `<section class="ui-panel primary ui-in"><p class="ui-label">Next drill</p><div class="ui-event"><h2>${esc(next.name)}</h2>
+          <div class="ui-when">${when(next)}</div><div class="ui-sub">${[theirs(next), next.platform ? esc(next.platform) : 'Live online', '2 hours'].filter(Boolean).join(' · ')}</div></div>
+          <div class="ui-confirm ui-actions" data-step="idle"><button class="ui-btn" data-ask>Book ${esc(short(next.startsUtc))}</button>
+          <div class="ui-confirm-ask"><button class="ui-btn" data-book="${esc(next.slug)}">Confirm booking</button><button class="ui-btn quiet" data-cancel>Cancel</button></div>
+          <a class="ui-btn quiet" data-other href="${requestUrl(p)}">Other dates</a></div></section>`;
+      } else if (c.drill > 0 && p.reserve) {
+        const r = p.reserve;
+        pill = '<span class="ui-pill">Reserved</span>';
+        title = esc(r.name);
+        meta = r.minPlaces ? `${r.count} of ${r.minPlaces} places reserved` : `${r.count} reserved so far`;
+        main = `<section class="ui-panel primary ui-in"><ul class="ui-rows">${row('Paid', '1 place')}${row('Days', esc(r.days.join(', ') || 'Any'))}${row('Times', esc(r.times.join(', ') || 'Any'))}${row('Date', 'Shown here when set')}${row('Refund', 'Any time before the date is set')}</ul>
+          <div class="ui-actions"><a class="ui-btn quiet" href="${requestUrl(p)}">Change days or times</a></div></section>`;
+      } else if (c.drill > 0) {
+        pill = '<span class="ui-pill">Pass</span>';
+        title = `${c.drill} skill drill${c.drill > 1 ? 's' : ''} to book`;
+        meta = 'No dates open yet';
+        main = `<section class="ui-panel primary ui-in"><p class="ui-label">Next step</p><div class="ui-event"><h2>Request a time</h2><div class="ui-sub">Choose the drill and the days that suit you</div></div>
+          <div class="ui-actions"><a class="ui-btn" href="${requestUrl(p)}">Request a time</a></div></section>`;
+      }
+      if (c.coaching > 0) {
+        const lead = !main;
+        if (lead) { pill = '<span class="ui-pill">Pass</span>'; title = `${c.coaching} coaching session${c.coaching > 1 ? 's' : ''} to book`; }
+        const link = p.coachingLink ? `<a class="ui-btn${lead ? '' : ' quiet'}" href="${esc(p.coachingLink)}">Choose a time</a>` : `<a class="ui-btn${lead ? '' : ' quiet'}" href="${WA}">Message me to book</a>`;
+        main += `<section class="ui-panel${lead ? ' primary' : ''} ui-in"><p class="ui-label">Coaching</p><div class="ui-event"><h2>One to one, one hour</h2><div class="ui-sub">Live online</div></div><div class="ui-actions">${link}</div></section>`;
+      }
+      if (!main && up.length) {
+        const b = up[0];
+        pill = '<span class="ui-pill ok">Booked</span>';
+        title = esc(b.name);
+        meta = when(b);
+        main = `<section class="ui-panel primary ui-in"><div class="ui-done"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 11.5l4 4 8-9"/></svg></div>
+          <ul class="ui-rows">${row('When', `${day(b.startsUtc)}, ${span(b)}`)}${theirs(b) ? row('Published time', theirs(b)) : ''}${row('Where', esc(b.platform || 'Live online'))}${row('Invite', 'By email, before the day')}</ul>
+          <div class="ui-actions">${b.ics ? `<a class="ui-btn" href="${esc(b.ics)}" download>Add to calendar</a>` : ''}<a class="ui-btn quiet" href="${WA}">Change date</a></div></section>`;
+        if (p.product !== 'coaching_month') off = offer('coaching_month', 'Coaching, one month', 'One live session a month, every skill drill included', 'Choose coaching', 'booked');
+      }
+      if (!main && done.length) {
+        const last = done[done.length - 1], nd = (p.drills || [])[0];
+        pill = '<span class="ui-pill">Done</span>';
+        title = `After ${esc(last.name)}`;
+        main = `<section class="ui-panel primary ui-in"><p class="ui-label">Next</p>${nd
+          ? `<div class="ui-event"><h2>${esc(nd.name)}</h2><div class="ui-when">${when(nd)}</div></div><div class="ui-actions"><a class="ui-btn" href="/buy/?p=drill_single&from=after_session">Book a place</a><a class="ui-btn quiet" href="${requestUrl(p)}">Request another</a></div>`
+          : `<div class="ui-event"><h2>Request the next drill</h2></div><div class="ui-actions"><a class="ui-btn" href="${requestUrl(p)}">Request a time</a></div>`}</section>`;
+        if (p.product !== 'coaching_month') off = offer('coaching_month', 'Coaching, one month', 'One live session a month, every skill drill included', 'Choose coaching', 'after_session');
+      }
+      if (!main) { pill = '<span class="ui-pill">Pass</span>'; title = 'Nothing left to book'; main = `<div class="ui-actions"><a class="ui-btn" href="/buy/">Book more</a></div>`; }
+
+      /* Balance: every type held, what is booked, gift value, the monthly place. */
+      let bal = '';
+      if (p.held.drill) bal += row('Skill drills', `${c.drill || 0} to book`);
+      if (p.held.coaching) bal += row('Coaching sessions', `${c.coaching || 0} to book`);
+      if (up.length) bal += row('Booked', up.map((b) => esc(`${b.kind === 'coaching' ? 'Coaching' : b.name}, ${short(b.startsUtc)}`)).join('<br>'));
+      if (p.giftCard) bal += row('Gift card left', eur(p.giftCard.balanceCents));
+      if (p.recurring) bal += row('Monthly place', p.status === 'ended' ? 'Ended' : p.endsAt ? `Ends ${short(p.endsAt)}` : p.renewsAt ? `Renews ${short(p.renewsAt)}` : 'Active');
+      extra += `<section class="ui-panel ui-in"><p class="ui-label">Balance</p><ul class="ui-rows">${bal}</ul>${p.recurring && p.canManage && p.status !== 'ended' ? '<div class="ui-actions"><button class="ui-btn quiet" data-manage>Change or stop</button></div>' : ''}</section>`;
+      if (p.addonGift) extra += `<section class="ui-panel ui-in"><p class="ui-label">Gift drill to pass on</p><p class="code">${esc(p.addonGift.code)}</p>
+        <p class="ui-sub">Worth ${eur(p.addonGift.balanceCents)}. Used at 5spheresofempathy.com/redeem.</p><div class="ui-actions"><button class="ui-btn quiet" data-copy="${esc(p.addonGift.code)}">Copy code</button></div></section>`;
+    }
+    const hist = (p.history || []).map((x) => `<li><span class="k">${esc(short(x.at))}</span><span class="v">${esc(x.what)}${x.startsUtc ? ', ' + esc(day(x.startsUtc)) : ''}</span></li>`).join('');
+    app.innerHTML = `${pill}<h1 class="ui-title">${title}</h1>${meta ? `<p class="ui-meta">${meta}</p>` : '<div style="height:24px"></div>'}
+      ${main}${extra}${off}
+      <section class="ui-panel ui-in noprint"><p class="ui-label">Your link</p><div class="ui-actions" style="margin-top:0"><button class="ui-btn quiet" data-copy="${esc(location.href.replace(/&paid=1/, ''))}">Copy link</button></div></section>
+      <p class="ui-sub noprint"><a class="ui-link" href="/terms/">Refunds and changes</a></p>
+      ${hist ? `<details class="ui-more"><summary>History</summary><ul class="ui-rows" style="margin-top:12px">${hist}</ul></details>` : ''}`;
+    wire();
+    return true;
+  }
+
+  function wire() {
+    app.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); say('Copied'); } catch (e) { say('Copy did not work. Select and copy it.'); }
+    }));
+    const box = app.querySelector('.ui-confirm');
+    if (box) {
+      const ask = box.querySelector('[data-ask]'), other = box.querySelector('[data-other]');
+      ask.addEventListener('click', () => { box.dataset.step = 'ask'; ask.hidden = true; if (other) other.hidden = true; box.querySelector('[data-book]').focus(); });
+      box.querySelector('[data-cancel]').addEventListener('click', () => { box.dataset.step = 'idle'; ask.hidden = false; if (other) other.hidden = false; ask.focus(); });
+      box.querySelector('[data-book]').addEventListener('click', async (e) => {
+        const b = e.currentTarget; b.setAttribute('aria-busy', 'true');
+        const r = await (await fetch(api, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t, action: 'book-drill', event: b.dataset.book }) })).json();
+        if (r.view) { draw(r.view); say('Booked'); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { b.removeAttribute('aria-busy'); say(r.error || 'That did not work. Try again.'); }
+      });
+    }
+    const m = app.querySelector('[data-manage]');
+    if (m) m.addEventListener('click', async () => {
+      m.setAttribute('aria-busy', 'true');
+      const r = await (await fetch(api, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t, action: 'manage' }) })).json();
+      if (r.url) location.href = r.url; else { m.removeAttribute('aria-busy'); say(r.error); }
+    });
+  }
+
   for (let i = 0; i < 15; i++) {
-    const r = await fetch(api + '?t=' + encodeURIComponent(t));
-    const p = await r.json();
-    if (!r.ok) { msg.textContent = p.error; return; }
-    if (draw(p)) { if (new URLSearchParams(location.search).get('paid')) msg.textContent = 'Payment received. Thank you.'; return; }
+    let r, p;
+    try { r = await fetch(api + '?t=' + encodeURIComponent(t)); p = await r.json(); } catch (e) { return fail('Something went wrong. Try again in a minute.'); }
+    if (!r.ok) return fail(p.error);
+    if (draw(p)) { if (new URLSearchParams(location.search).get('paid')) say('Payment received'); return; }
     await new Promise((ok) => setTimeout(ok, 2000));
   }
-  msg.textContent = 'The payment is taking longer than usual to show here. Your card was not charged twice. Message me if this does not update in a few minutes.';
+  fail('The payment is taking longer than usual to show. Your card was not charged twice.');
 })();
 </script>
-
-  <!-- Cloudflare Web Analytics. Cookieless, so no consent banner. The CSP in /_headers must allow static.cloudflareinsights.com and cloudflareinsights.com or this is blocked silently. -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b4f0c82f4b4447798717e8cefda1dc07"}'></script>
 </body>
 </html>

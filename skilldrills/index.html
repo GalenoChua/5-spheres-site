@@ -35,7 +35,193 @@
      more is, and lets someone skip straight to it — most people arriving here
      want the dates, not the argument. The chevron carries the same signal for
      anyone scanning rather than reading. */
-  /* This is a <nav>
+  /* This is a <nav>, and styles.css styles the element itself — the site header
+     is sticky with a border-bottom and a blur. Left alone, the jump row picked
+     all of that up: a rule stretching the width of the page, and a second
+     sticky bar. Kept as a nav for the landmark, with those four reset. */
+  .jump { position: static; background: none; backdrop-filter: none; border-bottom: 0;
+          display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 30px; }
+  .jump a { font-size: .92rem; font-weight: 600; color: var(--ink); text-decoration: none;
+            border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .jump a:hover { color: var(--ember); border-bottom-color: var(--ember); }
+  .chev { width: 13px; height: 13px; border-right: 2px solid var(--ember);
+          border-bottom: 2px solid var(--ember); transform: rotate(45deg);
+          margin-right: 2px; animation: nudge 2.1s ease-in-out infinite; }
+  @keyframes nudge {
+    0%, 62%, 100% { transform: rotate(45deg) translate(0, 0); }
+    78%           { transform: rotate(45deg) translate(3px, 3px); }
+  }
+  /* Motion is decoration here, so it goes away for anyone who has asked it to. */
+  @media (prefers-reduced-motion: reduce) { .chev { animation: none; } }
+
+  /* Anchored sections need to clear the sticky nav when jumped to. */
+  #next-up, #how, #queue, #blank { scroll-margin-top: 76px; }
+
+  /* The schedule sits directly under the hero. It is what someone came for;
+     the explainer below is for the people who still need convincing. */
+  .next-up { background: var(--paper-warm); padding: 38px 0 52px; }
+  .next-up h2 { font-size: 1.5rem; }
+
+  /* ── how a drill works ──
+     On ink, because on paper it ran straight out of the hero with nothing to
+     say a new section had started — the eye read it as more hero. The site
+     already uses a dark band this way on the homepage. ── */
+  .how { background: var(--ink); color: rgba(250, 246, 239, .82); padding: 66px 0 72px; }
+  .how .label { color: var(--ember-soft); }
+  .how h2 { color: var(--paper); }
+  .how .prose p { color: rgba(250, 246, 239, .82); font-size: 1.08rem; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px; }
+  .step .n {
+    font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 700; color: var(--ember-soft);
+    border-bottom: 1px solid rgba(250, 246, 239, .22); padding-bottom: 8px; margin-bottom: 12px;
+  }
+  .step h3 { font-family: 'Fraunces', serif; color: var(--paper); font-size: 1.12rem; margin-bottom: 7px; }
+  .step p { font-size: .97rem; color: rgba(250, 246, 239, .82); }
+  .step .cost { display: inline-block; margin-top: 12px; font-size: .85rem; font-weight: 600;
+                color: var(--paper); background: rgba(250, 246, 239, .13);
+                padding: 3px 11px; border-radius: 99px; }
+  /* 02 and 03 are one piece of work, not two products: the practice is what
+     supervision supervises. Tying them visually stops 03 reading as an upsell
+     that could be bought instead of 02. */
+  .step.paired .n { border-bottom-color: var(--ember); }
+  .step .dep { font-family: 'Source Sans 3', sans-serif; font-size: .8rem; font-weight: 600;
+               color: rgba(250, 246, 239, .6); letter-spacing: 0; }
+
+  /* booked: decided, so it looks decided */
+  .booked { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .dcard {
+    border: 1.5px solid var(--ink); border-radius: 14px; padding: 19px 21px;
+    display: flex; gap: 16px; align-items: flex-start; position: relative; background: var(--paper);
+  }
+  .dcard .when { flex: 0 0 60px; text-align: center; border-right: 1px solid var(--line); padding-right: 14px; }
+  .dcard .when .d { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.85rem; color: var(--ink); line-height: .95; }
+  .dcard .when .m { font-size: .7rem; font-weight: 700; letter-spacing: .14em; color: var(--muted); margin-top: 4px; }
+  .dcard h3 { font-family: 'Fraunces', serif; color: var(--ink); font-size: 1.06rem; margin-bottom: 3px; }
+  .dcard .meta { font-size: .89rem; color: var(--muted); }
+  .dcard .book { display: inline-block; margin-top: 11px; font-size: .88rem; font-weight: 600;
+                 text-decoration: none; color: var(--ember); }
+  .dcard .book:hover { color: var(--ink); }
+  .dcard .tagp { position: absolute; top: 15px; right: 17px; font-size: .84rem; font-weight: 600; color: var(--muted); }
+  .dcard .tagp.free { color: var(--paper); background: var(--ink); padding: 2px 10px; border-radius: 99px; }
+
+  /* ── the board ──
+     The pin, the tilt and the curl shadows all live on .pinned. The paper itself
+     is never transformed: a transform creates a stacking context, and a shadow
+     on the painted element cannot then sit behind that element's background —
+     it draws across the front of the note instead. ── */
+  .board { display: flex; flex-wrap: wrap; gap: 30px 24px; padding-top: 10px; }
+  .pinned { position: relative; width: 214px; transition: transform .18s ease; }
+  .pinned:nth-child(4n+1) { transform: rotate(-1.6deg); }
+  .pinned:nth-child(4n+2) { transform: rotate(1.1deg); }
+  .pinned:nth-child(4n+3) { transform: rotate(-.6deg); }
+  .pinned:nth-child(4n)   { transform: rotate(1.7deg); }
+  .pinned:hover { transform: rotate(0) translateY(-4px); }
+
+  /* the lift: the paper bows away from the wall at both bottom corners */
+  .pinned::before, .pinned::after {
+    content: ''; position: absolute; bottom: 7px; height: 22px; width: 46%;
+    box-shadow: 0 15px 12px rgba(29, 42, 82, .30);
+  }
+  .pinned::before { left: 5px; transform: skew(-9deg) rotate(-3.2deg); }
+  .pinned::after  { right: 5px; transform: skew(9deg) rotate(3.2deg); }
+
+  .sticky {
+    position: relative; min-height: 158px; padding: 26px 17px 13px;
+    background: linear-gradient(#f8f1e0 0%, #f5ecd8 72%, #efe3c9 100%);
+    display: flex; flex-direction: column;
+    /* square at the top where the pin holds it, bowed along the bottom edge */
+    border-radius: 2px 2px 18px 18px / 2px 2px 8px 8px;
+    box-shadow: 0 1px 2px rgba(29, 42, 82, .16);
+  }
+  .pinned:nth-child(3n) .sticky { background: linear-gradient(#f6eeda 0%, #f2e8d1 72%, #ece0c4 100%); }
+
+  /* the thumbtack */
+  .pin { position: absolute; top: -8px; left: 50%; margin-left: -9px; width: 18px; height: 18px;
+         border-radius: 50%; z-index: 2;
+         background: radial-gradient(circle at 34% 30%, #f4a85a 0%, #e8862e 42%, #b45f14 100%);
+         box-shadow: 0 3px 4px rgba(29, 42, 82, .34), inset 0 -1px 2px rgba(0, 0, 0, .22); }
+  .pin::after { content: ''; position: absolute; top: 3.5px; left: 4.5px; width: 5.5px; height: 4px;
+                border-radius: 50%; background: rgba(255, 255, 255, .62); }
+  .pinned:nth-child(even) .pin { background: radial-gradient(circle at 34% 30%, #7fa9c4 0%, #3f6f92 42%, #24465e 100%); }
+
+  /* the folded bottom corner */
+  .fold { position: absolute; bottom: 0; right: 0; width: 26px; height: 26px;
+          border-radius: 0 0 4px 0;
+          background: linear-gradient(135deg, transparent 0 50%, rgba(29, 42, 82, .15) 50% 100%); }
+  .fold::after { content: ''; position: absolute; inset: 0;
+                 background: linear-gradient(315deg, var(--paper) 0 50%, transparent 50%); }
+
+  .sticky .t { font-family: 'Caveat', cursive; font-weight: 600; font-size: 1.42rem;
+               line-height: 1.1; color: var(--ink); }
+  .sticky .s { font-size: .82rem; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+  .sticky .foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center;
+                  justify-content: space-between; }
+  .want { font-family: inherit; font-size: .78rem; font-weight: 600; color: var(--ink);
+          background: rgba(29, 42, 82, .07); border: none; border-radius: 99px;
+          padding: 4px 11px; cursor: pointer; }
+  .want:hover { background: var(--ember); color: var(--paper); }
+  .tag { font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--s); }
+
+  /* blanks are paper too — pinned up empty, with the space for a drill ruled on them */
+  .pinned.blank .sticky { justify-content: flex-start; }
+  .pinned.blank .slot { border: 1.5px dashed rgba(29, 42, 82, .28); border-radius: 6px;
+                      padding: 13px 12px; text-align: center; margin-top: 4px; }
+  .pinned.blank .slot .plus { font-family: 'Caveat', cursive; font-size: 1.9rem; line-height: 1;
+                            color: var(--ember); }
+  .pinned.blank .slot .cap { font-size: .82rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .pinned.blank .rules { margin-top: 11px; }
+  .pinned.blank .rules i { display: block; height: 1px; background: rgba(29, 42, 82, .13); margin-bottom: 9px; }
+  .pinned.blank .rules i:nth-child(2) { width: 78%; }
+  .pinned.blank .rules i:nth-child(3) { width: 54%; }
+
+  /* the request form */
+  .request { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 32px; max-width: 760px; }
+  .request h3 { font-family: 'Fraunces', serif; color: var(--ink); font-size: 1.28rem; margin-bottom: 6px; }
+  .request > p { color: var(--muted); margin-bottom: 20px; max-width: 56ch; }
+  .rgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 20px; }
+  .rgrid label { display: block; font-size: .85rem; font-weight: 600; color: var(--ink); }
+  .rgrid .opt { font-weight: 400; color: var(--muted); }
+  .rgrid select, .rgrid input {
+    width: 100%; margin-top: 6px; padding: 11px 13px; font-size: .97rem; font-family: inherit;
+    border: 1.5px solid rgba(29, 42, 82, .25); border-radius: 10px; background: #fff; color: var(--text);
+  }
+  .rgrid select:focus, .rgrid input:focus { outline: 2px solid var(--ember); border-color: transparent; }
+  .request .btn { margin-top: 20px; }
+  .request .fineprint { font-size: .84rem; color: var(--muted); margin-top: 12px; text-align: left; }
+  /* Day and time choices as tick chips: 44px targets, the tick shows as a filled chip. */
+  .chips { border: 0; padding: 0; margin: 20px 0 0; }
+  .chips legend { font-size: .85rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; padding: 0; }
+  .chips legend .opt { font-weight: 400; color: var(--muted); }
+  .chips label { display: inline-flex; margin: 0 8px 8px 0; cursor: pointer; }
+  .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chips label span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); font-size: .92rem; color: var(--ink); transition: background .16s, border-color .16s, color .16s; }
+  .chips label:hover span { border-color: var(--ink); }
+  .chips input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .chips input:focus-visible + span { outline: 2px solid var(--ember); outline-offset: 2px; }
+  .req-count { font-size: .88rem; color: var(--muted); margin-top: 10px; min-height: 1.2em; }
+  .req-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px; }
+  .request .req-actions .btn { margin: 0; font-family: inherit; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .chips span { transition: none; } }
+  /* Netlify's honeypot: a real person never sees it, a bot fills it in. */
+  .hp { position: absolute; left: -9999px; }
+  .flash { background: var(--paper-warm); border-left: 3px solid var(--ember);
+           padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 18px; font-size: .95rem; }
+
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 30px; font-size: .8rem; color: var(--muted); }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .board-note { margin-top: 18px; font-size: .97rem; color: var(--muted); max-width: 64ch; }
+
+  @media (max-width: 560px) {
+    .board { gap: 26px 18px; justify-content: center; }
+    .pinned { width: 100%; max-width: 300px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
   <div class="wrap">
     <a class="mark" href="/">The 5 Spheres<span>.</span></a>
     <div class="nav-links">
@@ -113,14 +299,16 @@
            corrected on 7 October and this page was not, because check_event_facts.py
            only ever looked at the one page named in `page`. It now checks every page
            that states an event fact, this one included. -->
+      <!-- Public Speaking runs every month (G, 18 Dec 2026). The 2 December date had
+           passed and was still listed here as booked. The next date goes in
+           events/_events.json when G sets it; until then people reserve a place. -->
       <div class="dcard">
-        <div class="when"><div class="d">2</div><div class="m">DEC</div></div>
+        <div class="when"><div class="d" style="font-size:1rem">Every</div><div class="m">MONTH</div></div>
         <div>
           <h3>Public Speaking</h3>
-          <div class="meta">Wednesday 2 December, 18:00 ICT &middot; Google Meet &middot; 120 minutes &middot; holding a room</div>
-          <a class="book" href="/events/public-speaking/">Take a place &rarr;</a>
+          <div class="meta">Monthly &middot; Google Meet &middot; 120 minutes &middot; holding a room &middot; next date soon</div>
+          <a class="book" href="#request" data-topic="public-speaking">Reserve a place &rarr;</a>
         </div>
-        <span class="tagp">Pay what you like</span>
       </div>
       <!-- Tough Conversations replaces "Active Listening & The Unsaid", which had sat
            on this board with a date and no page behind it. No date yet: the brief is at
@@ -289,74 +477,101 @@
          site with no build step. Submissions land in the project's Forms tab.
          Deliberately not MailerLite: a vote should not make someone a
          subscriber, and these are two different consents. -->
+    <!-- Netlify picks this form up by parsing the deployed HTML, so every field is in
+         the markup even though the drill list is redrawn from /.netlify/functions/drills.
+         Two ways out (G, 18 Dec 2026, "we take the money up front"):
+           Reserve and pay  goes to /buy/ with the drill and the days, and pays now
+           Just tell me     submits this form, free, and G gets the preferences by email
+         Deliberately not MailerLite: a request should not make someone a subscriber. -->
     <div class="request" id="request">
-      <h3>Take a place, or push one up the board</h3>
-      <p>Tell me which drill you want. If it already has a date I'll send you the joining details;
-        if it doesn't, I'll let you know as soon as it does.</p>
+      <h3>Request a drill</h3>
+      <p>Choose the drill and when suits you. Reserve your place now, and the date goes on your pass when it is set.</p>
       <form name="drill-requests" method="POST" data-netlify="true"
-            netlify-honeypot="bot-field" action="/skilldrills/thanks/">
+            netlify-honeypot="bot-field" action="/skilldrills/thanks/" id="req">
         <input type="hidden" name="form-name" value="drill-requests">
+        <input type="hidden" name="pass" id="req-pass">
         <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
         <div class="rgrid">
           <label>Which drill
             <select name="drill" id="drill-select" required>
               <option value="">Choose one…</option>
-              <!-- The dated drills belong here too. "Take a place" on a booked
-                   drill scrolls to this form, and it would be absurd to arrive
-                   and find the thing you clicked is not in the list. -->
-              <optgroup label="Booked">
-                <option>Public Speaking, 2 December</option>
-                <option>Letting Someone Go, 12 January</option>
-              </optgroup>
-              <!-- A drill that has already run is not something to request a place on.
-                   This list had Public Speaking on 22 October and the Sensing Drill on
-                   17 September in it for weeks after both had happened. -->
-              <optgroup label="Already run, tell me if you want it again">
-                <option>The Sensing Drill &mdash; ran 17 September</option>
-                <option>Public Speaking &mdash; ran 22 October</option>
+              <optgroup label="Runs every month"><option value="public-speaking">Public Speaking</option></optgroup>
+              <optgroup label="Tough conversations">
+                <option value="letting-someone-go">Letting Someone Go</option>
+                <option value="giving-feedback">Giving Feedback</option>
+                <option value="relationship-design">Relationship Design</option>
               </optgroup>
               <optgroup label="The five spheres">
-                <option>The Sphere 1 Self-Audit</option>
-                <option>Your Cup</option>
-                <option>The Four Tenets of Compassion</option>
-                <option>Bodystorming</option>
-                <option>People Journey Mapping</option>
-                <option>Defensive Energy</option>
-                <option>The Pre-Mortem</option>
-                <option>The Silent Stakeholder</option>
-                <option>Cathedral Thinking</option>
+                <option value="sensing-drill">The Sensing Drill</option>
+                <option value="sphere-1-self-audit">The Sphere 1 Self-Audit</option>
+                <option value="your-cup">Your Cup</option>
+                <option value="four-tenets">The Four Tenets of Compassion</option>
+                <option value="bodystorming">Bodystorming</option>
+                <option value="people-journey-mapping">People Journey Mapping</option>
+                <option value="defensive-energy">Defensive Energy</option>
+                <option value="pre-mortem">The Pre-Mortem</option>
+                <option value="silent-stakeholder">The Silent Stakeholder</option>
+                <option value="cathedral-thinking">Cathedral Thinking</option>
               </optgroup>
               <optgroup label="Coaching craft">
-                <option>Giving Feedback</option>
-                <option>Relationship Design</option>
-                <option>Boundaries Around Behaviours</option>
-                <option>The Unsaid Protocol</option>
-                <option>Disagreeing Without Contempt</option>
+                <option value="boundaries-around-behaviours">Boundaries Around Behaviours</option>
+                <option value="unsaid-protocol">The Unsaid Protocol</option>
+                <option value="disagreeing-without-contempt">Disagreeing Without Contempt</option>
               </optgroup>
-              <optgroup label="Not on the board">
-                <option>Something else &mdash; I'll say below</option>
-              </optgroup>
+              <optgroup label="Not on the board"><option value="other">Something else, I'll say below</option></optgroup>
             </select>
           </label>
           <label>Where
-            <select name="where">
-              <option>Online, any time zone</option>
-              <option>Online, European hours</option>
-              <option>In person, Warsaw</option>
-              <option>In person, somewhere else</option>
+            <select name="where" id="req-where">
+              <option value="online">Online</option>
+              <option value="warsaw">In person, Warsaw</option>
             </select>
           </label>
-          <label>Your email
-            <input type="email" name="email" id="drill-email" required
-                   autocomplete="email" placeholder="you@example.com">
-          </label>
-          <label>Anything else <span class="opt">optional</span>
-            <input type="text" name="note" placeholder="A drill that's missing, a time that works…">
+          <label>Your time zone
+            <select name="timezone" id="req-tz">
+              <option value="Europe/Warsaw">Poland (Warsaw)</option>
+              <option value="Europe/London">UK and Ireland (London)</option>
+              <option value="Europe/Lisbon">Portugal (Lisbon)</option>
+              <option value="Europe/Berlin">Central Europe (Berlin, Paris)</option>
+              <option value="Europe/Kyiv">Eastern Europe (Kyiv, Athens)</option>
+              <option value="Asia/Dubai">Gulf (Dubai)</option>
+              <option value="Asia/Kolkata">India</option>
+              <option value="Asia/Phnom_Penh">Cambodia, Thailand, Vietnam</option>
+              <option value="Asia/Singapore">Singapore, Malaysia, Manila</option>
+              <option value="Asia/Hong_Kong">Hong Kong, China, Taiwan</option>
+              <option value="Asia/Tokyo">Japan, Korea</option>
+              <option value="Australia/Perth">Australia west (Perth)</option>
+              <option value="Australia/Sydney">Australia east (Sydney)</option>
+              <option value="Pacific/Auckland">New Zealand</option>
+              <option value="America/New_York">US/Canada east (New York)</option>
+              <option value="America/Chicago">US/Canada central (Chicago)</option>
+              <option value="America/Denver">US/Canada mountain (Denver)</option>
+              <option value="America/Los_Angeles">US/Canada west (Los Angeles)</option>
+              <option value="America/Sao_Paulo">Brazil (São Paulo)</option>
+              <option value="other">Somewhere else (say below)</option>
+            </select>
           </label>
         </div>
-        <button class="btn" type="submit">Send it</button>
-        <p class="fineprint">This puts you on the list for that one drill. It does not sign you
-          up to anything else.</p>
+        <p class="req-count" id="req-count" aria-live="polite"></p>
+        <fieldset class="chips"><legend>Days that suit you <span class="opt">tick any</span></legend>
+          <label><input type="checkbox" name="days" value="Mon"><span>Mon</span></label><label><input type="checkbox" name="days" value="Tue"><span>Tue</span></label><label><input type="checkbox" name="days" value="Wed"><span>Wed</span></label><label><input type="checkbox" name="days" value="Thu"><span>Thu</span></label><label><input type="checkbox" name="days" value="Fri"><span>Fri</span></label><label><input type="checkbox" name="days" value="Sat"><span>Sat</span></label><label><input type="checkbox" name="days" value="Sun"><span>Sun</span></label>
+        </fieldset>
+        <fieldset class="chips"><legend>Time of day <span class="opt">in your time zone</span></legend>
+          <label><input type="checkbox" name="times" value="Morning"><span>Morning</span></label><label><input type="checkbox" name="times" value="Lunchtime"><span>Lunchtime</span></label><label><input type="checkbox" name="times" value="Afternoon"><span>Afternoon</span></label><label><input type="checkbox" name="times" value="Evening"><span>Evening</span></label>
+        </fieldset>
+        <div class="rgrid">
+          <label>Your email
+            <input type="email" name="email" id="drill-email" required autocomplete="email" placeholder="you@example.com">
+          </label>
+          <label>Anything else <span class="opt">optional</span>
+            <input type="text" name="note" placeholder="A drill that's missing, a date that works">
+          </label>
+        </div>
+        <div class="req-actions">
+          <button class="btn" type="button" id="req-pay">Reserve and pay</button>
+          <button class="btn ghost" type="submit" id="req-free">Just tell me when it runs</button>
+        </div>
+        <p class="fineprint">Reserving pays for one place now, with a full refund any time before the date is set (<a href="/terms/">refunds and changes</a>). Telling me is free and puts you on the list for that one drill, nothing else.</p>
       </form>
     </div>
   </div>
@@ -394,30 +609,111 @@
 </footer>
 
 <script>
-  /* "I want this" fills the request form rather than firing a silent vote.
-     An anonymous tally tells me what people want but gives me no way to tell
-     them when it happens, which is the thing they actually asked for. The
-     form works on its own if this never runs. */
+  /* The request form. "I want this" on a card picks that drill and jumps here.
+     Reserve and pay sends the choices to /buy/, which takes the money up front
+     and puts the reservation on the pass. "Just tell me" is the plain Netlify
+     form, free. The form still submits if none of this runs. */
   (function () {
+    var form = document.getElementById('req');
     var select = document.getElementById('drill-select');
     var email = document.getElementById('drill-email');
     var target = document.getElementById('request');
-    if (!select || !target) return;
+    var count = document.getElementById('req-count');
+    if (!form || !select || !target) return;
+    var data = {};
+
+    /* Time zone is a plain choice on the form. We only preselect a guess from the
+       browser: the reader's own zone if it is on the list, or one with the same
+       clock right now (Warsaw for Berlin). If nothing matches it stays on the
+       first option and they pick. */
+    var tzSel = document.getElementById('req-tz');
+    try {
+      var mine = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      var off = function (z) { return new Date().toLocaleString('en-GB', { timeZone: z, hour: '2-digit', minute: '2-digit', day: 'numeric' }); };
+      var hit = null;
+      for (var i = 0; i < tzSel.options.length && !hit; i++) if (tzSel.options[i].value === mine) hit = tzSel.options[i];
+      for (var j = 0; j < tzSel.options.length && !hit && mine; j++) {
+        var v = tzSel.options[j].value;
+        if (v !== 'other' && off(v) === off(mine)) hit = tzSel.options[j];
+      }
+      if (hit) hit.selected = true;
+    } catch (e) {}
+
+    function pick(value) {
+      for (var i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === value) { select.selectedIndex = i; show(); return true; }
+      }
+      return false;
+    }
+    function pickByName(name) {
+      for (var i = 0; i < select.options.length; i++) {
+        if (select.options[i].text.trim() === name) { select.selectedIndex = i; show(); return; }
+      }
+    }
+    function go() {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      /* focus after the scroll settles, or the browser jumps the page again */
+      setTimeout(function () { select.focus({ preventScroll: true }); }, 500);
+    }
+
+    var q = new URLSearchParams(location.search);
+    if (q.get('pass')) document.getElementById('req-pass').value = q.get('pass').slice(0, 80);
+    if (q.get('topic')) pick(q.get('topic'));
 
     document.querySelectorAll('.want').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var card = btn.closest('.sticky');
         var title = card && card.querySelector('.t');
-        if (title) {
-          var wanted = title.textContent.trim();
-          for (var i = 0; i < select.options.length; i++) {
-            if (select.options[i].text.trim() === wanted) { select.selectedIndex = i; break; }
-          }
-        }
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        /* focus after the scroll settles, or the browser jumps the page again */
-        setTimeout(function () { if (email) email.focus({ preventScroll: true }); }, 500);
+        if (title) pickByName(title.textContent.trim());
+        go();
       });
+    });
+    document.querySelectorAll('a[data-topic]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        pick(a.getAttribute('data-topic'));
+        go();
+      });
+    });
+
+    /* How many have reserved, and the next date if one is set. */
+    function fmt(iso) {
+      try {
+        return new Date(iso).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      } catch (e) { return ''; }
+    }
+    function show() {
+      var t = data[select.value];
+      if (!count) return;
+      if (!t) { count.textContent = ''; return; }
+      var bits = [];
+      if (t.next && t.next.startsUtc) bits.push('Next: ' + fmt(t.next.startsUtc));
+      if (t.minPlaces) bits.push(t.reserved + ' of ' + t.minPlaces + ' places reserved');
+      else if (t.reserved) bits.push(t.reserved + ' reserved');
+      count.textContent = bits.join(' · ');
+    }
+    select.addEventListener('change', show);
+    fetch('/.netlify/functions/drills').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.groups) return;
+      j.groups.forEach(function (g) { (g.topics || []).forEach(function (t) { data[t.id] = t; }); });
+      show();
+    }).catch(function () {});
+
+    function ticked(name) {
+      return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (i) { return i.value; }).join(',');
+    }
+    document.getElementById('req-pay').addEventListener('click', function () {
+      if (!select.value || select.value === 'other') {
+        select.setCustomValidity(select.value === 'other' ? 'Reserving needs a drill from the list.' : 'Choose a drill.');
+        select.reportValidity();
+        select.addEventListener('change', function clear() { select.setCustomValidity(''); select.removeEventListener('change', clear); });
+        return;
+      }
+      var p = new URLSearchParams({
+        p: 'drill_single', reserve: select.value, days: ticked('days'), times: ticked('times'),
+        tz: tzSel.value === 'other' ? '' : tzSel.value, where: document.getElementById('req-where').value, from: 'request'
+      });
+      location.href = '/buy/?' + p.toString();
     });
   })();
 </script>

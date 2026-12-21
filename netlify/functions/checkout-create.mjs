@@ -1,6 +1,11 @@
 /* Start a card payment: work out the VAT, open a Stripe Checkout page, keep a record.
  *
- * POST { product, name, email, country, business, company, vatNumber, giftValueCents }
+ * POST { product, name, email, country, business, company, vatNumber, giftValueCents,
+ *        reserve, addGift, from }
+ *   reserve    { topic, days, times, tz, where }: a drill paid for now, run when it has
+ *              its places (G 18 Dec: "we take the money up front"). drill_single only.
+ *   addGift    true: add one gift drill pass (EUR 50, a voucher) to a one-off purchase.
+ *   from       which offer the buyer came from, for the counts. Never shown, never priced.
  *   product    a key of PRODUCTS or GIFTS in _catalog.mjs
  *   country    ISO 3166 two-letter code (GR for Greece, not EL)
  * Answers { url } to send the buyer to, or { error } with a sentence a buyer can read.
@@ -12,6 +17,9 @@
 import { PRODUCTS, GIFTS, GIFT_VALUES_CENTS, CURRENCY, priceOf } from './_catalog.mjs';
 import { EU, amounts } from './_vat.mjs';
 import { json, newToken, newCode, putPass, stripeKey, stripe, checkVat, VOUCHER_LABEL } from './_shop.mjs';
+import { TOPICS, cleanPrefs } from './_topics.mjs';
+import { count } from './_stats.mjs';
+import { mailOn } from './_mail.mjs';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -25,6 +33,8 @@ function catalog() {
     products: list(PRODUCTS).filter((p) => p.priceCents != null),
     gifts: list(GIFTS).filter((g) => g.id === 'gift_value' || g.priceCents != null),
     giftValuesCents: GIFT_VALUES_CENTS,
+    /* The buy page promises an email only when one will actually go. */
+    emails: mailOn() === null,
   };
 }
 
@@ -97,11 +107,27 @@ async function handle(request) {
       detail: a.blocked,
     });
 
+  /* A reservation names a drill from the list; preferences are kept for G. */
+  let reserve = null;
+  if (b.reserve) {
+    if (id !== 'drill_single') return json(400, { error: 'Only a skill drill can be reserved.' });
+    const pr = cleanPrefs(b.reserve);
+    if (!pr.topic) return json(400, { error: 'Please choose which drill you want.' });
+    reserve = { ...pr, name: TOPICS[pr.topic].name };
+  }
+
+  /* The gift add-on: one gift drill pass, on a one-off purchase only. It is a voucher,
+     so it carries no VAT now, exactly like buying it on its own. */
+  const addon = b.addGift === true && !gift && !product.recurring
+    ? { product: 'gift_drill', priceCents: priceOf('gift_drill'), voucherCode: newCode() } : null;
+
+  const from = String(b.from || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 30) || null;
+
   const token = newToken();
   const origin = new URL(request.url).origin;
   const recurring = !gift && product.recurring === 'month';
   const itemName = gift ? gift.name : product.name;
-  const meta = { token, product: id, treatment: a.treatment };
+  const meta = { token, product: id, treatment: a.treatment, ...(reserve ? { reserve: reserve.topic } : {}), ...(addon ? { addon: 'gift_drill' } : {}) };
   /* A gift's code is made now, not at payment, so the confirmation Stripe sends can name
      it beside TaxSafe's wording. It works only once the webhook says the money arrived. */
   const voucherCode = gift ? newCode() : null;
@@ -123,10 +149,12 @@ async function handle(request) {
         price_data: {
           currency: CURRENCY,
           unit_amount: a.gross,
-          product_data: { name: itemName, ...(giftLine ? { description: giftLine } : {}) },
+          product_data: { name: reserve ? `${itemName}: ${reserve.name}, reserved` : itemName, ...(giftLine ? { description: giftLine } : {}) },
           ...(recurring ? { recurring: { interval: 'month' } } : {}),
         },
       },
+      ...(addon ? { 1: { quantity: 1, price_data: { currency: CURRENCY, unit_amount: addon.priceCents,
+        product_data: { name: GIFTS.gift_drill.name, description: `${VOUCHER_LABEL}. Code ${addon.voucherCode}.` } } } } : {}),
     },
     ...(recurring ? { subscription_data: { metadata: meta } }
       : { payment_intent_data: { metadata: meta, ...(giftLine ? { description: giftLine } : {}) } }),
@@ -153,8 +181,12 @@ async function handle(request) {
     stripe: { session: session.id },
     invoices: [],
     ...(voucherCode ? { voucherCode } : {}),
+    ...(reserve ? { reserve } : {}),
+    ...(addon ? { addon } : {}),
+    ...(from ? { from } : {}),
     createdAt: new Date().toISOString(),
   });
+  await count('checkout_started', { product: id, from, reserve: reserve?.topic, addon: addon ? 'gift_drill' : null });
   return json(200, { url: session.url });
 }
 

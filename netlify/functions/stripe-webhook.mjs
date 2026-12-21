@@ -4,6 +4,7 @@
  *   checkout.session.completed                one-off purchase paid, or subscription started
  *   checkout.session.async_payment_succeeded  a slower payment method finished paying
  *   invoice.paid                              each paid month of coaching (first included)
+ *   customer.subscription.updated             a monthly place set to stop at period end
  *   customer.subscription.deleted             a monthly place ended
  *
  * Every event is signature-checked against STRIPE_WEBHOOK_SECRET and acted on once.
@@ -14,6 +15,22 @@ import { invoicePayload, createInvoice } from './_fakturownia.mjs';
 import {
   json, getPass, putPass, putVoucher, newCode, addCredits, store, tellG, stripeSignatureOk, VOUCHER_LABEL,
 } from './_shop.mjs';
+import { sendMail, logMail } from './_mail.mjs';
+import { count } from './_stats.mjs';
+
+/* The pass link email, once per pass (G, 18 Dec: the link is the only way back). */
+async function mailPass(pass, origin) {
+  if ((pass.emails || []).some((e) => e.kind === 'pass')) return null;
+  const res = await sendMail('pass', pass.buyer.email, { pass, link: `${origin}/my-pass/?t=${pass.token}` });
+  logMail(pass, res);
+  return res.sent ? 'Pass link emailed to them.' : `Pass link NOT emailed: ${res.skipped || res.error}.`;
+}
+
+/* A gift voucher, for a gift pass or the gift add-on. */
+const voucherRecord = (code, cents, suggests, token, paidAt, payment) => ({
+  code, status: 'active', label: VOUCHER_LABEL, issuedAt: paidAt, currency: 'EUR', payment,
+  valueCents: cents, balanceCents: cents, suggests, boughtBy: token, redemptions: [], createdAt: paidAt,
+});
 
 /* Stripe's billing address, kept on the pass for the invoice. The country the buyer chose
    on our form set the VAT; if Stripe's billing country differs, the VAT evidence conflicts
@@ -65,8 +82,9 @@ async function paidOnce(s, origin) {
   if (!pass) return 'unknown token';
   if (pass.status !== 'pending') return 'already active';
   const lines = [];
-  if (s.amount_total !== pass.sale.a.gross)
-    lines.push(`WARNING: Stripe charged ${eur(s.amount_total)} but the record expected ${eur(pass.sale.a.gross)}.`);
+  const expected = pass.sale.a.gross + (pass.addon?.priceCents || 0);
+  if (s.amount_total !== expected)
+    lines.push(`WARNING: Stripe charged ${eur(s.amount_total)} but the record expected ${eur(expected)}.`);
 
   pass.status = 'active';
   pass.paidAt = new Date().toISOString();
@@ -75,27 +93,27 @@ async function paidOnce(s, origin) {
 
   if (pass.kind === 'gift') {
     const code = pass.voucherCode || newCode();
-    await putVoucher({
-      code,
-      status: 'active',
-      label: VOUCHER_LABEL,
-      issuedAt: pass.paidAt,
-      currency: 'EUR',
-      payment: s.payment_intent || s.id,
-      valueCents: pass.sale.priceCents,
-      balanceCents: pass.sale.priceCents,
-      suggests: GIFTS[pass.product].suggests,
-      boughtBy: pass.token,
-      redemptions: [],
-      createdAt: pass.paidAt,
-    });
+    await putVoucher(voucherRecord(code, pass.sale.priceCents, GIFTS[pass.product].suggests, pass.token, pass.paidAt, s.payment_intent || s.id));
     pass.voucher = code;
     lines.push(`Gift code ${code}, worth ${eur(pass.sale.priceCents)}. ${VOUCHER_LABEL}, so no invoice. VAT is due when it is first used for a confirmed booking.`);
   } else {
     addCredits(pass, PRODUCTS[pass.product].credits, `Bought: ${pass.itemName}`);
     lines.push(invoiceLine(await invoiceFor(pass, s.payment_intent || s.id, s.created, pass.sale.a)));
   }
+  if (pass.addon) {
+    await putVoucher(voucherRecord(pass.addon.voucherCode, pass.addon.priceCents, 'drill_single', pass.token, pass.paidAt, s.payment_intent || s.id));
+    pass.addonVoucher = pass.addon.voucherCode;
+    lines.push(`Plus a gift drill pass, code ${pass.addon.voucherCode}, ${eur(pass.addon.priceCents)}. ${VOUCHER_LABEL}, so no invoice for that part.`);
+  }
+  if (pass.reserve) {
+    await store().set(`reserve/${pass.reserve.topic}/${pass.token}`, pass.paidAt);
+    const r = pass.reserve;
+    lines.push(`RESERVED: ${r.name}. Days: ${r.days.join(', ') || 'any'}. Times: ${r.times.join(', ') || 'any'}. Zone: ${r.tz || 'not given'}. ${r.where === 'warsaw' ? 'In person, Warsaw.' : 'Online.'}`);
+  }
+  const m = await mailPass(pass, origin);
+  if (m) lines.push(m);
   await putPass(pass);
+  await count('paid', { product: pass.product, from: pass.from, reserve: pass.reserve?.topic, addon: pass.addon ? 'gift_drill' : null });
   await tellG(origin, {
     subject: `Paid: ${pass.itemName}, ${eur(s.amount_total)}`,
     name: pass.buyer.name,
@@ -118,6 +136,8 @@ async function paidMonth(inv, origin) {
   keepAddress(pass, inv.customer_address, inv.customer_name, warn);
   const period = inv.lines?.data?.[0]?.period;
   const label = period ? `${day(period.start)} to ${day(period.end)}` : day(inv.created);
+  if (period?.end) pass.renewsAt = new Date(period.end * 1000).toISOString();
+  if (inv.customer) pass.stripe.customer = inv.customer;
   addCredits(pass, PRODUCTS[pass.product].credits, `Coaching month ${label}`);
   const paidUnix = inv.status_transitions?.paid_at || inv.created;
   const r = await invoiceFor(pass, inv.id, paidUnix, pass.sale.a);
@@ -150,8 +170,11 @@ async function handle(request) {
       const pass = await getPass(o.client_reference_id);
       if (pass) {
         pass.stripe.subscription = o.subscription;
+        pass.stripe.customer = o.customer || pass.stripe.customer || null;
         if (pass.status === 'pending') pass.status = 'active';
+        await mailPass(pass, origin);
         await putPass(pass);
+        await count('paid', { product: pass.product, from: pass.from });
         result = 'subscription recorded';
       }
     } else if (o.payment_status === 'paid') {
@@ -159,6 +182,16 @@ async function handle(request) {
     } else result = 'not paid yet';
   } else if (event.type === 'invoice.paid') {
     result = await paidMonth(o, origin);
+  } else if (event.type === 'customer.subscription.updated') {
+    const pass = await getPass(o.metadata?.token);
+    if (pass) {
+      pass.endsAt = o.cancel_at_period_end && o.current_period_end ? new Date(o.current_period_end * 1000).toISOString()
+        : o.cancel_at ? new Date(o.cancel_at * 1000).toISOString() : null;
+      await putPass(pass);
+      if (pass.endsAt) await tellG(origin, { subject: 'Coaching month set to stop', name: pass.buyer.name, email: pass.buyer.email,
+        detail: `Last day: ${pass.endsAt.slice(0, 10)}. Pass: ${origin}/my-pass/?t=${pass.token}` });
+      result = pass.endsAt ? 'stopping' : 'continuing';
+    }
   } else if (event.type === 'customer.subscription.deleted') {
     const pass = await getPass(o.metadata?.token);
     if (pass) {
