@@ -639,8 +639,7 @@
     if(c.cap) li+='<li><b>'+esc(stripPy(t.cap))+':</b> '+esc(c.cap[lang])+(lang==="zh"&&pyOn?' <small>'+esc(c.cap.py)+'</small>':'')+'</li>';
     li+='<li><b>'+esc(stripPy(t.cont))+':</b> '+esc(stripPy(t.conts[c.cont]))+'</li>';
     (c.tv||[]).forEach(function(it){ li+='<li>'+esc(stripPy(tvFact(it, lang)))+'</li>'; });
-    /* Three facts is enough to say back. Population and height only fill in where there is nothing else. */
-    if(!(c.tv && c.tv.length)) factsFor(c, lang).forEach(function(f){ li+='<li>'+esc(stripPy(f))+'</li>'; });
+    factsFor(c, lang).forEach(function(f){ li+='<li>'+esc(stripPy(f))+'</li>'; });
     $("geo-afacts").innerHTML=li;
     $("geo-namesin").textContent=stripPy(t.namesIn);
     var nl="";
