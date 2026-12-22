@@ -17,6 +17,8 @@ import { TRIVIA } from './trivia.mjs';
 const LANGS = ['en', 'pl', 'zh', 'id', 'fr'];
 const OUT = new URL('../../tools-for-parents/countries/data.js', import.meta.url);
 const json = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
+// Photos for the foods and animals: Wikimedia Commons, credited on each one. See trivia-src/README.md.
+const PICS = json('./trivia-images.json');
 const WANT = [...UN193, ...OBSERVERS];
 if (new Set(WANT).size !== 195) throw new Error('expected 195 countries, got ' + new Set(WANT).size);
 
@@ -211,7 +213,7 @@ for (const iso of WANT) {
   out.push({
     iso, name, cap: capitalOf(iso), cont: continentOf(iso), states: STATES[iso] ? { ...STATES[iso], zhpy: sentencePy(STATES[iso].zh) } : null,
     area: f.area >= 10 ? Math.round(f.area) : f.area || null, pop: Math.round(f.pop) || null, hp: Math.round(f.hp) || null,
-    tv: (TRIVIA[iso] || []).map((t) => ({ ...t, zhpy: /[\u4e00-\u9fff]/.test(t.zh) ? sentencePy(t.zh) : '' })),
+    tv: (TRIVIA[iso] || []).map((t) => { const pic = t.k !== 'sport' && PICS[decodeURIComponent(t.src.split('/wiki/')[1])]; return { ...t, zhpy: /[\u4e00-\u9fff]/.test(t.zh) ? sentencePy(t.zh) : '', ...(pic ? { img: pic } : {}) }; }),
     rec: recs, d: s && s.d, dot: s && world(s.centre).map((x) => +x.toFixed(1)),
   });
 }
