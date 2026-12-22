@@ -9,9 +9,9 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-<meta name="description" content="A free geography game for children. Name all 195 countries from their shape, find the capitals, and learn a fact about each one, in five languages with pinyin you can switch off.">
+<meta name="description" content="A free geography game for children. Name all 195 countries from their shape and flag, find the capitals, and guess their favourite foods, animals and sports, in five languages with pinyin you can switch off.">
 <meta property="og:title" content="Countries of the World | The 5 Spheres of Empathy">
-<meta property="og:description" content="A free geography game for children. Name all 195 countries from their shape, find the capitals, and learn a fact about each one, in five languages with pinyin you can switch off.">
+<meta property="og:description" content="A free geography game for children. Name all 195 countries from their shape and flag, find the capitals, and guess their favourite foods, animals and sports, in five languages with pinyin you can switch off.">
 <meta property="og:image" content="https://5spheresofempathy.com/og.png">
 <meta property="og:url" content="https://5spheresofempathy.com/tools-for-parents/countries/">
 <meta property="og:type" content="website">
@@ -74,6 +74,11 @@
   .geo-sub { font-size: .95rem; color: var(--geo-muted); text-align: center; margin: 0 0 10px; }
   .geo-shapewrap { display: flex; justify-content: center; margin: 4px 0 6px; }
   .geo-shapewrap svg { width: min(70vw, 280px); height: min(70vw, 280px); display: block; }
+  .geo-flagwrap { display: flex; justify-content: center; margin: 4px 0 10px; }
+  .geo-flagwrap img { width: min(70vw, 280px); height: auto; aspect-ratio: 4 / 3; display: block; border-radius: 6px; box-shadow: 0 0 0 1px rgba(29,42,77,.18); background: #fff; }
+  .geo-shapewrap[hidden], .geo-flagwrap[hidden] { display: none; }
+  .geo-aflag { width: 32px; height: 24px; vertical-align: -3px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(29,42,77,.18); }
+  .geo-cardflag { display: block; width: 96px; height: 72px; margin: 0 auto 10px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(29,42,77,.18); }
   .geo-mapwrap { display: flex; justify-content: center; margin: 4px 0 8px; }
   .geo-mapwrap svg { width: min(100%, 360px); height: auto; display: block; }
   .geo-mapwrap[hidden] { display: none; }
@@ -210,7 +215,7 @@
   <div class="wrap-narrow">
     <div class="kicker"><a href="/tools-for-parents/" style="color:inherit">Tools for Parents</a></div>
     <h1>Countries of the World</h1>
-    <p>Name a country from its shape, then find its capital. 195 countries, in five languages.</p>
+    <p>Name a country from its shape or its flag, find its capital, and guess its favourite food. 195 countries, in five languages.</p>
   </div>
 </header>
 
@@ -233,6 +238,8 @@
       <button type="button" data-geo-level="2" aria-pressed="false"><span class="geo-lv"></span><span class="geo-n"></span></button>
       <button type="button" data-geo-level="3" aria-pressed="false"><span class="geo-lv"></span><span class="geo-n"></span></button>
       <button type="button" data-geo-level="4" aria-pressed="false"><span class="geo-lv"></span><span class="geo-n"></span></button>
+      <button type="button" data-geo-level="5" aria-pressed="false"><span class="geo-lv"></span><span class="geo-n"></span></button>
+      <button type="button" data-geo-level="6" aria-pressed="false"><span class="geo-lv"></span><span class="geo-n"></span></button>
     </div>
     <div class="geo-conts" id="geo-conts" role="group" aria-label="Continent"></div>
 
@@ -240,7 +247,8 @@
       <p class="geo-prompt" id="geo-prompt"></p>
       <p class="geo-sub" id="geo-sub"></p>
 
-      <div class="geo-shapewrap">
+      <div class="geo-flagwrap" id="geo-flagwrap" hidden><img id="geo-flag" alt="" width="240" height="180"></div>
+      <div class="geo-shapewrap" id="geo-shapewrap">
         <svg id="geo-shape" viewBox="0 0 300 300" role="img" aria-label="The shape of a country">
           <path id="geo-shapepath" fill="var(--geo-shape)" fill-rule="evenodd" stroke="var(--geo-ink)" stroke-width="1.2" stroke-linejoin="round"/>
         </svg>
@@ -308,6 +316,7 @@
     <p>No accounts, adverts or trackers. The game remembers your settings in this browser and nowhere else.</p>
     <p>The 195 are the 193 UN members, plus Palestine and Vatican City. Every shape is drawn the same size, and the small map shows how big each country really is.</p>
     <p>Israel and Palestine have no capital question, because where their capitals are is disputed.</p>
+    <p>The food, animal and sport facts come from Wikipedia&rsquo;s lists, linked on each card. Most national dishes are not official, so the game calls them favourites.</p>
     <p>How did it go? The <a href="/tools-for-parents/#feedback">feedback form</a> is anonymous.</p>
     <p><a href="/tools-for-parents/">Back to Tools for Parents</a></p>
   </div>
@@ -341,9 +350,13 @@
 
   var T = {
     en:{ title:"Countries of the World",
-      levels:[["Warm-up","big countries, 2 choices"],["Shapes","every country"],["Capitals","find the capital"],["Tricky","same continent"]],
+      levels:[["Warm-up","big countries, 2 choices"],["Shapes","every country"],["Capitals","find the capital"],["Tricky","same continent"],["Flags","which flag?"],["Food and more","food, animals, sport"]],
       qshape:"Which country is this?", qcap:function(n){return "What is the capital of "+n+"?";},
-      sub:["The dot on the map shows where it is.","Every shape is drawn the same size, big country or small.","The capital is the city where the government works.","All the answers are on the same continent."],
+      sub:["The dot on the map shows where it is.","Every shape is drawn the same size, big country or small.","The capital is the city where the government works.","All the answers are on the same continent.","Look at the colours and the shapes on it.","Every country has its favourites. Which one is it?"],
+      
+      qflag:"Which country has this flag?",
+      tvq:function(it,x){ return it.k==="dish" ? "Where is "+x+" a favourite food?" : it.k==="animal" ? "Which country has the "+x+" as its national "+(it.bird?"bird":"animal")+"?" : it.off ? "In which country is "+x+" the official national sport?" : "Where is "+x+" often called the national sport?"; },
+      tvf:function(it,x){ return it.k==="dish" ? "A favourite food here is "+x+"." : it.k==="animal" ? "The national "+(it.bird?"bird":"animal")+" here is the "+x+"." : cap(x)+(it.off ? " is the official national sport here." : " is often called the national sport here."); },
       next:"Next country", reveal:"Show answer",
       good:["Yes! Well done.","That's right!","Perfect.","Spot on!"],
       try:["Not quite, try again.","Close! Have another go.","Look at the shape again."],
@@ -357,9 +370,13 @@
       know:"Did you know?", tip:"Tap the card to flip it", source:"Where this comes from",
       note:"Made for working through together. Say each name out loud, then try it in another language." },
     pl:{ title:"Kraje świata",
-      levels:[["Rozgrzewka","duże kraje, 2 odpowiedzi"],["Kształty","wszystkie kraje"],["Stolice","znajdź stolicę"],["Wyzwanie","ten sam kontynent"]],
+      levels:[["Rozgrzewka","duże kraje, 2 odpowiedzi"],["Kształty","wszystkie kraje"],["Stolice","znajdź stolicę"],["Wyzwanie","ten sam kontynent"],["Flagi","czyja to flaga?"],["Ciekawostki","jedzenie, zwierzęta, sport"]],
       qshape:"Jaki to kraj?", qcap:function(n){return "Jaka jest stolica kraju "+n+"?";},
-      sub:["Kropka na mapie pokazuje, gdzie leży.","Każdy kształt jest tej samej wielkości, czy kraj jest duży, czy mały.","Stolica to miasto, w którym pracuje rząd.","Wszystkie odpowiedzi są z tego samego kontynentu."],
+      sub:["Kropka na mapie pokazuje, gdzie leży.","Każdy kształt jest tej samej wielkości, czy kraj jest duży, czy mały.","Stolica to miasto, w którym pracuje rząd.","Wszystkie odpowiedzi są z tego samego kontynentu.","Przyjrzyj się kolorom i kształtom.","Każdy kraj ma coś swojego. Który to?"],
+      
+      qflag:"Czyja to flaga?",
+      tvq:function(it,x){ return it.k==="dish" ? "Gdzie ulubionym daniem jest "+x+"?" : it.k==="animal" ? "Którego kraju "+(it.bird?"ptakiem":"zwierzęciem")+" narodowym jest "+x+"?" : it.off ? "W którym kraju oficjalnym sportem narodowym jest "+x+"?" : "W którym kraju "+x+" to sport narodowy?"; },
+      tvf:function(it,x){ return it.k==="dish" ? "Ulubione danie tutaj: "+x+"." : it.k==="animal" ? (it.bird?"Ptak":"Zwierzę")+" narodowy"+(it.bird?"":"e")+": "+x+"." : (it.off ? "Oficjalny sport narodowy: " : "Często nazywany sportem narodowym: ")+x+"."; },
       next:"Następny kraj", reveal:"Pokaż odpowiedź",
       good:["Tak! Brawo.","Dobrze!","Świetnie.","Zgadza się!"],
       try:["Nie do końca, spróbuj jeszcze raz.","Blisko! Spróbuj ponownie.","Popatrz jeszcze raz na kształt."],
@@ -373,9 +390,13 @@
       know:"Ciekawostka", tip:"Dotknij kartę, aby ją odwrócić", source:"Skąd to wiemy",
       note:"Do wspólnej nauki. Powiedz każdą nazwę na głos, a potem spróbuj w innym języku." },
     zh:{ title:"世界上的国家 (shìjiè shàng de guójiā)",
-      levels:[["热身 (rèshēn)","大国，两个选项 (dà guó, liǎng gè xuǎnxiàng)"],["形状 (xíngzhuàng)","所有国家 (suǒyǒu guójiā)"],["首都 (shǒudū)","找首都 (zhǎo shǒudū)"],["挑战 (tiǎozhàn)","同一个大洲 (tóng yí gè dàzhōu)"]],
+      levels:[["热身 (rèshēn)","大国，两个选项 (dà guó, liǎng gè xuǎnxiàng)"],["形状 (xíngzhuàng)","所有国家 (suǒyǒu guójiā)"],["首都 (shǒudū)","找首都 (zhǎo shǒudū)"],["挑战 (tiǎozhàn)","同一个大洲 (tóng yí gè dàzhōu)"],["国旗 (guóqí)","哪国的国旗 (nǎ guó de guóqí)"],["美食和更多 (měishí hé gèng duō)","美食、动物、运动 (měishí, dòngwù, yùndòng)"]],
       qshape:"这是哪个国家？(zhè shì nǎge guójiā?)", qcap:function(n,p){return n+"的首都是哪里？("+p+" de shǒudū shì nǎlǐ?)";},
-      sub:["地图上的点就是它的位置。(dìtú shàng de diǎn jiù shì tā de wèizhì.)","不管国家大小，形状都画成一样大。(bùguǎn guójiā dàxiǎo, xíngzhuàng dōu huà chéng yíyàng dà.)","首都是政府所在的城市。(shǒudū shì zhèngfǔ suǒzài de chéngshì.)","所有答案都在同一个大洲。(suǒyǒu dá'àn dōu zài tóng yí gè dàzhōu.)"],
+      sub:["地图上的点就是它的位置。(dìtú shàng de diǎn jiù shì tā de wèizhì.)","不管国家大小，形状都画成一样大。(bùguǎn guójiā dàxiǎo, xíngzhuàng dōu huà chéng yíyàng dà.)","首都是政府所在的城市。(shǒudū shì zhèngfǔ suǒzài de chéngshì.)","所有答案都在同一个大洲。(suǒyǒu dá'àn dōu zài tóng yí gè dàzhōu.)","看看上面的颜色和图案。(kànkan shàngmiàn de yánsè hé tú'àn.)","每个国家都有自己的最爱。是哪一个呢？(měi gè guójiā dōu yǒu zìjǐ de zuì'ài. shì nǎ yí gè ne?)"],
+      
+      qflag:"这是哪个国家的国旗？(zhè shì nǎge guójiā de guóqí?)",
+      tvq:function(it,x,p){ var g=it.bird?["国鸟","guóniǎo"]:["国兽","guóshòu"]; return it.k==="dish" ? "哪个国家的人很爱吃"+x+"？(nǎge guójiā de rén hěn ài chī "+p+"?)" : it.k==="animal" ? x+"是哪个国家的"+g[0]+"？("+p+" shì nǎge guójiā de "+g[1]+"?)" : x+"是哪个国家的国家运动？("+p+" shì nǎge guójiā de guójiā yùndòng?)"; },
+      tvf:function(it,x,p){ var g=it.bird?["国鸟","guóniǎo"]:["国兽","guóshòu"]; return it.k==="dish" ? "这里的人很爱吃"+x+"。(zhèlǐ de rén hěn ài chī "+p+".)" : it.k==="animal" ? "这里的"+g[0]+"是"+x+"。(zhèlǐ de "+g[1]+" shì "+p+".)" : it.off ? x+"是这里的法定国家运动。("+p+" shì zhèlǐ de fǎdìng guójiā yùndòng.)" : x+"常被称为这里的国家运动。("+p+" cháng bèi chēngwéi zhèlǐ de guójiā yùndòng.)"; },
       next:"下一个国家 (xià yí gè guójiā)", reveal:"显示答案 (xiǎnshì dá'àn)",
       good:["对了！很棒。(duì le! hěn bàng)","答对了！(dáduì le!)","完美。(wánměi)","没错！(méi cuò!)"],
       try:["还不对，再试一次。(hái bú duì, zài shì yí cì)","很接近！再试试。(hěn jiējìn! zài shìshi)","再看看形状。(zài kànkan xíngzhuàng)"],
@@ -390,9 +411,13 @@
       know:"你知道吗？(nǐ zhīdào ma?)", tip:"点一下卡片翻面 (diǎn yíxià kǎpiàn fānmiàn)", source:"来源 (láiyuán)",
       note:"适合一起学。把每个名字大声说出来，再用另一种语言试试。(shìhé yìqǐ xué. bǎ měi gè míngzi dàshēng shuō chūlái, zài yòng lìng yì zhǒng yǔyán shìshi.)" },
     id:{ title:"Negara-Negara di Dunia",
-      levels:[["Pemanasan","negara besar, 2 pilihan"],["Bentuk","semua negara"],["Ibu kota","cari ibu kotanya"],["Tantangan","benua yang sama"]],
+      levels:[["Pemanasan","negara besar, 2 pilihan"],["Bentuk","semua negara"],["Ibu kota","cari ibu kotanya"],["Tantangan","benua yang sama"],["Bendera","bendera negara mana?"],["Fakta seru","makanan, hewan, olahraga"]],
       qshape:"Negara apa ini?", qcap:function(n){return "Apa ibu kota "+n+"?";},
-      sub:["Titik di peta menunjukkan letaknya.","Setiap bentuk digambar sama besar, negara besar maupun kecil.","Ibu kota adalah kota tempat pemerintah bekerja.","Semua jawaban ada di benua yang sama."],
+      sub:["Titik di peta menunjukkan letaknya.","Setiap bentuk digambar sama besar, negara besar maupun kecil.","Ibu kota adalah kota tempat pemerintah bekerja.","Semua jawaban ada di benua yang sama.","Lihat warna dan bentuk di dalamnya.","Setiap negara punya kesukaannya. Negara yang mana?"],
+      
+      qflag:"Ini bendera negara mana?",
+      tvq:function(it,x){ return it.k==="dish" ? "Di negara mana "+x+" menjadi makanan favorit?" : it.k==="animal" ? cap(x)+" adalah "+(it.bird?"burung":"hewan")+" nasional negara mana?" : it.off ? "Di negara mana "+x+" menjadi olahraga nasional resmi?" : "Di negara mana "+x+" sering disebut olahraga nasional?"; },
+      tvf:function(it,x){ return it.k==="dish" ? "Makanan favorit di sini: "+x+"." : it.k==="animal" ? (it.bird?"Burung":"Hewan")+" nasional di sini: "+x+"." : (it.off ? "Olahraga nasional resmi di sini: " : "Sering disebut olahraga nasional di sini: ")+x+"."; },
       next:"Negara berikutnya", reveal:"Tunjukkan jawaban",
       good:["Ya! Hebat.","Benar!","Sempurna.","Tepat sekali!"],
       try:["Belum tepat, coba lagi.","Hampir! Coba sekali lagi.","Lihat bentuknya lagi."],
@@ -406,9 +431,13 @@
       know:"Tahukah kamu?", tip:"Ketuk kartu untuk membaliknya", source:"Sumbernya",
       note:"Dibuat untuk dipelajari bersama. Ucapkan setiap nama dengan keras, lalu coba dalam bahasa lain." },
     fr:{ title:"Les pays du monde",
-      levels:[["Échauffement","grands pays, 2 choix"],["Formes","tous les pays"],["Capitales","trouve la capitale"],["Défi","même continent"]],
+      levels:[["Échauffement","grands pays, 2 choix"],["Formes","tous les pays"],["Capitales","trouve la capitale"],["Défi","même continent"],["Drapeaux","à qui ce drapeau ?"],["Et plus encore","plats, animaux, sports"]],
       qshape:"Quel est ce pays ?", qcap:function(n){return "Quelle est la capitale de ce pays : "+n+" ?";},
-      sub:["Le point sur la carte montre où il se trouve.","Chaque forme est dessinée à la même taille, grand pays ou petit.","La capitale est la ville où travaille le gouvernement.","Toutes les réponses sont sur le même continent."],
+      sub:["Le point sur la carte montre où il se trouve.","Chaque forme est dessinée à la même taille, grand pays ou petit.","La capitale est la ville où travaille le gouvernement.","Toutes les réponses sont sur le même continent.","Regarde bien les couleurs et les formes.","Chaque pays a ses préférés. Lequel est-ce ?"],
+      
+      qflag:"À quel pays est ce drapeau ?",
+      tvq:function(it,x){ return it.k==="dish" ? "Dans quel pays adore-t-on ce plat : "+x+" ?" : it.k==="animal" ? "De quel pays est-ce "+(it.bird?"l'oiseau":"l'animal")+" national : "+x+" ?" : it.off ? "Dans quel pays est-ce le sport national officiel : "+x+" ?" : "Dans quel pays dit-on que c'est le sport national : "+x+" ?"; },
+      tvf:function(it,x){ return it.k==="dish" ? "Un plat qu'on adore ici : "+x+"." : it.k==="animal" ? (it.bird?"Oiseau":"Animal")+" national : "+x+"." : (it.off ? "Sport national officiel : " : "Souvent appelé le sport national : ")+x+"."; },
       next:"Pays suivant", reveal:"Voir la réponse",
       good:["Oui ! Bravo.","C'est ça !","Parfait.","Exactement !"],
       try:["Pas tout à fait, essaie encore.","Presque ! Essaie encore une fois.","Regarde encore la forme."],
@@ -430,10 +459,16 @@
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 
   var lang="en", level=1, cont="all", pyOn=true, tlang="en";
-  var correct=0, total=0, cur=null, choices=[], answered=false, firstTry=true, deck=[], factIdx=0, wrong={};
+  var correct=0, total=0, cur=null, choices=[], answered=false, firstTry=true, deck=[], factIdx=0, wrong={}, tvItem=null;
+  function cap(x){ return x ? x.charAt(0).toUpperCase()+x.slice(1) : x; }
+  /* A trivia item in one language, with its pinyin. Names with no Chinese form stay in their own spelling. */
+  function tvName(it,l){ return it[l] || it.en; }
+  function tvPy(it){ return it.zhpy || it.zh || it.en; }
+  function tvFact(it,l){ return T[l].tvf(it, tvName(it,l), tvPy(it)); }
+  function flagSrc(c){ return "flags/"+c.iso.toLowerCase()+".svg"; }
 
   var sl=load("geo-lang");  if(sl && T[sl]) lang=sl;
-  var sv=load("geo-level"); if(sv && /^[1-4]$/.test(sv)) level=parseInt(sv,10);
+  var sv=load("geo-level"); if(sv && /^[1-6]$/.test(sv)) level=parseInt(sv,10);
   var sc=load("geo-cont");  if(sc && (sc==="all" || CONTS.indexOf(sc)>-1)) cont=sc;
   var sp=load("geo-pyon");  if(sp==="0") pyOn=false;
   var st=load("geo-tlang"); if(st && T[st]) tlang=st;
@@ -461,6 +496,7 @@
     var p = GEO.filter(function(c){ return c.d && (cont==="all" || c.cont===cont); });
     if(level===1){ var big=p.filter(function(c){ return c.area>=300000; }); if(big.length>=6) p=big; }
     if(level===3) p=p.filter(function(c){ return c.cap; });
+    if(level===6) p=p.filter(function(c){ return c.tv && c.tv.length; });
     return p;
   }
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
@@ -477,8 +513,17 @@
     if(level===1){
       var far=p.filter(function(c){ return c.cont!==cur.cont; });
       others=pickOthers(far.length?far:p, 1, cur);
-    } else if(level===2){
+    } else if(level===2 || level===5){
       others=pickOthers(p, 3, cur);
+    } else if(level===6){
+      /* One of the country's facts, and three other countries that do not share
+         it: couscous is a favourite in four countries, so none of the others may
+         be one of them, or a right answer would be marked wrong. */
+      tvItem=cur.tv[Math.floor(Math.random()*cur.tv.length)];
+      var clash=function(c){ return (c.tv||[]).some(function(x){ return x.k===tvItem.k && ((x.q && x.q===tvItem.q) || x.en===tvItem.en); }); };
+      var all=GEO.filter(function(c){ return c.d && (cont==="all" || c.cont===cont) && !clash(c); });
+      if(all.length<3) all=GEO.filter(function(c){ return c.d && !clash(c); });
+      others=pickOthers(all, 3, cur);
     } else {
       var near=GEO.filter(function(c){ return c.d && c.cont===cur.cont && (level!==3 || c.cap); });
       others=pickOthers(near.length>=4?near:p, 3, cur);
@@ -520,12 +565,21 @@
     $("geo-note").textContent=stripPy(t.note);
     if(!cur) return;
 
-    $("geo-prompt").textContent = level===3 ? stripPy(t.qcap(cur.name[lang], cur.name.py)) : stripPy(t.qshape);
+    $("geo-prompt").textContent = level===3 ? stripPy(t.qcap(cur.name[lang], cur.name.py))
+      : level===5 ? stripPy(t.qflag)
+      : level===6 && tvItem ? stripPy(t.tvq(tvItem, tvName(tvItem,lang), tvPy(tvItem)))
+      : stripPy(t.qshape);
     $("geo-sub").textContent=stripPy(t.sub[level-1]);
     $("geo-shapepath").setAttribute("d", cur.d);
     $("geo-dot").setAttribute("cx",cur.dot[0]); $("geo-dot").setAttribute("cy",cur.dot[1]);
     $("geo-dotring").setAttribute("cx",cur.dot[0]); $("geo-dotring").setAttribute("cy",cur.dot[1]);
     $("geo-mapwrap").hidden = !(level===1 || level===3 || answered);
+    /* The flag round shows the flag in place of the shape. The trivia round shows
+       neither until it is answered, or the question would answer itself. */
+    var showFlag = level===5 || (level===6 && answered);
+    $("geo-flagwrap").hidden = !showFlag;
+    if(showFlag && $("geo-flag").getAttribute("src")!==flagSrc(cur)) $("geo-flag").setAttribute("src", flagSrc(cur));
+    $("geo-shapewrap").hidden = level===5 || (level===6 && !answered);
 
     var box=$("geo-choices"); box.innerHTML="";
     choices.forEach(function(c){
@@ -579,12 +633,14 @@
     var a=$("geo-answer"); a.hidden=!answered;
     if(!answered) return;
     var t=T[lang], c=cur;
-    $("geo-aname").textContent=c.name[lang];
+    $("geo-aname").innerHTML='<img class="geo-aflag" src="'+flagSrc(c)+'" alt="" width="32" height="24"> '+esc(c.name[lang]);
     $("geo-apy").textContent = lang==="zh" && pyOn ? c.name.py : "";
     var li="";
     if(c.cap) li+='<li><b>'+esc(stripPy(t.cap))+':</b> '+esc(c.cap[lang])+(lang==="zh"&&pyOn?' <small>'+esc(c.cap.py)+'</small>':'')+'</li>';
     li+='<li><b>'+esc(stripPy(t.cont))+':</b> '+esc(stripPy(t.conts[c.cont]))+'</li>';
-    factsFor(c, lang).forEach(function(f){ li+='<li>'+esc(stripPy(f))+'</li>'; });
+    (c.tv||[]).forEach(function(it){ li+='<li>'+esc(stripPy(tvFact(it, lang)))+'</li>'; });
+    /* Three facts is enough to say back. Population and height only fill in where there is nothing else. */
+    if(!(c.tv && c.tv.length)) factsFor(c, lang).forEach(function(f){ li+='<li>'+esc(stripPy(f))+'</li>'; });
     $("geo-afacts").innerHTML=li;
     $("geo-namesin").textContent=stripPy(t.namesIn);
     var nl="";
@@ -603,10 +659,15 @@
     $("geo-trivialabel").textContent=stripPy(t.know, tlang);
     Array.prototype.forEach.call(document.querySelectorAll("[data-geo-t]"),function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-geo-t")===tlang?"true":"false"); });
     if(!cur) return;
-    var front = level===3 || answered ? cur.name[tlang] : "?";
-    $("geo-flipfront").innerHTML='<span class="geo-big">'+esc(front)+'</span>';
-    var fact, src=null;
-    if(cur.rec && cur.rec.length){ var r=cur.rec[factIdx % cur.rec.length]; fact=tlang==="zh" ? r.zh+" ("+r.zhpy+")" : r[tlang]; src=r.src; }
+    var shown = level===3 || answered;
+    $("geo-flipfront").innerHTML=(shown ? '<img class="geo-cardflag" src="'+flagSrc(cur)+'" alt="" width="96" height="72">' : '')+'<span class="geo-big">'+esc(shown ? cur.name[tlang] : "?")+'</span>';
+    /* The card draws from the world records and the food, animal and sport facts
+       together; only a country with none of either falls back to its plain facts.
+       On the trivia round it skips the fact the question was about. */
+    var fact, src=null, pool2=[];
+    (cur.rec||[]).forEach(function(r){ pool2.push({ text: tlang==="zh" ? r.zh+" ("+r.zhpy+")" : r[tlang], src:r.src }); });
+    (cur.tv||[]).forEach(function(it){ if(!(level===6 && it===tvItem && (cur.tv.length+(cur.rec||[]).length)>1)) pool2.push({ text: tvFact(it, tlang), src: it.src }); });
+    if(pool2.length){ var pk=pool2[factIdx % pool2.length]; fact=pk.text; src=pk.src; }
     else { var fs=factsFor(cur, tlang); fact=fs[factIdx % fs.length] || ""; }
     var m = tlang==="zh" ? fact.match(/^(.*?)\s*\(([^()]*)\)\s*$/) : null;
     if(m) $("geo-flipback").innerHTML='<span>'+esc(m[1])+'</span>'+(pyOn?'<span class="geo-py">'+esc(m[2])+'</span>':'');
@@ -643,7 +704,7 @@
   newQuestion();
 
   /* For scripts/test_countries.mjs only. Reads state, changes nothing. */
-  window.__geo = { state:function(){ return { lang:lang, level:level, cont:cont, cur:cur && cur.iso, choices:choices.map(function(c){return c.iso;}), answered:answered, correct:correct, total:total }; }, pool:pool, T:T };
+  window.__geo = { state:function(){ return { lang:lang, level:level, cont:cont, cur:cur && cur.iso, choices:choices.map(function(c){return c.iso;}), tv:tvItem && level===6 ? {k:tvItem.k, en:tvItem.en, q:tvItem.q} : null, answered:answered, correct:correct, total:total }; }, pool:pool, T:T };
 })();
 </script>
 </body>
