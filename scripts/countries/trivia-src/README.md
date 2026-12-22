@@ -15,3 +15,14 @@ Run on 22 December 2026. Each script takes a working folder, `W`, as its first a
 Corrections go in `gen.py`: `DROP` removes an item, `T` and `FIX` set a name. Every item
 was read by a person before publishing. The other four languages are drafts for a native
 speaker to check, as the rest of the game's translations are.
+
+## Photos
+
+6. For each food and animal page, the lookup asks Wikipedia for its free lead image
+   (`page_image_free`) and the file's licence and author. Thumbnails come from
+   thumb.wikimedia.org at 330px; fetch slowly, it returns 429 with a ten-minute pause.
+7. `python pics.py W` crops each to 4:3, saves 320x240 WebP in
+   `tools-for-parents/countries/pics/`, and writes `../trivia-images.json`.
+   `pics_skip.json` lists pages whose picture was wrong for a child's quiz or was not
+   the named dish (a "cuisine" page). Every photo was looked at before it went in.
+   Each photo shows its author and licence and links to its Commons page.
