@@ -1,4 +1,10 @@
 {
+"'ota_'ika": {
+"f": "e2d21b59fd.webp",
+"by": "Eric Chan",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Poisson_cru_au_lait_de_coco.jpg"
+},
 "Ackee_and_saltfish": {
 "f": "75d88e70ce.webp",
 "by": "gailf548 from New York State, USA",
@@ -95,6 +101,12 @@
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Black_Panther_-_India.jpg"
 },
+"Bosnian_pot": {
+"f": "8655c1d083.webp",
+"by": "Kami at German Wikipedia",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Bosanskilonac.jpg"
+},
 "Brown_bear": {
 "f": "711afdb63a.webp",
 "by": "Yathin S Krishnappa",
@@ -125,6 +137,18 @@
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Luscinia_megarhynchos_-_Common_nightingale_-_Nachtegaal_(cropped).jpg"
 },
+"Conch": {
+"f": "4e97aee17e.webp",
+"by": "Daniel Neal from Sacramento, CA, US",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Queen_Conch_(Lobatus_gigas).jpg"
+},
+"Cou-cou": {
+"f": "b749a3f156.webp",
+"by": "KINGBROBLOXZZZ",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:COO_COOO.jpg"
+},
 "Couscous": {
 "f": "0cfc777b83.webp",
 "by": "Lmmima",
@@ -154,6 +178,18 @@
 "by": "User:Justinc",
 "lic": "CC BY-SA 2.5",
 "page": "https://commons.wikimedia.org/wiki/File:3_types_of_lentil.png"
+},
+"Dodo": {
+"f": "50e090c76b.webp",
+"by": "BazzaDaRambler",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Oxford_Dodo_display.jpg"
+},
+"Dolphin": {
+"f": "10f7b55e32.webp",
+"by": "NASA",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01.jpg"
 },
 "Domoda": {
 "f": "607b2db6c1.webp",
@@ -227,6 +263,18 @@
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG"
 },
+"Giant_sable_antelope": {
+"f": "ec64574c97.webp",
+"by": "Fnardin",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:Giant_sable_bull_in_Luando.jpg"
+},
+"Giraffe": {
+"f": "9e5665a05d.webp",
+"by": "Muhammad Mahdi Karim Facebook The making of t…",
+"lic": "GFDL 1.2",
+"page": "https://commons.wikimedia.org/wiki/File:Giraffe_Mikumi_National_Park.jpg"
+},
 "Golden_eagle": {
 "f": "cc0f9e2ce2.webp",
 "by": "Giles Laurent",
@@ -244,6 +292,12 @@
 "by": "User:Jpatokal",
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Greece_Food_Horiatiki.JPG"
+},
+"Green_pheasant": {
+"f": "8d6eec097d.webp",
+"by": "Alpsdake",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Phasianus_versicolor_in_Japan.JPG"
 },
 "Grenada_dove": {
 "f": "f0ed82889b.webp",
@@ -269,17 +323,35 @@
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Gundruk_NP.jpg"
 },
+"Guyanese_pepperpot": {
+"f": "010e99aafa.webp",
+"by": "Simon Abrams from Brooklyn, USA",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pepperpot_(16135006279).jpg"
+},
 "Gyrfalcon": {
 "f": "c88eff5190.webp",
 "by": "Falco_rusticolus_white.jpg: Ólafur Larsen der…",
 "lic": "CC BY-SA 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Falco_rusticolus_white_cropped.jpg"
 },
+"Harees": {
+"f": "71265f491f.webp",
+"by": "Ketone16",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Armenian_Harisa.JPG"
+},
 "Hispaniolan_trogon": {
 "f": "8df38d5ee5.webp",
 "by": "Ron Knight from Seaford, East Sussex, United…",
 "lic": "CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Hispaniolan_Trogon_(Priotelus_roseigaster)_(8082799519).jpg"
+},
+"Humpback_grouper": {
+"f": "99868904ae.webp",
+"by": "Arpingstone",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Panther.grouper.arp.jpg"
 },
 "Iberian_Wolf": {
 "f": "759fae4a60.webp",
@@ -292,6 +364,12 @@
 "by": " Eye Am Didier ",
 "lic": "CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:C._l._italicus_in_MNP.jpg"
+},
+"Jaguar": {
+"f": "0a96715bf9.webp",
+"by": "USFWS",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Standing_jaguar.jpg"
 },
 "Judd_mat_Gaardebounen": {
 "f": "881c811bb2.webp",
@@ -316,6 +394,12 @@
 "by": "Rpande",
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Dall_Khichdi.jpg"
+},
+"Kiwi_(bird)": {
+"f": "82b0eef9a1.webp",
+"by": "Maungatautari Ecological Island Trust",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:TeTuatahianui.jpg"
 },
 "Komodo_dragon": {
 "f": "f501060c4a.webp",
@@ -365,11 +449,29 @@
 "lic": "GFDL 1.2",
 "page": "https://commons.wikimedia.org/wiki/File:Meat_pie.jpg"
 },
+"Meatball": {
+"f": "cb456345b7.webp",
+"by": "ralphhogaboom",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Soup_with_meatballs-01.jpg"
+},
+"Moambe_chicken": {
+"f": "fad5310b4d.webp",
+"by": "Brigade Piron",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Poulet_%C3%A0_la_moambe.JPG"
+},
 "Moose": {
 "f": "e066d7be77.webp",
 "by": "Paxson Woelber",
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Alaska_moose.jpg"
+},
+"Mountain_gazelle": {
+"f": "79a7e592d4.webp",
+"by": "Bassem18 at English Wikipedia",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Gazella_gazella.jpg"
 },
 "Naengmyeon": {
 "f": "58fbe8fbea.webp",
@@ -382,6 +484,12 @@
 "by": "Steve from Washington, DC, USA",
 "lic": "CC BY-SA 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:American_Beaver.jpg"
+},
+"Okapi": {
+"f": "3ac7744c88.webp",
+"by": "Daniel Jolivet",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Saint-Aignan_(Loir-et-Cher)._Okapi.jpg"
 },
 "Palusami": {
 "f": "f8c0490815.webp",
@@ -401,6 +509,12 @@
 "lic": "CC0",
 "page": "https://commons.wikimedia.org/wiki/File:Mafe.malien.jpg"
 },
+"Peking_duck": {
+"f": "814d205472.webp",
+"by": "City Foodsters",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Peking_Duck,_2014_(02).jpg"
+},
 "Persian_lion": {
 "f": "17e78599f5.webp",
 "by": "0720reemagupta",
@@ -419,11 +533,23 @@
 "lic": "CC BY-SA 1.0",
 "page": "https://commons.wikimedia.org/wiki/File:Afghan_Palo.jpg"
 },
+"Pine_marten": {
+"f": "d88a93317a.webp",
+"by": "caroline legg",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pine_Marten_(48173751702).jpg"
+},
 "Plains_zebra": {
 "f": "452802307a.webp",
 "by": "Yathin S Krishnappa",
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Equus_quagga_burchellii_-_Etosha,_2014.jpg"
+},
+"Pom_(dish)": {
+"f": "0af9b60a39.webp",
+"by": "No machine-readable author provided. Alfredo1…",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pom_gerecht.JPG"
 },
 "Potato_pancake": {
 "f": "001ee869b6.webp",
@@ -431,11 +557,65 @@
 "lic": "GFDL 1.2",
 "page": "https://commons.wikimedia.org/wiki/File:Latkas.jpg"
 },
+"Przewalski's_horse": {
+"f": "f514c3c7e4.webp",
+"by": "Claudia Feh",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Przewalskis_horse_02.jpg"
+},
 "Quzi": {
 "f": "1e1de67493.webp",
 "by": "aziz1005",
 "lic": "CC0",
 "page": "https://commons.wikimedia.org/wiki/File:Iraqi_Qoozi_.jpg"
+},
+"Red-billed_streamertail": {
+"f": "becb82a9ed.webp",
+"by": "Charles J. Sharp",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Red-billed_streamertail_(Trochilus_polytmus)_adult_male_2.jpg"
+},
+"Red_kangaroo": {
+"f": "f1fdb589ba.webp",
+"by": "fir0002 flagstaffotos [at] gmail.com Canon 20…",
+"lic": "GFDL 1.2",
+"page": "https://commons.wikimedia.org/wiki/File:Red_kangaroo_-_melbourne_zoo.jpg"
+},
+"Red_squirrel": {
+"f": "1cfa094da6.webp",
+"by": "Peter Trimming",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Squirrel_posing.jpg"
+},
+"Resplendent_quetzal": {
+"f": "80221638e7.webp",
+"by": "lwolfartist",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Resplendent_quetzal_san_gerardo_de_dota_3.31.24_DSC_3989-topaz-denoiseraw.jpg"
+},
+"Rice_and_curry_(Sri_Lanka)": {
+"f": "6fa43a2d1f.webp",
+"by": "Lankan Foodie",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Sri_Lankan_Rice_and_Curry.jpg"
+},
+"Ring-tailed_lemur": {
+"f": "0bcb10918f.webp",
+"by": "Charles J. Sharp",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_(Lemur_catta).jpg"
+},
+"Rufous_hornero": {
+"f": "8ab3287845.webp",
+"by": "Charles J. Sharp",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Rufous_hornero_(Furnarius_rufus)_Colonia_(cropped).jpg"
+},
+"Sable_antelope": {
+"f": "94db08032f.webp",
+"by": "Charles J. Sharp",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Sable_antelope_(Hippotragus_niger)_adult_male.jpg"
 },
 "Saint_Lucia_amazon": {
 "f": "3022fdf326.webp",
@@ -455,11 +635,23 @@
 "lic": "CC0",
 "page": "https://commons.wikimedia.org/wiki/File:Chopska.jpg"
 },
+"Siberian_tiger": {
+"f": "b9c36ac100.webp",
+"by": "Appaloosa",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:P.t.altaica_Tomak_Male.jpg"
+},
 "Sisserou_parrot": {
 "f": "6ed9974ff4.webp",
 "by": "Amazona_imperialis_-Roseau_-Dominica_-aviary-…",
 "lic": "CC BY-SA 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Amazona_imperialis_-Roseau_-Dominica_-aviary-6a-3c.jpg"
+},
+"Skudahkharis": {
+"f": "6023f95369.webp",
+"by": "Richard Faulder",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Somalicamelmeat.jpg"
 },
 "Snow_leopard": {
 "f": "a52987e9ab.webp",
@@ -467,11 +659,47 @@
 "lic": "Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:Irbis4.JPG"
 },
+"Sopa_paraguaya": {
+"f": "5834a181cb.webp",
+"by": "Aterovi",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Sopa_Paraguaya_2.jpg"
+},
+"South_Andean_deer": {
+"f": "63e9c92836.webp",
+"by": "OutCrow",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Reserva_Cerro_Castillo.JPG"
+},
+"Spanish_omelette": {
+"f": "497209eb79.webp",
+"by": "Kent Wang",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Tortilla_de_patata_-_San_Sebasti%C3%A1n.jpg"
+},
+"Spotted_hyena": {
+"f": "dc4fe12070.webp",
+"by": "Charles J. Sharp",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Spotted_hyena_(Crocuta_crocuta).jpg"
+},
 "Springbok": {
 "f": "e328a02312.webp",
 "by": "Giles Laurent",
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:174_Male_Springbok_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg"
+},
+"Steppe_eagle": {
+"f": "45ebe5ef8e.webp",
+"by": "Sumeet Moghe",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Steppe_Eagle_Portrait.jpg"
+},
+"Striped_hyena": {
+"f": "4c26752d90.webp",
+"by": "Tisha Mukherjee",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Striped_hyena_in_Bhigwan_August_2025_by_Tisha_Mukherjee_07_(cropped).jpg"
 },
 "Stuffat_tal-Fenek": {
 "f": "a8b58874c0.webp",
@@ -479,11 +707,41 @@
 "lic": "CC BY 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Malta_Rabbit_fried_with_wine_and_garlic.JPG"
 },
+"Takin": {
+"f": "a699e5fb71.webp",
+"by": "Gerd Eichmann",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Thimphu-Takin-Reservat-06-2015-gje.jpg"
+},
 "Torta_Tre_Monti": {
 "f": "ed88c264cb.webp",
 "by": "Mooonswimmer",
 "lic": "CC BY 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:La_Serenissima_Torta_Tre_Monti.jpg"
+},
+"Turquoise-browed_motmot": {
+"f": "943ff20394.webp",
+"by": "Charles J. Sharp",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Turquoise-browed_motmot_(Eumomota_superciliosa_apiaster)_Copan_2.jpg"
+},
+"Ugali": {
+"f": "4835f3dd5e.webp",
+"by": "Paresh Jai from Nairobi, Kenya",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ugali_%26_Sukuma_Wiki.jpg"
+},
+"Ugandan_kob": {
+"f": "3b404272e9.webp",
+"by": "Charles J. Sharp",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ugandan_kob_(Kobus_kob_thomasi)_male.jpg"
+},
+"Uzbek_Plov": {
+"f": "a276e057aa.webp",
+"by": "Ji-Elle",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Urazmat-Plov.jpg"
 },
 "Venezuelan_troupial": {
 "f": "c74b1fab5d.webp",
@@ -491,11 +749,35 @@
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Curacao-Icterus-Icterus-2013.JPG"
 },
+"Vicuña": {
+"f": "78936d548b.webp",
+"by": "Thomas Quine",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Vicuna_(89163948)_(cropped).jpg"
+},
 "Wat_(food)": {
 "f": "54f1c026aa.webp",
 "by": "stu_spivack",
 "lic": "CC BY-SA 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Ethiopian_wat.jpg"
+},
+"Water_buffalo": {
+"f": "bc9d96084e.webp",
+"by": "Alexander Vasenin",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Water_buffalo_at_Rinca.jpg"
+},
+"White-tailed_deer": {
+"f": "b746eb2e85.webp",
+"by": "USDA photo by Scott Bauer",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:White-tailed_deer.jpg"
+},
+"White_stork": {
+"f": "1364299595.webp",
+"by": "Charles J. Sharp",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:White_stork_(Ciconia_ciconia)_Bia%C5%82owieza.jpg"
 },
 "White_wagtail": {
 "f": "60705f87f7.webp",
@@ -503,11 +785,23 @@
 "lic": "CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:20180415_015_Winterswijk_Witte_kwikstaart_(40785272624).jpg"
 },
+"Wiener_schnitzel": {
+"f": "aeafed07fb.webp",
+"by": "Kobako",
+"lic": "CC BY-SA 2.5",
+"page": "https://commons.wikimedia.org/wiki/File:Wiener-Schnitzel02.jpg"
+},
 "Wolf": {
 "f": "6850471ec4.webp",
 "by": "User:Mas3cf",
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Eurasian_wolf_2.jpg"
+},
+"Yassa_(food)": {
+"f": "453408a900.webp",
+"by": "T.K. Naliaka",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Poulet_Yassa_Chicken_rice_with_onion_sauce.jpg"
 },
 "abgoosht": {
 "f": "59af7b0f7f.webp",
@@ -556,6 +850,12 @@
 "by": "jimmyweee",
 "lic": "CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Moscow_(8351271825).jpg"
+},
+"beshbarmak": {
+"f": "e07e77b889.webp",
+"by": "Arthoum",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B5%D1%88%D0%B1%D0%B0%D1%80%D0%BC%D0%B0%D0%BA.jpg"
 },
 "bigos": {
 "f": "f24ac49736.webp",
@@ -641,11 +941,29 @@
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Dambu.jpg"
 },
+"dolma": {
+"f": "c84d4d0f17.webp",
+"by": "Violetamyftari",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Speca_te_mbushura_me_mish.JPG"
+},
 "ema_datshi": {
 "f": "a328e45f60.webp",
 "by": "Rigzen Dema",
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Ema_datshi(Dry_red_chilli_version).jpg"
+},
+"empanada": {
+"f": "784687c239.webp",
+"by": "Tamorlan",
+"lic": "CC BY 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Tapa_de_empanadillitas.JPG"
+},
+"encebollado": {
+"f": "2df7eaad65.webp",
+"by": "Ministerio de Turismo Ecuador from Ecuador",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Semifinal_del_Campeonato_del_Encebollado_en_Esmeraldas_2015_(18062294436).jpg"
 },
 "escudella_i_carn_d'olla": {
 "f": "0383c34014.webp",
@@ -677,6 +995,12 @@
 "lic": "CC BY-SA 3.0 at",
 "page": "https://commons.wikimedia.org/wiki/File:Full_English_breakfast_(cropped).jpg"
 },
+"fufu": {
+"f": "1f9a06015d.webp",
+"by": "daSupremo",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Wrapped_fufu.jpg"
+},
 "ful_medames": {
 "f": "bf74ab070c.webp",
 "by": "Abdullah Geelah",
@@ -688,6 +1012,12 @@
 "by": "Jarvin",
 "lic": "CC BY 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:F%C3%A5r_i_k%C3%A5l.jpg"
+},
+"gallo_pinto": {
+"f": "5a93563a79.webp",
+"by": "Gmasmcal",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Gallo_Pinto.jpg"
 },
 "goulash": {
 "f": "5c96e49a91.webp",
@@ -725,6 +1055,12 @@
 "lic": "CC BY-SA 1.0",
 "page": "https://commons.wikimedia.org/wiki/File:Afghan_Palo.jpg"
 },
+"khachapuri": {
+"f": "08a9230f95.webp",
+"by": "Vyacheslav Argenberg",
+"lic": "CC BY 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Old_Tbilisi,_Georgian_khachapuri,_Georgia.jpg"
+},
 "khorovats": {
 "f": "6119600979.webp",
 "by": "Violettarmenia",
@@ -737,6 +1073,12 @@
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Kibbeh3.jpg"
 },
+"kimchi": {
+"f": "f8f53c75ee.webp",
+"by": "국립국어원",
+"lic": "CC BY-SA 2.0 kr",
+"page": "https://commons.wikimedia.org/wiki/File:Various_kimchi.jpg"
+},
 "kuli-kuli": {
 "f": "197d164dbf.webp",
 "by": "Kwameghana",
@@ -748,6 +1090,12 @@
 "by": "Lenzo Nimoho",
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Laplap_sosor.jpg"
+},
+"layered_rye_bread": {
+"f": "5025caa341.webp",
+"by": "Krists Luhaers",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Rupjmaizes_k%C4%81rtojums.jpg"
 },
 "mansaf": {
 "f": "86e5dc4511.webp",
@@ -773,6 +1121,12 @@
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Masgouf.jpg"
 },
+"moamba_de_galinha": {
+"f": "fad5310b4d.webp",
+"by": "Brigade Piron",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Poulet_%C3%A0_la_moambe.JPG"
+},
 "mohinga": {
 "f": "290e9761e2.webp",
 "by": "Charles Haynes",
@@ -785,11 +1139,41 @@
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Mamaliga.jpg"
 },
+"nasi_lemak": {
+"f": "5543e5f23e.webp",
+"by": "Meandkancil2020",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Nasi_Lemak_dengan_Chili_Nasi_Lemak_dan_Sotong_Pedas,_di_Penang_Summer_Restaurant.jpg"
+},
+"ndolé": {
+"f": "9117f5c08c.webp",
+"by": "Coco lago",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ndol%C3%A8_%C3%A0_la_viande,_morue_et_crevettes.jpg"
+},
+"njeguški_pršut": {
+"f": "19db236bd1.webp",
+"by": "Klavs",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Njegu%C5%A1ki_pr%C5%A1ut.jpg"
+},
 "oil_down": {
 "f": "abb4d5595b.webp",
 "by": "St. Georges U. S. Embassy",
 "lic": "Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:Cooking_oil_down_03.jpg"
+},
+"pabellón_criollo": {
+"f": "e5ed92c97b.webp",
+"by": "Wilfredo Rodríguez (Wilfredor)",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pabell%C3%B3n_Criollo_Venezolano.jpg"
+},
+"pad_thai": {
+"f": "39ce10c81b.webp",
+"by": "Takeaway",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg"
 },
 "pasta": {
 "f": "3f90a391f7.webp",
@@ -803,11 +1187,41 @@
 "lic": "CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:Cocinando_El_Pepian.jpg"
 },
+"pierogi": {
+"f": "0fba60b088.webp",
+"by": "Aw58",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pierogi_z_mas%C5%82em_-_2023.03.31.jpg"
+},
 "poutine": {
 "f": "cca9991c72.webp",
 "by": "Camelia.boban",
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Food_at_WIkimanian_2017_02.jpg"
+},
+"pulaka": {
+"f": "de8ca83135.webp",
+"by": "Luigi Guarino from Rome, Italy",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pulaka_pit_(2570411598).jpg"
+},
+"pupusa": {
+"f": "5c04c5e7ff.webp",
+"by": "JMRAFFi",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pupusas_El_Salvador_Centro_America.JPG"
+},
+"rice_and_beans": {
+"f": "0727834894.webp",
+"by": "Henrique Dante de Almeida",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Rice_and_beans,_Hotel_in_Itatiaia.jpeg"
+},
+"riz_gras": {
+"f": "e0dd5cdbce.webp",
+"by": "Mandanye",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Plat_de_riz_au_gras_plus_viande.jpg"
 },
 "romazava": {
 "f": "2baa956276.webp",
@@ -815,11 +1229,53 @@
 "lic": "CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Madagaskar_stew_2019-10-01.jpg"
 },
+"ropa_vieja": {
+"f": "4d428b6b6d.webp",
+"by": "TGrey89",
+"lic": "CC0",
+"page": "https://commons.wikimedia.org/wiki/File:RealRopaVieja.jpg"
+},
+"ruisleipä": {
+"f": "ad2b031012.webp",
+"by": "Hellahulla (Hellahulla)",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ruisleip%C3%A4-limppu_reik%C3%A4leip%C3%A4_reissumies_hapankorppu-1.JPG"
+},
+"saleeg": {
+"f": "baca72be79.webp",
+"by": "Sayom",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:The_Hijazi_Saleeg.jpg"
+},
+"saltah": {
+"f": "94b0369d45.webp",
+"by": "Rania al-Bahara",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Saltah.jpg"
+},
+"salteñas": {
+"f": "c046c54bd4.webp",
+"by": "EEJCC",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Salte%C3%B1as_de_Bolivia.jpg"
+},
+"sancocho": {
+"f": "a40110d654.webp",
+"by": "Daguerreroa",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Sancocho_de_espinazo_de_cerdo.jpg"
+},
 "schweinshaxe": {
 "f": "54771fbfae.webp",
 "by": "Erich Ferdinand",
 "lic": "CC BY 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:00ane_Haxen.jpg"
+},
+"seswaa": {
+"f": "ac860fdf48.webp",
+"by": "MmaBaggio",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pounded_Beef_(Seswaa).jpg"
 },
 "soda_bread": {
 "f": "29f91e317e.webp",
@@ -827,11 +1283,29 @@
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Ben_W_Bell_Soda_Bread_Farl_05_June_2007.jpg"
 },
+"souvla": {
+"f": "d5591fae76.webp",
+"by": "George Groutas from Idalion, Cyprus",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Souvla.jpg"
+},
 "stamppot": {
 "f": "50d222e402.webp",
 "by": "M.Minderhoud",
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Boerenkool_stamppot.jpg"
+},
+"stegt_flæsk": {
+"f": "eb0a068734.webp",
+"by": "Original uploader was ChildofMidnight at en.w…",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Stegt_fl%C3%A6sk.jpg"
+},
+"sushi": {
+"f": "603887256d.webp",
+"by": "chidorian from Japan",
+"lic": "CC BY-SA 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg"
 },
 "taco": {
 "f": "734c9882b3.webp",
@@ -839,11 +1313,47 @@
 "lic": "CC BY-SA 2.0",
 "page": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg"
 },
+"tavë_kosi": {
+"f": "aae145a4a9.webp",
+"by": "MirelaAndoni",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Tav%C3%AB_kosi.jpg"
+},
+"tavče_gravče": {
+"f": "ee18b240a0.webp",
+"by": "Oliver Manev",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:%D0%93%D1%80%D0%B0%D0%B2_%D0%B2%D0%BE_%D1%82%D0%B0%D0%B2%D0%B0(%D1%82%D0%B0%D1%84%D1%87%D0%B5_%D0%B3%D1%80%D0%B0%D0%B2%D1%87%D0%B5)_(3).jpg"
+},
+"thieboudienne": {
+"f": "51f3d715d1.webp",
+"by": "KVDP",
+"lic": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Thieboudienne.JPG"
+},
+"tuwon_shinkafa": {
+"f": "cb209207d5.webp",
+"by": "Bukky658",
+"lic": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Tuwo_Shinkafa_with_garden_egg_Soup.jpg"
+},
+"ugali": {
+"f": "4835f3dd5e.webp",
+"by": "Paresh Jai from Nairobi, Kenya",
+"lic": "CC BY 2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ugali_%26_Sukuma_Wiki.jpg"
+},
 "vepřo_knedlo_zelo": {
 "f": "7a86e3ec25.webp",
 "by": "Zacatecnik",
 "lic": "CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:Knedlo_vepro_zelo_czech_food.jpg"
+},
+"zagorski_štrukli": {
+"f": "af5cd06559.webp",
+"by": "Bonč",
+"lic": "CC BY-SA 3.0",
+"page": "https://commons.wikimedia.org/wiki/File:%C5%A0trukli_iz_Okrugljaka.jpg"
 },
 "Ćevapi": {
 "f": "60f235605c.webp",

@@ -18,10 +18,12 @@ speaker to check, as the rest of the game's translations are.
 
 ## Photos
 
-6. For each food and animal page, the lookup asks Wikipedia for its free lead image
-   (`page_image_free`) and the file's licence and author. Thumbnails come from
-   thumb.wikimedia.org at 330px; fetch slowly, it returns 429 with a ten-minute pause.
-7. `python pics.py W` crops each to 4:3, saves 320x240 WebP in
+6. `python photo_lookup.py W`: for each food and animal page, Wikipedia's free lead image
+   (`page_image_free`) and the file's licence and author, into `W/images.json`.
+   `python photo_fetch.py W`: downloads the 330px thumbnails not yet in
+   `../trivia-images.json`. It is slow on purpose: Wikimedia answers fast fetching
+   with 429 and a ten-minute pause.
+7. `python pics.py W` keeps the photos already made, crops the new ones each to 4:3, saves 320x240 WebP in
    `tools-for-parents/countries/pics/`, and writes `../trivia-images.json`.
    `pics_skip.json` lists pages whose picture was wrong for a child's quiz or was not
    the named dish (a "cuisine" page). Every photo was looked at before it went in.
