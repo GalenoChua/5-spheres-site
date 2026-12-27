@@ -76,7 +76,17 @@
   .geo-shapewrap svg { width: min(70vw, 280px); height: min(70vw, 280px); display: block; }
   .geo-flagwrap { display: flex; justify-content: center; margin: 4px 0 10px; }
   .geo-flagwrap img { width: min(70vw, 280px); height: auto; aspect-ratio: 4 / 3; display: block; border-radius: 6px; box-shadow: 0 0 0 1px rgba(29,42,77,.18); background: #fff; }
-  .geo-shapewrap[hidden], .geo-flagwrap[hidden] { display: none; }
+  .geo-shapewrap[hidden], .geo-flagwrap[hidden], .geo-picwrap[hidden] { display: none; }
+  .geo-picwrap { margin: 4px auto 10px; width: min(70vw, 280px); text-align: center; }
+  .geo-picwrap img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 10px; background: var(--geo-card); }
+  .geo-picwrap figcaption, .geo-credit { font-size: .72rem; color: var(--geo-muted); margin-top: 4px; line-height: 1.3; }
+  .geo-picwrap figcaption, .geo-credit { text-transform: none; letter-spacing: normal; font-weight: 400; }
+  .geo-picwrap figcaption a, .geo-trivia-tip .geo-credit a { color: var(--geo-muted); font-weight: 400; text-decoration: underline; }
+  .geo-hasthumb { display: flex; align-items: center; }
+  .geo-hasthumb a { flex: none; }
+  .geo-athumb { width: 44px; height: 33px; object-fit: cover; border-radius: 5px; vertical-align: middle; margin-right: 8px; }
+  .geo-flip.geo-hasimg .geo-flip-inner { min-height: 270px; }
+  .geo-flip-back .geo-cardpic { width: 160px; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 6px; }
   .geo-aflag { width: 32px; height: 24px; vertical-align: -3px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(29,42,77,.18); }
   .geo-cardflag { display: block; width: 96px; height: 72px; margin: 0 auto 10px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(29,42,77,.18); }
   .geo-mapwrap { display: flex; justify-content: center; margin: 4px 0 8px; }
@@ -247,6 +257,7 @@
       <p class="geo-prompt" id="geo-prompt"></p>
       <p class="geo-sub" id="geo-sub"></p>
 
+      <figure class="geo-picwrap" id="geo-picwrap" hidden><img id="geo-pic" alt="" width="330" height="248"><figcaption id="geo-piccredit"></figcaption></figure>
       <div class="geo-flagwrap" id="geo-flagwrap" hidden><img id="geo-flag" alt="" width="240" height="180"></div>
       <div class="geo-shapewrap" id="geo-shapewrap">
         <svg id="geo-shape" viewBox="0 0 300 300" role="img" aria-label="The shape of a country">
@@ -316,7 +327,7 @@
     <p>No accounts, adverts or trackers. The game remembers your settings in this browser and nowhere else.</p>
     <p>The 195 are the 193 UN members, plus Palestine and Vatican City. Every shape is drawn the same size, and the small map shows how big each country really is.</p>
     <p>Israel and Palestine have no capital question, because where their capitals are is disputed.</p>
-    <p>The food, animal and sport facts come from Wikipedia&rsquo;s lists, linked on each card. Most national dishes are not official, so the game calls them favourites.</p>
+    <p>The food, animal and sport facts come from Wikipedia&rsquo;s lists, linked on each card. Most national dishes are not official, so the game calls them favourites. The photos are from Wikimedia Commons, each with its photographer and licence; tap one to see the original.</p>
     <p>How did it go? The <a href="/tools-for-parents/#feedback">feedback form</a> is anonymous.</p>
     <p><a href="/tools-for-parents/">Back to Tools for Parents</a></p>
   </div>
@@ -466,6 +477,9 @@
   function tvPy(it){ return it.zhpy || it.zh || it.en; }
   function tvFact(it,l){ return T[l].tvf(it, tvName(it,l), tvPy(it)); }
   function flagSrc(c){ return "flags/"+c.iso.toLowerCase()+".svg"; }
+  /* Photos are Wikimedia Commons files under free licences; each one shows who took it. */
+  function picSrc(it){ return "pics/"+it.img.f; }
+  function credit(it){ return '<a href="'+esc(it.img.page)+'" target="_blank" rel="noopener">'+esc(it.img.by ? it.img.by+", "+it.img.lic : it.img.lic)+'</a>'; }
 
   var sl=load("geo-lang");  if(sl && T[sl]) lang=sl;
   var sv=load("geo-level"); if(sv && /^[1-6]$/.test(sv)) level=parseInt(sv,10);
@@ -579,7 +593,10 @@
     var showFlag = level===5 || (level===6 && answered);
     $("geo-flagwrap").hidden = !showFlag;
     if(showFlag && $("geo-flag").getAttribute("src")!==flagSrc(cur)) $("geo-flag").setAttribute("src", flagSrc(cur));
-    $("geo-shapewrap").hidden = level===5 || (level===6 && !answered);
+    var pic = level===6 && tvItem && tvItem.img;
+    $("geo-picwrap").hidden = !pic;
+    if(pic){ if($("geo-pic").getAttribute("src")!==picSrc(tvItem)) $("geo-pic").setAttribute("src", picSrc(tvItem)); $("geo-pic").alt=bare(tvName(tvItem, lang)); $("geo-piccredit").innerHTML=credit(tvItem); }
+    $("geo-shapewrap").hidden = level===5 || (level===6 && (!answered || pic));
 
     var box=$("geo-choices"); box.innerHTML="";
     choices.forEach(function(c){
@@ -638,9 +655,8 @@
     var li="";
     if(c.cap) li+='<li><b>'+esc(stripPy(t.cap))+':</b> '+esc(c.cap[lang])+(lang==="zh"&&pyOn?' <small>'+esc(c.cap.py)+'</small>':'')+'</li>';
     li+='<li><b>'+esc(stripPy(t.cont))+':</b> '+esc(stripPy(t.conts[c.cont]))+'</li>';
-    (c.tv||[]).forEach(function(it){ li+='<li>'+esc(stripPy(tvFact(it, lang)))+'</li>'; });
-    /* Three facts is enough to say back. Population and height only fill in where there is nothing else. */
-    if(!(c.tv && c.tv.length)) factsFor(c, lang).forEach(function(f){ li+='<li>'+esc(stripPy(f))+'</li>'; });
+    (c.tv||[]).forEach(function(it){ li+='<li'+(it.img?' class="geo-hasthumb"':'')+'>'+(it.img ? '<a href="'+esc(it.img.page)+'" target="_blank" rel="noopener" title="'+esc((it.img.by?it.img.by+", ":"")+it.img.lic)+'"><img class="geo-athumb" src="'+picSrc(it)+'" alt="" width="44" height="33" loading="lazy"></a>' : '')+'<span>'+esc(stripPy(tvFact(it, lang)))+'</span></li>'; });
+    factsFor(c, lang).forEach(function(f){ li+='<li>'+esc(stripPy(f))+'</li>'; });
     $("geo-afacts").innerHTML=li;
     $("geo-namesin").textContent=stripPy(t.namesIn);
     var nl="";
@@ -666,13 +682,17 @@
        On the trivia round it skips the fact the question was about. */
     var fact, src=null, pool2=[];
     (cur.rec||[]).forEach(function(r){ pool2.push({ text: tlang==="zh" ? r.zh+" ("+r.zhpy+")" : r[tlang], src:r.src }); });
-    (cur.tv||[]).forEach(function(it){ if(!(level===6 && it===tvItem && (cur.tv.length+(cur.rec||[]).length)>1)) pool2.push({ text: tvFact(it, tlang), src: it.src }); });
-    if(pool2.length){ var pk=pool2[factIdx % pool2.length]; fact=pk.text; src=pk.src; }
+    (cur.tv||[]).forEach(function(it){ if(!(level===6 && it===tvItem && (cur.tv.length+(cur.rec||[]).length)>1)) pool2.push({ text: tvFact(it, tlang), src: it.src, it: it.img ? it : null }); });
+    var cardIt=null;
+    if(pool2.length){ var pk=pool2[factIdx % pool2.length]; fact=pk.text; src=pk.src; cardIt=pk.it; }
     else { var fs=factsFor(cur, tlang); fact=fs[factIdx % fs.length] || ""; }
     var m = tlang==="zh" ? fact.match(/^(.*?)\s*\(([^()]*)\)\s*$/) : null;
-    if(m) $("geo-flipback").innerHTML='<span>'+esc(m[1])+'</span>'+(pyOn?'<span class="geo-py">'+esc(m[2])+'</span>':'');
-    else $("geo-flipback").textContent=fact;
-    $("geo-triviatip").innerHTML=esc(stripPy(t.tip, tlang))+(src?' · <a href="'+esc(src)+'" target="_blank" rel="noopener">'+esc(stripPy(t.source, tlang))+'</a>':'');
+    var cardPic = cardIt ? '<img class="geo-cardpic" src="'+picSrc(cardIt)+'" alt="" width="160" height="120">' : '';
+    $("geo-flip").classList.toggle("geo-hasimg", !!cardIt);
+    if(m) $("geo-flipback").innerHTML=cardPic+'<span>'+esc(m[1])+'</span>'+(pyOn?'<span class="geo-py">'+esc(m[2])+'</span>':'');
+    else $("geo-flipback").innerHTML=cardPic+'<span>'+esc(fact)+'</span>';
+    $("geo-triviatip").innerHTML=esc(stripPy(t.tip, tlang))+(src?' · <a href="'+esc(src)+'" target="_blank" rel="noopener">'+esc(stripPy(t.source, tlang))+'</a>':'')
+      +(cardIt?'<span class="geo-credit" style="display:block">'+credit(cardIt)+'</span>':'');
   }
 
   /* The flip card's front names the country, so on every shape level, warm-up
