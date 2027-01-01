@@ -1,3 +1,85 @@
+/* ── Phone menu ──
+   Under 760px the nav links wrapped onto four or five rows and took a large
+   part of the first screen on every page. This adds a Menu button to the bar
+   and folds the links behind it. The CSS that hides them only applies once
+   nav.has-menu is set here, so without this script the old wrapped nav stays. */
+(function () {
+  function init() {
+    var nav = document.querySelector('nav');
+    var links = nav && nav.querySelector('.nav-links');
+    var wrap = links && links.parentElement;
+    var mark = wrap && wrap.querySelector('.mark');
+    if (!links || !mark || nav.querySelector('.nav-toggle')) return;
+
+    if (!links.id) links.id = 'site-nav-links';
+
+    var bar = document.createElement('div');
+    bar.className = 'nav-bar-actions';
+
+    /* A copy of the primary button sits in the bar when it fits beside the
+       logo and Menu. The original stays in the list for when it does not. */
+    var primary = links.querySelector('.nav-primary');
+    var barPrimary = null;
+    if (primary) {
+      barPrimary = primary.cloneNode(true);
+      barPrimary.classList.add('nav-primary-bar');
+      bar.appendChild(barPrimary);
+    }
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nav-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', links.id);
+    btn.innerHTML = '<span class="nav-toggle-icon" aria-hidden="true"></span>Menu';
+    bar.appendChild(btn);
+
+    mark.insertAdjacentElement('afterend', bar);
+    nav.classList.add('has-menu');
+
+    var phone = window.matchMedia('(max-width: 760px)');
+
+    function setOpen(open, returnFocus) {
+      nav.classList.toggle('nav-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open && returnFocus) btn.focus();
+    }
+
+    /* Show the bar copy of the primary button only if the row has room. */
+    function fit() {
+      if (!barPrimary) return;
+      nav.classList.remove('nav-tight');
+      if (!phone.matches) return;
+      if (bar.getBoundingClientRect().top > mark.getBoundingClientRect().top + 4 ||
+          wrap.scrollWidth > wrap.clientWidth) {
+        nav.classList.add('nav-tight');
+      }
+    }
+
+    btn.addEventListener('click', function () {
+      setOpen(btn.getAttribute('aria-expanded') !== 'true', false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('nav-open')) setOpen(false, true);
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('nav-open') && !nav.contains(e.target)) setOpen(false, false);
+    });
+    /* Same-page links (/#about) do not reload, so close the list behind them. */
+    links.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false, false);
+    });
+    function onChange() { if (!phone.matches) setOpen(false, false); fit(); }
+    if (phone.addEventListener) phone.addEventListener('change', onChange);
+    else if (phone.addListener) phone.addListener(onChange);
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    fit();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
 /* reveal animations (index page) */
 const obs = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });

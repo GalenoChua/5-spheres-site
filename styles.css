@@ -1006,3 +1006,82 @@ p.lead { font-size: 1.08rem; max-width: 62ch; margin-bottom: 8px; }
   /* The wordmark is a link home and was 27px. */
   nav a.mark { min-height: 44px; display: inline-flex; align-items: center; }
 }
+
+/* ── Phone menu ──────────────────────────────────────────────────────
+   Under 760px the links fold behind a Menu button that script.js adds to the
+   bar. Everything here is scoped to nav.has-menu, which only that script sets,
+   so a page without it keeps the wrapped nav rather than losing its links.
+   Above 760px none of this applies and the desktop nav is untouched. */
+.nav-bar-actions { display: none; }
+
+@media (max-width: 760px) {
+  nav.has-menu .wrap { flex-wrap: wrap; gap: 0 12px; }
+  nav.has-menu .nav-bar-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+  nav.has-menu.nav-tight .nav-primary-bar { display: none; }
+
+  .nav-toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; padding: 0 16px;
+    font: inherit; font-size: .93rem; font-weight: 600; color: var(--ink);
+    background: none; border: 1.5px solid rgba(29,42,82,.28); border-radius: 99px;
+    cursor: pointer;
+  }
+  @media (hover: hover) { .nav-toggle:hover { color: var(--ember); border-color: var(--ember); } }
+  .nav-toggle:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+  /* Two bars that turn into a cross when the list is open. */
+  .nav-toggle-icon { position: relative; width: 14px; height: 10px; }
+  .nav-toggle-icon::before, .nav-toggle-icon::after {
+    content: ""; position: absolute; left: 0; width: 14px; height: 2px;
+    background: currentColor; border-radius: 2px;
+    transition: transform .2s ease, top .2s ease;
+  }
+  .nav-toggle-icon::before { top: 1px; }
+  .nav-toggle-icon::after { top: 7px; }
+  nav.nav-open .nav-toggle-icon::before { top: 4px; transform: rotate(45deg); }
+  nav.nav-open .nav-toggle-icon::after { top: 4px; transform: rotate(-45deg); }
+
+  nav.has-menu .nav-links { display: none; }
+  nav.has-menu.nav-open .nav-links {
+    display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0;
+    flex-basis: 100%;
+    margin-top: 8px; padding: 6px 0 14px;
+    border-top: 1px solid var(--line);
+    max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px);
+    overflow-y: auto; overscroll-behavior: contain;
+    animation: nav-menu-in .2s ease-out;
+  }
+  nav.has-menu .nav-links a.cta { display: flex; align-items: center; min-height: 44px; padding: 0; }
+  /* The bar carries the primary button when it fits, so the list does not repeat it. */
+  nav.has-menu:not(.nav-tight) .nav-links > .nav-primary { display: none; }
+  /* When the bar has no room for it, the primary button closes the list. Kept
+     in source order so the tab order matches what is on screen. */
+  nav.has-menu .nav-links > a.cta.nav-primary { justify-content: center; margin-top: 10px; padding: 0 20px; }
+
+  /* Dropdown groups open as an indented list under their heading. */
+  nav.has-menu .nav-group { display: block; }
+  nav.has-menu .nav-group .nav-menu {
+    display: block; position: static; transform: none;
+    opacity: 1; visibility: visible; transition: none;
+    min-width: 0; padding: 0 0 6px 2px;
+  }
+  nav.has-menu .nav-menu-inner {
+    background: none; border: 0; border-left: 1.5px solid var(--line);
+    border-radius: 0; box-shadow: none; padding: 0 0 0 14px;
+  }
+  nav.has-menu .nav-menu a {
+    display: flex; align-items: center; min-height: 44px; padding: 0;
+    border-radius: 0; font-weight: 500; color: var(--text);
+  }
+  nav.has-menu .nav-menu a span { display: none; }
+  nav.has-menu .nav-menu a:hover { background: none; color: var(--ember); }
+}
+
+@keyframes nav-menu-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav.has-menu.nav-open .nav-links { animation: none; }
+  .nav-toggle-icon::before, .nav-toggle-icon::after { transition: none; }
+}
