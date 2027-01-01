@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fruit Trays, a Times Tables Game | The 5 Spheres of Empathy</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+<meta name="description" content="A free times tables game for children. Count trays of fruit to see what 3 × 4 means, then pick the answer. Tables 2, 3, 4, 5 and 10, in five languages.">
+<meta property="og:title" content="Fruit Trays, a Times Tables Game | The 5 Spheres of Empathy">
+<meta property="og:description" content="A free times tables game for children. Count trays of fruit to see what 3 × 4 means, then pick the answer. Tables 2, 3, 4, 5 and 10, in five languages.">
+<meta property="og:image" content="https://5spheresofempathy.com/og.png">
+<meta property="og:url" content="https://5spheresofempathy.com/tools-for-parents/times-tables/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://5spheresofempathy.com/tools-for-parents/times-tables/">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  /* ── Fruit Trays ───────────────────────────────────────────────────
+     Multiplication as groups you can see and count: 3 trays of 4 is 3 × 4.
+     Same rules as the other tools: every selector and id is prefixed ft-,
+     and the palette is declared on .ft-app so nothing here repaints the site.
+     The trays are the first factor, the fruit on each the second; both carry
+     their own colour in the sum, so the child can see which number is which. ── */
+  .ft-app {
+    --ft-card: #fffdfa; --ft-ink: var(--ink); --ft-muted: var(--muted); --ft-line: var(--line);
+    --ft-good: #46713a; --ft-bad: #9c3a28; --ft-tray: #2f6470; --ft-each: #8a4b12;
+    --ft-shadow: 0 6px 22px rgba(29,42,82,.08);
+    max-width: 760px; margin: 0 auto; padding: 0 22px 10px;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .ft-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .ft-apptitle { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700; color: var(--ft-ink); margin: 0; }
+  .ft-langs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ft-langs button { border: 1.5px solid var(--ft-line); background: var(--ft-card); color: var(--ft-muted);
+    border-radius: 999px; padding: 7px 14px; font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+  .ft-langs button[aria-pressed="true"] { background: var(--ft-ink); border-color: var(--ft-ink); color: var(--paper); }
+  .ft-picklabel { font-weight: 700; color: var(--ft-ink); margin: 14px 0 6px; font-size: .95rem; }
+  .ft-tables { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ft-tables button { flex: 1 1 auto; min-width: 56px; border: 1.5px solid var(--ft-line); background: var(--ft-card);
+    color: var(--ft-ink); border-radius: 12px; padding: 10px 8px; font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; }
+  .ft-tables button[aria-pressed="true"] { background: var(--ft-good); border-color: var(--ft-good); color: var(--paper); }
+  .ft-panel { background: var(--ft-card); border: 1.5px solid var(--ft-line); border-radius: 18px; padding: 18px;
+    box-shadow: var(--ft-shadow); margin-top: 12px; text-align: center; }
+  .ft-prompt { font-size: 1.2rem; font-weight: 800; color: var(--ft-ink); margin: 0 0 2px; }
+  .ft-prompt .ft-a, .ft-sum .ft-a { color: var(--ft-tray); }
+  .ft-prompt .ft-b, .ft-sum .ft-b { color: var(--ft-each); }
+  .ft-sub { color: var(--ft-muted); margin: 0 0 12px; font-size: .95rem; }
+  .ft-trays { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 6px 0 12px; }
+  .ft-tray { position: relative; border: 2.5px solid var(--ft-tray); background: #eef4f3; border-radius: 16px;
+    padding: 10px 8px 8px; cursor: pointer; font: inherit; display: grid; grid-template-columns: repeat(var(--cols), 1.7rem);
+    gap: 2px; justify-content: center; transition: transform .18s, background .18s; }
+  .ft-tray:hover { transform: translateY(-2px); }
+  .ft-tray:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+  .ft-tray.ft-counted { background: #dcebd5; border-color: var(--ft-good); }
+  .ft-fruit { font-size: 1.45rem; line-height: 1.7rem; height: 1.7rem; display: block; }
+  .ft-badge { position: absolute; top: -12px; right: -10px; min-width: 30px; height: 30px; border-radius: 999px; padding: 0 7px;
+    background: var(--ft-good); color: var(--paper); font-weight: 800; font-size: .95rem; line-height: 30px; box-shadow: var(--ft-shadow); }
+  .ft-badge:empty { display: none; }
+  .ft-count { min-height: 1.8em; font-size: 1.25rem; font-weight: 800; color: var(--ft-good); letter-spacing: .02em; margin: 0 0 8px; }
+  .ft-sum { font-size: 1.9rem; font-weight: 800; color: var(--ft-ink); margin: 2px 0 10px; font-variant-numeric: tabular-nums; }
+  .ft-q { font-weight: 700; color: var(--ft-ink); margin: 0 0 8px; }
+  .ft-choices { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .ft-choice { border: 1.5px solid var(--ft-line); background: var(--paper); color: var(--ft-ink); border-radius: 14px;
+    padding: 12px 0; width: 86px; font: inherit; font-size: 1.35rem; font-weight: 800; cursor: pointer; }
+  .ft-choice.ft-good { background: var(--ft-good); border-color: var(--ft-good); color: var(--paper); }
+  .ft-choice.ft-bad { background: var(--ft-bad); border-color: var(--ft-bad); color: var(--paper); }
+  .ft-choice:disabled { cursor: default; }
+  .ft-feedback { min-height: 1.5em; font-weight: 700; margin: 10px 0 0; }
+  .ft-feedback.ft-yes { color: var(--ft-good); } .ft-feedback.ft-no { color: var(--ft-bad); }
+  .ft-flip { color: var(--ft-muted); min-height: 1.4em; margin: 2px 0 0; }
+  .ft-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  .ft-btn { border: 1.5px solid var(--ft-ink); background: var(--ft-ink); color: var(--paper); border-radius: 12px;
+    padding: 11px 20px; font: inherit; font-weight: 800; cursor: pointer; }
+  .ft-btn.ft-quiet { background: var(--ft-card); color: var(--ft-ink); }
+  .ft-score { color: var(--ft-muted); font-size: .9rem; margin-top: 10px; }
+  .ft-note { text-align: center; color: var(--ft-muted); font-size: .9rem; margin: 14px 0 0; }
+  .ft-hop { animation: ft-hop .5s ease both; }
+  @keyframes ft-hop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-10px) scale(1.08); } }
+  .ft-shake { animation: ft-shake .35s ease both; }
+  @keyframes ft-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .ft-rain { position: fixed; top: -40px; font-size: 1.8rem; pointer-events: none; z-index: 50; animation: ft-fall 1.4s ease-in forwards; }
+  @keyframes ft-fall { to { transform: translateY(110vh) rotate(260deg); opacity: .8; } }
+  @media (max-width: 480px) {
+    .ft-app { padding: 0 14px 10px; } .ft-panel { padding: 14px 10px; }
+    .ft-tray { grid-template-columns: repeat(var(--cols), 1.45rem); padding: 8px 6px 6px; }
+    .ft-fruit { font-size: 1.2rem; line-height: 1.45rem; height: 1.45rem; }
+    .ft-choice { width: calc(50% - 8px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ft-hop, .ft-shake { animation: none; } .ft-rain { display: none; } .ft-tray { transition: none; } }
+</style>
+</head>
+<body class="resource-page">
+
+<nav>
+  <div class="wrap">
+    <a class="mark" href="/">The 5 Spheres<span>.</span></a>
+    <div class="nav-links">
+      <div class="nav-group">
+        <a class="cta" href="/the-book/">The Book</a>
+        <div class="nav-menu">
+          <div class="nav-menu-inner">
+            <a href="/the-book/">Reserve the Field Guide<span>How to Build Something That Outlives You</span></a>
+            <a href="/the-method/">The Method<span>The five spheres, and how they work</span></a>
+            <a href="/resources/">Tools and downloads<span>Worksheets, checklists and reference sheets</span></a>
+            <a href="/bsfp-accelerator/">Business Sustainability<span>Free eighteen lesson course</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a class="cta" href="/skilldrills/">Work with me</a>
+        <div class="nav-menu">
+          <div class="nav-menu-inner">
+            <a href="/speaking/">Speaking<span>Talks and team workshops</span></a>
+            <a href="/coaching/">Coaching<span>Human Intelligence, run one to one</span></a>
+            <a href="/skilldrills/">Skill Drills<span>Two hours on one skill</span></a>
+            <a href="/events/">Events<span>Live sessions on the method</span></a>
+            <a href="/agree-to-disagree/">Agree to Disagree<span>The live leadership roundtable</span></a>
+            <a href="/sustainability-tours/">Sustainability Tours<span>Behind the scenes, in person and virtual</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="cta" href="/tools-for-parents/">For Parents</a>
+      <div class="nav-group">
+        <a class="cta" href="/#about">About + Contact</a>
+        <div class="nav-menu">
+          <div class="nav-menu-inner">
+            <a href="/#about">About G<span>Galeno Chua, Mr. G to most rooms</span></a>
+            <a href="/community/">Community<span>Three ways to be in the room</span></a>
+            <a href="/field-notes/">Field Notes<span>Recaps, field reports and research</span></a>
+            <a href="mailto:hello@5spheresofempathy.com">Contact<span>hello@5spheresofempathy.com</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="cta" href="https://app.5spheresofempathy.com/start">Log in</a>
+      <a class="cta nav-primary" href="/the-book/#reserve">Reserve the book</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero-dark">
+  <div class="deco"></div>
+  <div class="wrap-narrow">
+    <div class="kicker"><a href="/tools-for-parents/" style="color:inherit">Tools for Parents</a></div>
+    <h1>Fruit Trays</h1>
+    <p>Times tables you can see. Three trays of four strawberries is 3 &times; 4: tap each tray to count, then pick the answer. In five languages.</p>
+  </div>
+</header>
+
+<section>
+  <div class="ft-app" id="ft-app">
+    <div class="ft-head">
+      <h2 class="ft-apptitle" id="ft-apptitle">Fruit Trays</h2>
+      <div class="ft-langs" role="group" aria-label="Language">
+        <button type="button" data-ft-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-ft-lang="pl" aria-pressed="false">PL</button>
+        <button type="button" data-ft-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" data-ft-lang="id" aria-pressed="false">ID</button>
+        <button type="button" data-ft-lang="fr" aria-pressed="false">FR</button>
+      </div>
+    </div>
+    <p class="ft-picklabel" id="ft-picklabel">Which table?</p>
+    <div class="ft-tables" role="group" aria-labelledby="ft-picklabel">
+      <button type="button" data-ft-t="2" aria-pressed="true">&times;2</button>
+      <button type="button" data-ft-t="3" aria-pressed="false">&times;3</button>
+      <button type="button" data-ft-t="4" aria-pressed="false">&times;4</button>
+      <button type="button" data-ft-t="5" aria-pressed="false">&times;5</button>
+      <button type="button" data-ft-t="10" aria-pressed="false">&times;10</button>
+      <button type="button" data-ft-t="mix" aria-pressed="false" id="ft-mix">Mix</button>
+    </div>
+
+    <div class="ft-panel" aria-live="polite">
+      <p class="ft-prompt" id="ft-prompt"></p>
+      <p class="ft-sub" id="ft-sub"></p>
+      <div class="ft-trays" id="ft-trays"></div>
+      <p class="ft-count" id="ft-count" aria-live="polite"></p>
+      <div class="ft-sum" id="ft-sum"></div>
+      <p class="ft-q" id="ft-q"></p>
+      <div class="ft-choices" id="ft-choices"></div>
+      <p class="ft-feedback" id="ft-feedback"></p>
+      <p class="ft-flip" id="ft-flip"></p>
+      <div class="ft-actions">
+        <button type="button" class="ft-btn ft-quiet" id="ft-countme">Count with me</button>
+        <button type="button" class="ft-btn" id="ft-next">Next</button>
+      </div>
+      <p class="ft-score" id="ft-score"></p>
+    </div>
+    <p class="ft-note" id="ft-note"></p>
+  </div>
+</section>
+
+<section class="more tfp-copy">
+  <div class="wrap-narrow">
+    <div class="label">How this works</div>
+    <h2>Nothing is collected</h2>
+    <p>No accounts, adverts or trackers. The game remembers your language and table in this browser and nowhere else.</p>
+    <p>Each question is a number of trays with the same number of fruit on each. The trays are the first number and the fruit on each tray the second, in the same colours as the sum. Tapping the trays counts up in steps, 4, 8, 12, which is skip counting, the bridge from adding to multiplying.</p>
+    <p>After each answer the game shows the sum the other way round, 4 &times; 3 as well as 3 &times; 4, because knowing the two are the same halves the tables to learn.</p>
+    <p>How did it go? The <a href="/tools-for-parents/#feedback">feedback form</a> is anonymous.</p>
+    <p><a href="/tools-for-parents/">Back to Tools for Parents</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>The 5 Spheres of Empathy &middot; Galeno Chua &middot; Warsaw</div>
+    <div><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="mailto:hello@5spheresofempathy.com">Get in touch</a> &nbsp;&middot;&nbsp; <a href="/privacy/">Privacy</a> &nbsp;&middot;&nbsp; <a href="/pl/" lang="pl">Po polsku</a></div>
+  </div>
+</footer>
+
+<script>
+/* Fruit Trays. a trays of b fruit is a × b. The child taps each tray (or lets the
+   game count), watches the total climb in steps of b, then picks the answer.
+   The Chinese lines carry their pinyin in brackets, as on the other tools. */
+(function(){
+  var FRUIT = ["🍓","🍎","🍊","🍌","🍇","🍒","🥝","🍋","🍑","🍐"];
+  function plPl(n, one, few, many){ var t=n%10, h=n%100; if(n===1) return one; if(t>=2&&t<=4&&(h<12||h>14)) return few; return many; }
+  var T = {
+    en:{ title:"Fruit Trays", pick:"Which table?", mix:"Mix",
+      prompt:function(a,b){ return '<span class="ft-a">'+a+(a===1?' tray':' trays')+'</span>, <span class="ft-b">'+b+' on each</span>'; },
+      tap:"Tap each tray to count.", q:"How many altogether?",
+      good:["Yes! Well done.","That's it!","Perfect.","Spot on!"], try:["Nearly! Count the trays again.","Not quite. Try again."],
+      flip:function(a,b,x){ return b+" × "+a+" is the same: "+x+"."; },
+      countme:"Count with me", next:"Next",
+      score:function(c,t,s){ return "Right first time: "+c+" of "+t+(s>2?" · "+s+" in a row":""); },
+      note:"Say it out loud: three groups of four make twelve." },
+    pl:{ title:"Tacki z owocami", pick:"Która tabliczka?", mix:"Mieszane",
+      prompt:function(a,b){ return '<span class="ft-a">'+a+' '+plPl(a,"tacka","tacki","tacek")+'</span>, <span class="ft-b">po '+b+' na każdej</span>'; },
+      tap:"Dotknij każdej tacki, żeby policzyć.", q:"Ile jest razem?",
+      good:["Tak! Brawo.","Dobrze!","Świetnie.","Zgadza się!"], try:["Prawie! Policz tacki jeszcze raz.","Jeszcze nie. Spróbuj ponownie."],
+      flip:function(a,b,x){ return b+" × "+a+" to to samo: "+x+"."; },
+      countme:"Policz ze mną", next:"Dalej",
+      score:function(c,t,s){ return "Dobrze za pierwszym razem: "+c+" z "+t+(s>2?" · "+s+" z rzędu":""); },
+      note:"Powiedz na głos: trzy razy po cztery to dwanaście." },
+    zh:{ title:"水果盘 (shuǐguǒ pán)", pick:"练哪个乘法？(liàn nǎge chéngfǎ?)", mix:"混合 (hùnhé)",
+      prompt:function(a,b){ return '<span class="ft-a">'+a+'个盘子</span>，<span class="ft-b">每盘'+b+'个</span> ('+a+' gè pánzi, měi pán '+b+' gè)'; },
+      tap:"点每个盘子，数一数。(diǎn měi gè pánzi, shǔ yì shǔ.)", q:"一共有多少个？(yígòng yǒu duōshǎo gè?)",
+      good:["对了！很棒。(duì le! hěn bàng.)","答对了！(dáduì le!)","完美。(wánměi.)"], try:["差一点！再数一数盘子。(chà yìdiǎn! zài shǔ yì shǔ pánzi.)","再试一次。(zài shì yí cì.)"],
+      flip:function(a,b,x){ return b+" × "+a+" 也一样："+x+"。("+b+" chéng "+a+" yě yíyàng: "+x+".)"; },
+      countme:"一起数 (yìqǐ shǔ)", next:"下一题 (xià yì tí)",
+      score:function(c,t,s){ return "第一次就答对 (dì yī cì jiù dáduì)："+c+" / "+t+(s>2?" · 连对"+s+"题 (lián duì "+s+" tí)":""); },
+      note:"大声说出来：三个四是十二。(dàshēng shuō chūlái: sān gè sì shì shí'èr.)" },
+    id:{ title:"Nampan Buah", pick:"Perkalian berapa?", mix:"Campur",
+      prompt:function(a,b){ return '<span class="ft-a">'+a+' nampan</span>, <span class="ft-b">masing-masing '+b+'</span>'; },
+      tap:"Ketuk setiap nampan untuk menghitung.", q:"Berapa semuanya?",
+      good:["Ya! Hebat.","Benar!","Sempurna.","Tepat sekali!"], try:["Hampir! Hitung nampannya lagi.","Belum tepat. Coba lagi."],
+      flip:function(a,b,x){ return b+" × "+a+" sama saja: "+x+"."; },
+      countme:"Hitung bersama", next:"Berikutnya",
+      score:function(c,t,s){ return "Benar di percobaan pertama: "+c+" dari "+t+(s>2?" · "+s+" berturut-turut":""); },
+      note:"Ucapkan dengan keras: tiga kelompok isi empat jadi dua belas." },
+    fr:{ title:"Plateaux de fruits", pick:"Quelle table ?", mix:"Mélange",
+      prompt:function(a,b){ return '<span class="ft-a">'+a+(a===1?' plateau':' plateaux')+'</span>, <span class="ft-b">'+b+' sur chacun</span>'; },
+      tap:"Touche chaque plateau pour compter.", q:"Combien en tout ?",
+      good:["Oui ! Bravo.","C'est ça !","Parfait.","Exactement !"], try:["Presque ! Recompte les plateaux.","Pas tout à fait. Essaie encore."],
+      flip:function(a,b,x){ return b+" × "+a+", c'est pareil : "+x+"."; },
+      countme:"Compte avec moi", next:"Suivant",
+      score:function(c,t,s){ return "Juste du premier coup : "+c+" sur "+t+(s>2?" · "+s+" d'affilée":""); },
+      note:"Dis-le à voix haute : trois groupes de quatre, ça fait douze." }
+  };
+  function $(id){ return document.getElementById(id); }
+  function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function rnd(n){ return Math.floor(Math.random()*n); }
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var lang = T[load("ft-lang")] ? load("ft-lang") : "en";
+  var table = /^(2|3|4|5|10|mix)$/.test(load("ft-table")||"") ? load("ft-table") : "2";
+  var cur=null, counted=[], answered=false, firstTry=true, correct=0, total=0, streak=0, last="", timer=null;
+
+  function newQuestion(){
+    var a, b, key, n=0;
+    do {
+      b = table==="mix" ? 2+rnd(9) : parseInt(table,10);
+      a = 1+rnd(10);
+      if(table!=="mix" && Math.random()<.5){ /* sometimes the table is the trays, so both orders get seen */ var s=a; a=b; b=s; }
+      key=a+"x"+b;
+    } while(key===last && ++n<20);
+    last=key;
+    cur={a:a,b:b,x:a*b,fruit:FRUIT[rnd(FRUIT.length)]};
+    var opts=[cur.x], cand=[cur.x+b, cur.x-b, cur.x+a, cur.x-a, a+b, cur.x+1, cur.x-1, (a+1)*(b+1)];
+    cand.forEach(function(v){ if(opts.length<4 && v>0 && opts.indexOf(v)<0) opts.push(v); });
+    while(opts.length<4){ var v=1+rnd(100); if(opts.indexOf(v)<0) opts.push(v); }
+    cur.opts=opts.sort(function(p,q){ return p-q; });
+    counted=[]; answered=false; firstTry=true; stopCounting();
+    render();
+  }
+
+  function render(){
+    var t=T[lang];
+    document.documentElement.lang = lang==="zh" ? "zh-Hans" : lang;
+    $("ft-apptitle").textContent=t.title; $("ft-picklabel").textContent=t.pick; $("ft-mix").textContent=t.mix;
+    $("ft-countme").textContent=t.countme; $("ft-next").textContent=t.next; $("ft-note").textContent=t.note;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ft-lang]"),function(bt){ bt.setAttribute("aria-pressed", bt.getAttribute("data-ft-lang")===lang?"true":"false"); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ft-t]"),function(bt){ bt.setAttribute("aria-pressed", bt.getAttribute("data-ft-t")===table?"true":"false"); });
+    if(!cur) return;
+    $("ft-prompt").innerHTML=t.prompt(cur.a,cur.b);
+    $("ft-sub").textContent=t.tap;
+    var cols = cur.b<=3 ? cur.b : cur.b===4 ? 2 : cur.b<=6 ? 3 : cur.b<=8 ? 4 : 5;
+    var h="";
+    for(var i=0;i<cur.a;i++){
+      var f=""; for(var j=0;j<cur.b;j++) f+='<span class="ft-fruit" aria-hidden="true">'+cur.fruit+'</span>';
+      var k=counted.indexOf(i);
+      h+='<button type="button" class="ft-tray'+(k>-1?' ft-counted':'')+'" data-i="'+i+'" style="--cols:'+cols+'" aria-label="'+(i+1)+' / '+cur.a+'">'+f+'<span class="ft-badge">'+(k>-1?(k+1)*cur.b:'')+'</span></button>';
+    }
+    $("ft-trays").innerHTML=h;
+    $("ft-count").textContent=counted.map(function(_,k){ return (k+1)*cur.b; }).join(", ");
+    $("ft-sum").innerHTML='<span class="ft-a">'+cur.a+'</span> × <span class="ft-b">'+cur.b+'</span> = '+(answered?cur.x:'?');
+    $("ft-q").textContent=t.q;
+    $("ft-choices").innerHTML=cur.opts.map(function(v){ return '<button type="button" class="ft-choice" data-v="'+v+'">'+v+'</button>'; }).join("");
+    if(answered) markChoices();
+    $("ft-flip").textContent = answered && cur.a!==cur.b ? t.flip(cur.a,cur.b,cur.x) : "";
+    $("ft-score").textContent = total ? t.score(correct,total,streak) : "";
+  }
+
+  function markChoices(){
+    Array.prototype.forEach.call(document.querySelectorAll(".ft-choice"),function(bt){
+      bt.disabled=true; if(+bt.getAttribute("data-v")===cur.x) bt.classList.add("ft-good");
+    });
+  }
+
+  function countTray(i){
+    if(counted.indexOf(i)>-1) return;
+    counted.push(i);
+    var bt=document.querySelector('.ft-tray[data-i="'+i+'"]');
+    bt.classList.add("ft-counted");
+    bt.querySelector(".ft-badge").textContent=counted.length*cur.b;
+    if(!reduce){ bt.classList.remove("ft-hop"); void bt.offsetWidth; bt.classList.add("ft-hop"); }
+    $("ft-count").textContent=counted.map(function(_,k){ return (k+1)*cur.b; }).join(", ");
+  }
+  function stopCounting(){ if(timer){ clearInterval(timer); timer=null; } }
+  function countWithMe(){
+    stopCounting();
+    var i=0;
+    timer=setInterval(function(){
+      while(i<cur.a && counted.indexOf(i)>-1) i++;
+      if(i>=cur.a){ stopCounting(); return; }
+      countTray(i++);
+    }, reduce?150:650);
+  }
+
+  function rain(){
+    if(reduce) return;
+    for(var k=0;k<14;k++){ (function(k){
+      var s=document.createElement("span"); s.className="ft-rain"; s.textContent=cur.fruit; s.setAttribute("aria-hidden","true");
+      s.style.left=(4+rnd(92))+"vw"; s.style.animationDelay=(k*60)+"ms";
+      document.body.appendChild(s); setTimeout(function(){ s.remove(); }, 2200);
+    })(k); }
+  }
+
+  function pick(bt){
+    if(answered || bt.disabled) return;
+    var t=T[lang], v=+bt.getAttribute("data-v");
+    if(v===cur.x){
+      answered=true; total++; if(firstTry){ correct++; streak++; } else streak=0;
+      save("ft-streak", String(streak));
+      stopCounting(); for(var i=0;i<cur.a;i++) if(counted.indexOf(i)<0) counted.push(i);
+      render();
+      $("ft-feedback").className="ft-feedback ft-yes"; $("ft-feedback").textContent=t.good[rnd(t.good.length)];
+      if(!reduce) Array.prototype.forEach.call(document.querySelectorAll(".ft-tray"),function(tr,k){ setTimeout(function(){ tr.classList.add("ft-hop"); }, k*50); });
+      rain(); $("ft-next").focus();
+    } else {
+      firstTry=false; bt.classList.add("ft-bad"); bt.disabled=true;
+      if(!reduce){ bt.classList.add("ft-shake"); }
+      $("ft-feedback").className="ft-feedback ft-no"; $("ft-feedback").textContent=t.try[rnd(t.try.length)];
+    }
+  }
+
+  $("ft-trays").addEventListener("click",function(e){ var tr=e.target.closest(".ft-tray"); if(tr && !answered) countTray(+tr.getAttribute("data-i")); });
+  $("ft-choices").addEventListener("click",function(e){ var bt=e.target.closest(".ft-choice"); if(bt) pick(bt); });
+  $("ft-countme").addEventListener("click",function(){ if(!answered) countWithMe(); });
+  $("ft-next").addEventListener("click",function(){ $("ft-feedback").textContent=""; newQuestion(); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ft-lang]"),function(bt){ bt.addEventListener("click",function(){ lang=bt.getAttribute("data-ft-lang"); save("ft-lang",lang); $("ft-feedback").textContent=""; render(); }); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ft-t]"),function(bt){ bt.addEventListener("click",function(){ table=bt.getAttribute("data-ft-t"); save("ft-table",table); $("ft-feedback").textContent=""; newQuestion(); }); });
+  window.__ft={ state:function(){ return { cur:cur, answered:answered, counted:counted.slice(), lang:lang, table:table }; } };
+  newQuestion();
+})();
+</script>
+</body>
+</html>
