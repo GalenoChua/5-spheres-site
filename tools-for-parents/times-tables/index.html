@@ -216,7 +216,8 @@
    game count), watches the total climb in steps of b, then picks the answer.
    The Chinese lines carry their pinyin in brackets, as on the other tools. */
 (function(){
-  var FRUIT = ["🍓","🍎","🍊","🍌","🍇","🍒","🥝","🍋","🍑","🍐"];
+  /* One fruit per picture: cherries come in pairs and grapes in bunches, which makes counting confusing. */
+  var FRUIT = ["🍓","🍎","🍊","🍌","🥝","🍋","🍑","🍐","🍏","🥭"];
   function plPl(n, one, few, many){ var t=n%10, h=n%100; if(n===1) return one; if(t>=2&&t<=4&&(h<12||h>14)) return few; return many; }
   var T = {
     en:{ title:"Fruit Trays", pick:"Which table?", mix:"Mix",
@@ -283,7 +284,9 @@
     var opts=[cur.x], cand=[cur.x+b, cur.x-b, cur.x+a, cur.x-a, a+b, cur.x+1, cur.x-1, (a+1)*(b+1)];
     cand.forEach(function(v){ if(opts.length<4 && v>0 && opts.indexOf(v)<0) opts.push(v); });
     while(opts.length<4){ var v=1+rnd(100); if(opts.indexOf(v)<0) opts.push(v); }
-    cur.opts=opts.sort(function(p,q){ return p-q; });
+    /* Shuffled, so the right answer lands on any button. Sorting put it second almost every time. */
+    for(var k=opts.length-1;k>0;k--){ var r=rnd(k+1), tmp=opts[k]; opts[k]=opts[r]; opts[r]=tmp; }
+    cur.opts=opts;
     counted=[]; answered=false; firstTry=true; stopCounting();
     render();
   }
